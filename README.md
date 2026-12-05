@@ -3,7 +3,7 @@
 App de scout de vôlei de quadra (6x6): scout de jogo, placar, placar na TV, torneios, eventos e caixa. Nasceu da base do Areia Scout.
 
 - `index.html`: o app inteiro (arquivo único).
-- `quadra.svg`: ilustração da quadra no topo da tela inicial.
+- `img/`: fotos (início, capa de torneio, rede) e o logo. Geradas no Meta AI e otimizadas.
 - `manifest.webmanifest`, `sw.js`, `icon-*.png`: instalação como app e uso sem internet.
 - `og.jpg`: imagem de prévia ao compartilhar o link.
 
