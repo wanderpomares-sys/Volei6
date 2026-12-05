@@ -403,6 +403,32 @@ nav button.on .ib{background:color-mix(in srgb,var(--c) 55%,var(--card))!importa
 .tli-m{font-size:13px;color:var(--mut);margin-top:4px}
 .tli .tprog{background:var(--soft);margin-top:12px}
 .tli-ch{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--gold) 45%,var(--card))}
+
+/* ===== telas compactas ===== */
+.hh{min-height:300px;padding-bottom:30px;margin-bottom:12px}
+.hh h1{font-size:40px}
+.qa{margin:0 0 10px}
+.qa button{padding:10px 2px 9px;gap:6px}
+.qa .ci{width:42px;height:42px}
+.hlg{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);margin:0 0 10px;cursor:pointer}
+.hlg .grow{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.hlg b{font:700 16px/1.2 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hlg .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hlg .res{font:800 34px/1 var(--fn);font-variation-settings:"wdth" 75;text-align:center;min-width:70px}
+.hlg .res small{display:block;font:700 11px var(--fb);letter-spacing:.04em;margin-top:4px}
+.hlg .res.w small{color:var(--ok)}.hlg .res.l small{color:var(--bad)}
+.hk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.hk>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;box-shadow:var(--sh)}
+.hk b{display:block;font:800 24px/1.05 var(--fn);font-variation-settings:"wdth" 75}
+.hk b small{font-size:15px;opacity:.55}
+.hk span{font-size:11.5px;color:var(--mut)}
+.hgo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hgo button{border:0;border-radius:16px;padding:14px 10px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--fb);cursor:pointer;background:color-mix(in srgb,var(--a-jogo) 40%,var(--card));color:var(--ink)}
+.afl{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;padding-bottom:2px}
+.afl select{flex:none;width:auto;min-width:0;padding:8px 10px;border-radius:12px;font-size:13.5px;margin:0}
+.hero{margin-bottom:10px}
+.hl div::after,.tiles .tile::after{display:none}
+.tiles .tile{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -477,7 +503,7 @@ function cpFb(txt){modal('Copie o texto',`<textarea id="cp" rows="10">${esc(txt)
 function showMsg(t,title){modal(title||'Mensagem',`<textarea id="m_t" rows="11" oninput="$('#m_w').href='https://wa.me/?text='+encodeURIComponent(this.value)">${esc(t)}</textarea><div class="row" style="margin-top:10px"><button class="btn" style="flex:1" onclick="copy(v('m_t'))">Copiar</button><a id="m_w" class="btn sec" style="flex:1;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a></div>`)}
 const NAVI=[['scout','home','Início'],['torneios','trophy','Torneios'],['eventos','party','Eventos'],['caixa','wallet','Caixa'],['mais','grid','Mais']];
 function buildNav(){$('#nav').innerHTML=NAVI.filter(n=>(n[0]!=='caixa'||can('fin'))&&(n[0]!=='scout'||ROLE!=='torcedor')).map(([k,i,n])=>`<button data-t="${k}" onclick="go('${k}')" aria-label="${n}"><span class="ib">${ic(i,22)}</span>${n}</button>`).join('')}
-function go(t){U.tab=t;U.sub=null;U.tview=null;U.eview=null;U.cview=null;render();scrollTo(0,0)}
+function go(t){U.tab=t;U.sub=null;U.hs=null;U.tview=null;U.eview=null;U.cview=null;render();scrollTo(0,0)}
 function render(){
   const y=scrollY;
   const f={scout:vScout,torneios:vTorneios,eventos:vEventos,caixa:vCaixa,mais:vMais}[U.tab]||vScout;
@@ -668,43 +694,45 @@ function cena(){
 function vScout(){
   const ls=U.live&&getS(U.live);
   if(ls&&!ls.del)return vLive(ls);
+  if(U.hs==='analise')return vAnalise();
+  if(U.hs==='sessoes')return vSessoes();
   const all=SS(),done=all.filter(s=>s.fim),tec=(S.eq.tec||'').split(' ')[0];
-  let h=`<div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>Vôlei <span class="n6">6</span></h1><div class="ar">${esc(S.eq.arena||'Estatísticas de jogo e treino')} · ${syncLabel()}</div></div>
+  let h=`<div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>Vôlei <span class="n6">6</span></h1><div class="ar">${esc(S.eq.arena||'Scout de vôlei de quadra')} · ${syncLabel()}</div></div>
   <div class="ct">${can('scout')?`<button class="btn gold" style="flex:1" onclick="newSess()">${ic('plus',20)}Novo jogo ou treino</button>`:''}<button class="btn tvb" onclick="tvHelp()" aria-label="Placar na TV">${ic('tv',20)}</button></div></div>`;
-  h+=instCard();
-  all.filter(s=>!s.fim).forEach(s=>{h+=`<div class="live"><span class="dot"></span><div class="grow" style="flex:1"><b>Ao vivo</b><div style="opacity:.8;font-size:14px">${s.tipo==='jogo'?'Jogo':'Treino'} · ${esc(dnS(s))}${s.adv?' × '+esc(s.adv):''}</div></div><button class="btn gold sm" onclick="U.live='${s.id}';U.pl='a';render()">Retomar</button></div>`});
+  all.filter(s=>!s.fim).slice(0,1).forEach(s=>{h+=`<div class="live"><span class="dot"></span><div class="grow" style="flex:1"><b>Ao vivo</b><div style="opacity:.8;font-size:14px">${s.tipo==='jogo'?'Jogo':'Treino'} · ${esc(dnS(s))}${s.adv?' × '+esc(s.adv):''}</div></div><button class="btn gold sm" onclick="U.live='${s.id}';U.pl='a';render()">Retomar</button></div>`});
   if(can('scout'))h+=`<div class="qa"><button style="--c:var(--a-jogo)" onclick="newSess('jogo')"><span class="ci">${ic('ball',24)}</span>Jogo</button><button style="--c:var(--a-treino)" onclick="newSess('treino')"><span class="ci">${ic('timer',24)}</span>Treino</button><button style="--c:var(--a-torneio)" onclick="go('torneios')"><span class="ci">${ic('trophy',24)}</span>Torneio</button><button style="--c:var(--a-evento)" onclick="go('eventos')"><span class="ci">${ic('party',24)}</span>Evento</button></div>`;
-  if(!all.length)return h+`<h2>Como começar</h2><div class="card steps"><div class="rowi"><div class="grow" style="flex:1"><b>Cadastre as duplas</b><div class="mut sm">Mais › Duplas</div></div><button class="btn sec sm" onclick="U.tab='mais';U.sub='duplas';render()">Abrir</button></div><div class="rowi"><div class="grow" style="flex:1"><b>Registre um jogo ou treino</b><div class="mut sm">Um toque por ação, com placar e scout</div></div></div><div class="rowi"><div class="grow" style="flex:1"><b>Veja tudo preenchido</b><div class="mut sm">Carrega duplas, torneio, evento e caixa de exemplo</div></div><button class="btn sec sm" onclick="demo()">Exemplo</button></div></div>`;
+  if(!all.length)return h+`<div class="card steps"><div class="rowi"><div class="grow" style="flex:1"><b>Cadastre as duplas</b><div class="mut sm">Mais › Duplas</div></div><button class="btn sec sm" onclick="U.tab='mais';U.sub='duplas';render()">Abrir</button></div><div class="rowi"><div class="grow" style="flex:1"><b>Veja tudo preenchido</b><div class="mut sm">Carrega um exemplo completo</div></div><button class="btn sec sm" onclick="demo()">Exemplo</button></div></div>`;
   const lg=done.filter(s=>s.tipo==='jogo'&&s.sets.length).sort((a,b)=>b.ts-a.ts)[0];
-  if(lg){const r=res(lg);h+=`<h2>Último jogo</h2><div class="card go" onclick="sessDetail('${lg.id}')"><div class="lg"><div class="grow" style="flex:1;min-width:0"><div style="font-weight:700">${esc(dnS(lg))}</div><div class="mut">× ${esc(lg.adv||'adversários')}</div><div class="dt">${fdate(lg.data)}${lg.evt?' · '+esc(lg.evt):''}</div><div class="dt">${lg.sets.map(x=>x.a+'–'+x.b).join(' · ')}</div></div><div class="res">${r.w}×${r.l}<small class="${r.win?'up':'dn'}">${r.win?'Vitória':'Derrota'}</small></div></div></div>`}
-  const HA=agg(done,false),names=Object.keys(HA);
-  if(names.length){
-    const g=(n,k,f)=>(HA[n][k]||{p:0,n:0,e:0})[f];
-    const pts=n=>g(n,'sq','p')+g(n,'at','p')+g(n,'bl','p');
-    const rcR=n=>{const t=g(n,'rc','p')+g(n,'rc','n')+g(n,'rc','e');return t>=5?g(n,'rc','p')/t:-1};
-    const errs=n=>Object.values(HA[n]).reduce((a,o)=>a+o.e,0);
-    const top=(f)=>names.slice().sort((a,b)=>f(b)-f(a))[0],tp=top(pts),tr=top(rcR),te=top(errs);
-    h+=`<h2>Destaques</h2><div class="hl"><div><small>Mais pontos</small><b>${esc(tp)}</b><em>${pts(tp)} pontos</em></div><div><small>Melhor recepção</small><b>${rcR(tr)>=0?esc(tr):'–'}</b><em>${rcR(tr)>=0?Math.round(rcR(tr)*100)+'% perfeitas':'poucos dados'}</em></div><div><small>Mais erros</small><b>${esc(te)}</b><em>${errs(te)} erros</em></div></div>`}
-  h+=`<h2>Análise</h2>`;
-  const F=filt(),opp=U.who==='a',J=F.filter(s=>s.tipo==='jogo'&&s.sets.length),T=F.filter(s=>s.tipo==='treino'),wins=J.filter(s=>res(s).win).length;
-  h+=`<div class="card"><div class="row wrap">${chips([['todos','Tudo'],['jogo','Jogos'],['treino','Treinos']],'filt',U.filt)}</div><div class="row wrap" style="margin-top:4px">${chips([['7','7 dias'],['30','30 dias'],['all','Sempre']],'per',U.per)}</div>`;
-  const evs=[...new Set(all.map(s=>s.evt).filter(Boolean))];
-  h+=`<div class="row" style="margin-top:4px">`;
-  if(S.duplas.length>1)h+=`<select aria-label="Dupla" onchange="U.dp=this.value;render()"><option value="">Todas as duplas</option>${S.duplas.map(d=>`<option value="${d.id}" ${U.dp===d.id?'selected':''}>${esc(dn(d.id))}</option>`).join('')}</select>`;
-  if(evs.length)h+=`<select aria-label="Evento" onchange="U.evf=this.value;render()"><option value="">Todos os eventos</option>${evs.map(x=>`<option ${U.evf===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
-  h+=`</div><div class="row wrap" style="margin-top:6px">${chips([['n','Nossa dupla'],['a','Adversários']],'who',U.who)}</div></div>`;
-  if(!F.length)return h+`<div class="card flat"><h3>Nenhuma sessão neste filtro</h3><div class="mut">Mude os filtros ou registre um novo jogo ou treino.</div></div>`;
-  const ra=rallyAgg(F);let conq=0,err=0;F.forEach(s=>E(s).forEach(e=>{if(e.pl!=='a'&&e.pl!=='b')return;if(e.r==='p'&&['sq','at','bl'].includes(e.ac))conq++;if(e.r==='e')err++}));
-  h+=`<div class="tiles"><div class="tile"><b>${J.length}</b><span>jogos</span></div><div class="tile"><b>${wins}×${J.length-wins}</b><span>vitórias × derrotas</span></div><div class="tile"><b>${T.length}</b><span>treinos</span></div></div>
-  <div class="tiles"><div class="tile"><b>${ra.so.t?pc(ra.so.w,ra.so.t)+'%':'–'}</b><span>side-out (${ra.so.w}/${ra.so.t})</span></div><div class="tile"><b>${ra.sv.t?pc(ra.sv.w,ra.sv.t)+'%':'–'}</b><span>ponto de saque (${ra.sv.w}/${ra.sv.t})</span></div><div class="tile"><b class="${conq-err>=0?'up':'dn'}">${sgn(conq-err)}</b><span>conquistados ${conq} × erros ${err}</span></div></div>`;
-  h+=`<h2>Evolução</h2><div class="card">${spark(F)}</div>`;
-  h+=mapCard(F,opp)+ladoCard(F);
-  const A=agg(F,opp);
-  h+=`<h2>${opp?'Adversários (tendências)':'Por jogador'}</h2>`+(Object.keys(A).map(n=>playerBlock(n,A[n])).join('')||'<div class="card flat mut">Sem ações deste lado. No scout, alterne para “Adversários” para registrar.</div>');
-  h+=boxTable(A,'Box score');
-  h+=`<h2>Exportar</h2><div class="card row wrap"><button class="btn sec sm" onclick="exportCsv(filt())">CSV</button><button class="btn sec sm" onclick="pdfReport(filt())">PDF</button></div>`;
-  h+=`<h2>Sessões</h2>`+F.map(s=>`<div class="card go" onclick="sessDetail('${s.id}')"><div class="grow"><h3>${s.tipo==='jogo'?'Jogo vs '+esc(s.adv||'adversários'):'Treino: '+esc(s.adv||'geral')}</h3><div class="mut">${fdate(s.data)} · ${esc(dnS(s))}${s.evt?' · '+esc(s.evt):''}${s.by?' · por '+esc(s.by):''}</div></div>${s.tipo==='jogo'&&s.sets.length?`<span class="tag ${res(s).win?'ok':'bad'}">${s.sets.map(x=>x.a+'×'+x.b).join(' ')}</span>`:s.fim?'':'<span class="tag gold">ao vivo</span>'}</div>`).join('');
+  if(lg){const r=res(lg);h+=`<div class="hlg go" onclick="sessDetail('${lg.id}')"><div class="grow"><span class="tlb">Último jogo · ${fdate(lg.data)}</span><b>${esc(dnS(lg))}</b><span class="mut sm">× ${esc(lg.adv||'adversários')} · ${lg.sets.map(x=>x.a+'–'+x.b).join(' · ')}</span></div><div class="res ${r.win?'w':'l'}">${r.w}×${r.l}<small>${r.win?'Vitória':'Derrota'}</small></div></div>`}
+  const J=done.filter(s=>s.tipo==='jogo'&&s.sets.length),wins=J.filter(s=>res(s).win).length,ra=rallyAgg(done);
+  h+=`<div class="hk"><div><b>${wins}<small>/${J.length}</small></b><span>vitórias</span></div><div><b>${ra.so.t?pc(ra.so.w,ra.so.t)+'%':'–'}</b><span>side-out</span></div><div><b>${ra.sv.t?pc(ra.sv.w,ra.sv.t)+'%':'–'}</b><span>ponto de saque</span></div></div>`;
+  h+=`<div class="hgo"><button onclick="U.hs='analise';U.at=U.at||'resumo';render();scrollTo(0,0)">${ic('chart',20)}<span>Análise</span></button><button onclick="U.hs='sessoes';render();scrollTo(0,0)">${ic('list',20)}<span>Sessões · ${all.length}</span></button></div>`;
   return h}
+function aFiltros(){
+  const all=SS(),evs=[...new Set(all.map(s=>s.evt).filter(Boolean))];
+  const sel=(key,arr,lab)=>`<select aria-label="${lab}" onchange="U.${key}=this.value;render()">${arr.map(([k,n])=>`<option value="${k}" ${U[key]===k?'selected':''}>${n}</option>`).join('')}</select>`;
+  return`<div class="afl">${sel('filt',[['todos','Jogos e treinos'],['jogo','Só jogos'],['treino','Só treinos']],'Tipo')}${sel('per',[['all','Sempre'],['7','7 dias'],['30','30 dias']],'Período')}${sel('who',[['n','Nossa dupla'],['a','Adversários']],'Lado')}${S.duplas.length>1?sel('dp',[['','Todas as duplas']].concat(S.duplas.map(d=>[d.id,esc(dn(d.id))])),'Dupla'):''}${evs.length?sel('evf',[['','Todos os eventos']].concat(evs.map(x=>[esc(x),esc(x)])),'Evento'):''}</div>`}
+function vAnalise(){
+  const F=filt(),opp=U.who==='a';
+  let h=backBtn("U.hs=null;render()",'Início')+hero('Análise',F.length+' sessões no filtro',`<span class="row"><button class="btn lt sm" onclick="exportCsv(filt())">CSV</button><button class="btn lt sm" onclick="pdfReport(filt())">PDF</button></span>`);
+  h+=aFiltros();
+  h+=seg([['resumo','Resumo'],['mapa','Mapa'],['jog','Jogadores'],['box','Tabela']],'at',U.at||'resumo');
+  if(!F.length)return h+`<div class="card flat"><h3>Nenhuma sessão neste filtro</h3><div class="mut">Mude os filtros ou registre um novo jogo ou treino.</div></div>`;
+  const at=U.at||'resumo';
+  if(at==='resumo'){
+    const J=F.filter(s=>s.tipo==='jogo'&&s.sets.length),T=F.filter(s=>s.tipo==='treino'),wins=J.filter(s=>res(s).win).length,ra=rallyAgg(F);let conq=0,err=0;
+    F.forEach(s=>E(s).forEach(e=>{if(e.pl!=='a'&&e.pl!=='b')return;if(e.r==='p'&&['sq','at','bl'].includes(e.ac))conq++;if(e.r==='e')err++}));
+    h+=`<div class="tiles"><div class="tile"><b>${J.length}</b><span>jogos</span></div><div class="tile"><b>${wins}×${J.length-wins}</b><span>vitórias × derrotas</span></div><div class="tile"><b>${T.length}</b><span>treinos</span></div>
+    <div class="tile"><b>${ra.so.t?pc(ra.so.w,ra.so.t)+'%':'–'}</b><span>side-out ${ra.so.w}/${ra.so.t}</span></div><div class="tile"><b>${ra.sv.t?pc(ra.sv.w,ra.sv.t)+'%':'–'}</b><span>ponto de saque ${ra.sv.w}/${ra.sv.t}</span></div><div class="tile"><b class="${conq-err>=0?'up':'dn'}">${sgn(conq-err)}</b><span>pontos ${conq} × erros ${err}</span></div></div>`;
+    h+=`<div class="card"><h3>Evolução</h3>${spark(F)}</div>`}
+  else if(at==='mapa'){U.mt=U.mt||'mapa';h+=`<div class="row" style="margin:-2px 0 6px">${chips([['mapa','Onde a bola caiu'],['lado','Por lado']],'mt',U.mt)}</div>`+(U.mt==='lado'?ladoCard(F):mapCard(F,opp)).replace(/<h2>[^<]*<\/h2>/,'')}
+  else if(at==='jog'){const A=agg(F,opp),ns=Object.keys(A);if(!ns.length)return h+'<div class="card flat mut">Sem ações deste lado. No scout, alterne para “Adversários” para registrar.</div>';
+    if(!ns.includes(U.aj))U.aj=ns[0];h+=`<div class="row wrap" style="margin:-2px 0 6px">${ns.map(n=>`<button class="chip ${U.aj===n?'on':''}" onclick="U.aj=this.dataset.n;render()" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`+playerBlock(U.aj,A[U.aj])}
+  else h+=boxTable(agg(F,opp),'').replace(/<h2>[^<]*<\/h2>/,'');
+  return h}
+function vSessoes(){
+  const F=filt();
+  return backBtn("U.hs=null;render()",'Início')+hero('Sessões',F.length+' no filtro')+aFiltros()+(F.length?F.map(s=>`<div class="card go" onclick="sessDetail('${s.id}')"><div class="grow"><h3>${s.tipo==='jogo'?'Jogo vs '+esc(s.adv||'adversários'):'Treino: '+esc(s.adv||'geral')}</h3><div class="mut">${fdate(s.data)} · ${esc(dnS(s))}${s.evt?' · '+esc(s.evt):''}${s.by?' · por '+esc(s.by):''}</div></div>${s.tipo==='jogo'&&s.sets.length?`<span class="tag ${res(s).win?'ok':'bad'}">${s.sets.map(x=>x.a+'×'+x.b).join(' ')}</span>`:s.fim?'':'<span class="tag gold">ao vivo</span>'}</div>`).join(''):'<div class="card flat mut">Nenhuma sessão neste filtro.</div>')}
 
 function newSess(tp){
   if(!S.duplas.length){modal('Cadastre uma dupla',`<p>Antes de registrar, cadastre ao menos uma dupla.</p><button class="btn full" onclick="closeM();U.tab='mais';U.sub='duplas';render()">Ir para Duplas</button>`);return}
