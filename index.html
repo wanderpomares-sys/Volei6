@@ -490,6 +490,40 @@ body.aovivo #app{padding-bottom:24px}
 .rtr .chip{flex:1;justify-content:center;font-weight:800}
 .rtr .mut{flex:none;margin-right:2px}
 .bdgs:empty{display:none}
+
+.dhd{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 0 10px;border-bottom:3px solid var(--c);margin-bottom:10px}
+.dbk{width:40px;height:40px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.dtt{flex:1;min-width:0}.dtt h1{font:800 21px/1.15 var(--fd);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtt .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tib2{display:flex;gap:6px}.tib2 button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tib2 button.dg{color:var(--bad)}
+.addr{gap:6px;margin:0 0 8px;align-items:center}.addr input{margin:0}.addr .btn{min-height:44px;padding:0 12px}
+.glist{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.gr2{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:50px}
+.gr2+.gr2{border-top:1px solid var(--line)}
+.gn{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gn small{color:var(--mut);font-weight:700}
+.gst{display:flex;background:var(--soft);border-radius:10px;padding:2px}
+.gst button{width:32px;height:30px;border:0;border-radius:8px;background:none;color:var(--mut);font-weight:800;cursor:pointer}
+.gst button.on.sim{background:var(--ok);color:#fff}.gst button.on.talvez{background:var(--a-torneio);color:#1B2440}.gst button.on.nao{background:var(--bad);color:#fff}
+.gac{display:flex;gap:2px}.gac button{width:28px;height:30px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:800;cursor:pointer}
+.gpg{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--mut);margin:0}
+.gr2 input[type=checkbox]{width:22px;height:22px;margin:0}
+.gr2 .x{width:30px;height:30px}
+.glist label.gr2{margin:0;display:flex;flex-direction:row;font-size:15px;color:var(--ink)}
+
+.stp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;margin-bottom:10px}
+.stp3>div{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.stp3 i{font:800 13px var(--fn);font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--gold);color:#1B2440}
+.stp3 b{font-size:13px;line-height:1.2;margin-top:4px}.stp3 span{color:var(--mut);font-size:11.5px;line-height:1.25}
+.hero{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:14px}
+.hero h1{font-size:26px}
+.hero .hi{width:40px;height:40px;border-radius:13px}
+.hero .sub{font-size:13.5px;margin-top:2px}
+svg.court{max-width:140px;margin:4px auto}
+.tiles:not(.t2) .tile b{font-size:clamp(16px,5vw,21px);white-space:nowrap}
+.cxl{padding:4px 6px}.cxr{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:9px 6px;text-align:left;color:inherit;font:inherit;cursor:pointer;border-bottom:1px solid var(--line)}.cxl .cxr:last-child{border-bottom:0}.cxr.card{border:1px solid var(--line);padding:10px 12px;margin:8px 0}.cxr b{display:block;font-size:15px}.cxr small{color:var(--mut);font-size:12px}.cxi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--a-caixa) 35%,transparent);flex:none}
+.mg3{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}.mg3 .mt2{padding:8px 6px!important;min-height:0!important;flex-direction:column!important;text-align:center!important;gap:4px!important}.mg3 .mt2 b{font-size:12px!important;line-height:1.2}.mg3 .ci{width:30px!important;height:30px!important}
+.mfr{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center}.mfr select{margin:0;min-width:0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -579,6 +613,8 @@ const seg=(arr,key,cur)=>`<div class="seg" role="tablist">${arr.map(([k,n])=>`<b
 const HT={scout:['chart','scout'],torneios:['trophy','torneios'],eventos:['party','eventos'],caixa:['wallet','caixa'],mais:['grid','mais'],duplas:['users'],ag:['cal'],msg:['chat'],eq:['gear'],carreira:['chart'],manual:['book']};
 const heroT=()=>(U.tab==='mais'&&U.sub&&HT[U.sub])?U.sub:(HT[U.tab]?U.tab:'scout');
 const hero=(t,sub,right)=>{const k=heroT(),ico=HT[k][0];return`<div class="hero" data-t="${k}"><div class="row sp"><div class="hrow"><span class="hi">${ic(ico,24)}</span><h1>${t}</h1></div>${right||''}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`}
+const dHead=(back,title,sub,acts,c)=>`<div class="dhd" style="--c:${c||'var(--a-mais)'}"><button class="dbk" onclick="${back}" aria-label="Voltar">${ic('back',20)}</button><div class="dtt"><h1>${title}</h1>${sub?`<div class="mut sm">${sub}</div>`:''}</div><span class="tib2">${acts||''}</span></div>`;
+const ibtn=(code,icon,lab,cls)=>`<button class="${cls||''}" onclick="${code}" aria-label="${lab}" title="${lab}">${ic(icon,18)}</button>`;
 const backBtn=(code,label)=>`<button class="btn sec sm" style="margin:0 0 8px" onclick="${code}">${ic('back',16)}${label||'Voltar'}</button>`;
 
 /* ---------- sincronização (db da página) ---------- */
@@ -742,8 +778,7 @@ function mapCard(F,opp){
   const mf=U.mf,pts=[],names=new Set();
   F.forEach(s=>E(s).forEach(e=>{if(e.x==null||isOpp(e)!==opp||e.ac!==mf.ac)return;names.add(pname(s,e.pl));if(mf.pl&&pname(s,e.pl)!==mf.pl)return;pts.push(e)}));
   const cnt={p:0,n:0,e:0};pts.forEach(p=>cnt[p.r]++);
-  return`<h2>Mapa da quadra</h2><div class="card"><div class="row wrap">${['sq','at','rc','df'].map(k=>`<button class="chip ${mf.ac===k?'on':''}" onclick="U.mf.ac='${k}';U.mf.pl='';render()">${ACTS.find(c=>c.k===k).n}</button>`).join('')}<button class="chip ${mf.heat?'on':''}" onclick="U.mf.heat=!U.mf.heat;render()">Calor</button></div>
-  <select id="mf_p" aria-label="Jogador" onchange="U.mf.pl=this.value;render()"><option value="">Todos os jogadores</option>${[...names].map(n=>`<option ${mf.pl===n?'selected':''}>${esc(n)}</option>`).join('')}</select>${court(pts,false,mf.heat)}
+  return`<div class="card"><div class="mfr"><select aria-label="Fundamento" onchange="U.mf.ac=this.value;U.mf.pl='';render()">${['sq','at','rc','df'].map(k=>`<option value="${k}" ${mf.ac===k?'selected':''}>${ACTS.find(c=>c.k===k).n}</option>`).join('')}</select><select id="mf_p" aria-label="Jogador" onchange="U.mf.pl=this.value;render()"><option value="">Todos</option>${[...names].map(n=>`<option ${mf.pl===n?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="chip ${mf.heat?'on':''}" onclick="U.mf.heat=!U.mf.heat;render()">Calor</button></div>${court(pts,false,mf.heat)}
   <div class="mut sm" style="text-align:center">${pts.length?`${pts.length} marcações onde a bola caiu · <span class="up">verde ${cnt.p}</span> · cinza ${cnt.n} · <span class="dn">vermelho ${cnt.e}</span>`:'Nenhuma marcação ainda. No scout, use “Marcar na quadra” depois de registrar a ação.'}</div></div>`}
 
 /* ---------- Scout: lista e estatísticas ---------- */
@@ -947,11 +982,12 @@ function vCarreira(){
   const cnt={};F.forEach(s=>s.pn.forEach(n=>{cnt[n]=cnt[n]||{j:0,t:0,d:new Set()};cnt[n][s.tipo==='jogo'?'j':'t']++;cnt[n].d.add(dnS(s))}));
   const g=(n,k)=>A[n][k]||{p:0,n:0,e:0,rs:0,rn:0},T=o=>o.p+o.n+o.e;
   const chip=(k,l,cur,fn)=>`<button class="chip ${cur===k?'on':''}" onclick="${fn}('${k}')">${l}</button>`;
-  let h=backBtn("U.sub=null;render()",'Mais')+hero('Carreira','Números de cada jogador ao longo do tempo')+
-   `<div class="row wrap">${chip('all','Todos os anos',cy,'setCy')}${yrs.map(y=>chip(y,y,cy,'setCy')).join('')}</div>
-    <div class="row wrap" style="margin-top:6px">${chip('all','Jogos e treinos',tp,'setCtp')}${chip('jogo','Só jogos',tp,'setCtp')}${chip('treino','Só treinos',tp,'setCtp')}</div>`;
+  let h=dHead("U.sub=null;render()",'Carreira','Números de cada jogador ao longo do tempo','','var(--a-jogo)')+
+   `<div class="afl"><select aria-label="Ano" onchange="setCy(this.value)"><option value="all">Todos os anos</option>${yrs.map(y=>`<option ${cy===y?'selected':''}>${y}</option>`).join('')}</select><select aria-label="Tipo" onchange="setCtp(this.value)">${[['all','Jogos e treinos'],['jogo','Só jogos'],['treino','Só treinos']].map(([k,l])=>`<option value="${k}" ${tp===k?'selected':''}>${l}</option>`).join('')}</select></div>`;
   if(!names.length)return h+'<div class="card flat mut" style="margin-top:10px">Nenhuma sessão registrada neste período.</div>';
-  h+=names.sort().map(n=>{
+  if(!names.includes(U.cj))U.cj=names.sort()[0];
+  h+=`<div class="row wrap tgc">${names.sort().map(n=>`<button class="chip ${U.cj===n?'on':''}" data-n="${esc(n)}" onclick="U.cj=this.dataset.n;render()">${esc(n)}</button>`).join('')}</div>`;
+  h+=[U.cj].map(n=>{
     const sq=g(n,'sq'),rc=g(n,'rc'),at=g(n,'at'),bl=g(n,'bl'),c=cnt[n]||{j:0,t:0,d:new Set()};
     const mine=F.filter(s=>s.pn.includes(n));
     return`<div class="card"><div class="row sp"><h3 style="margin:0">${esc(n)}</h3><span class="tag">${c.j} jogos · ${c.t} treinos</span></div>
@@ -1155,6 +1191,7 @@ function vTorneio(T){
   if(!secs.some(x=>x[0]===U.tsec))U.tsec='jogos';
   const real=T.jogos.filter(j=>!j.bye),done=real.filter(j=>j.sa!=null).length,tot=real.length,nd=[...new Set(T.g.flat())].filter(Boolean).length;
   let h=backBtn("U.tview=null;render()",'Torneios');
+  if(U.tsec!=='jogos'){h=dHead("U.tview=null;render()",esc(T.nome),`${done}/${tot} jogos · ${esc(tFase(T))}`,'','var(--a-torneio)')+seg(secs,'tsec',U.tsec)+(U.tsec==='classif'?tClassif(T):caixaT(T));return h}
   h+=`<section class="tcov"><div class="tcov-in"><div class="ttop"><span class="tk">${ic('trophy',15)} ${TIPOS[T.tipo][0]}</span><span class="tib"><button onclick="tvHelp()" aria-label="Placar na TV">${ic('tv',18)}</button><button onclick="msgT('${T.id}')" aria-label="Mensagem">${ic('chat',18)}</button>${can('edit')?`<button onclick="ask('Excluir este torneio?','delT(\\'${T.id}\\')')" aria-label="Excluir">${ic('trash',18)}</button>`:''}</span></div><h1>${esc(T.nome)}</h1>
    <div class="tmeta"><span>${ic('cal',15)}${fdate(T.data)||'Sem data'}</span>${T.local?`<span>${ic('pin',15)}${esc(T.local)}</span>`:''}<span>${ic('ball',15)}${FMT[T.fmt].n}</span></div>
    <div class="tstat"><div><b>${done}<small>/${tot}</small></b><span>jogos</span></div><div><b>${nd}</b><span>duplas</span></div><div><b class="tf">${esc(tFase(T))}</b><span>fase</span></div></div>
@@ -1182,8 +1219,9 @@ function tJogos(T){
     else if(!T.ko)h+=`<div class="mut sm" style="margin-top:6px">O mata-mata é liberado quando todos os jogos dos grupos tiverem placar.</div>`}
   return h}
 function tClassif(T){
-  const q=T.tipo==='liga'?1:(T.ng>1?2:(T.g[0].length>=4?4:2));
-  return T.g.map((_,i)=>`<h2>${T.ng>1?'Grupo '+'AB'[i]:'Classificação'}</h2><div class="ttab"><div class="tr th"><span>#</span><span>Dupla</span><span>V</span><span>J</span><span>Sets</span><span>Pontos</span></div>${standing(T,i).map((x,p)=>`<div class="tr ${p<q?'q':''} ${p===0?'p1':''}"><span><i class="pos">${p+1}</i></span><span class="tn">${esc(dn(x.id))}</span><span><b>${x.V}</b></span><span>${x.J}</span><span>${sgn(x.ssd)}</span><span>${x.pp}–${x.pc}</span></div>`).join('')}</div>`).join('')+
+  const q=T.tipo==='liga'?1:(T.ng>1?2:(T.g[0].length>=4?4:2));if(!(U.tgi<T.g.length))U.tgi=0;const i=U.tgi;
+  return(T.ng>1?`<div class="row wrap tgc">${T.g.map((_,k)=>`<button class="chip ${i===k?'on':''}" onclick="U.tgi=${k};render()">Grupo ${'AB'[k]}</button>`).join('')}</div>`:'')+
+  `<div class="ttab"><div class="tr th"><span>#</span><span>Dupla</span><span>V</span><span>J</span><span>Sets</span><span>Pontos</span></div>${standing(T,i).map((x,p)=>`<div class="tr ${p<q?'q':''} ${p===0?'p1':''}"><span><i class="pos">${p+1}</i></span><span class="tn">${esc(dn(x.id))}</span><span><b>${x.V}</b></span><span>${x.J}</span><span>${sgn(x.ssd)}</span><span>${x.pp}–${x.pc}</span></div>`).join('')}</div>`+
   `<div class="tleg"><span><i class="pos q"></i>${T.tipo==='liga'?'Campeã':'Classifica para o mata-mata'}</span><span>Desempate: vitórias, saldo de sets, saldo de pontos e pontos feitos.</span></div>`}
 function msgT(id){
   modal('Mensagem do torneio',`<div class="col"><button class="btn sec" onclick="closeM();showMsg(txtT('${id}','conv'))">Convite</button><button class="btn sec" onclick="closeM();showMsg(txtT('${id}','tab'))">Classificação</button><button class="btn sec" onclick="closeM();showMsg(txtT('${id}','jog'))">Jogos e resultados</button></div>`)}
@@ -1199,12 +1237,13 @@ function txtT(id,k){
 function partic(T){return[...new Set(T.g.flat())].map(dup).filter(Boolean)}
 function caixaTotals(T){const F=T.fin,P=partic(T),n=P.filter(d=>F.pagos[d.id]).length,rec=n*(+F.taxa||0),des=F.desp.reduce((a,x)=>a+x.v,0),pre=(F.premios||[]).reduce((a,x)=>a+x.v,0);return{n,rec,des,pre,saldo:rec-des-pre}}
 function caixaT(T){
-  const F=T.fin,P=partic(T),c=caixaTotals(T);
-  return`<div class="card"><label style="margin-top:0">Inscrição por dupla (R$)<input type="number" inputmode="decimal" value="${F.taxa||''}" onchange="getT('${T.id}').fin.taxa=+this.value;render()"></label></div>
-  <div class="tiles"><div class="tile"><b>${brl(c.rec)}</b><span>arrecadado</span></div><div class="tile"><b>${brl(c.des+c.pre)}</b><span>despesas e prêmios</span></div><div class="tile"><b class="${c.saldo<0?'dn':'up'}">${brl(c.saldo)}</b><span>saldo</span></div></div>
-  <h2>Inscrições (${c.n}/${P.length} pagas)</h2><div class="card">${P.map(d=>`<div class="rowi"><span style="flex:1">${esc(dn(d.id))}</span><input type="checkbox" ${F.pagos[d.id]?'checked':''} onchange="getT('${T.id}').fin.pagos['${d.id}']=this.checked;render()" aria-label="Pago: ${esc(dn(d.id))}"></div>`).join('')}</div>
-  <h2>Despesas</h2><div class="card"><div class="row"><input id="d_t" placeholder="Arbitragem, bolas, troféu…" aria-label="Descrição"><input id="d_v" type="number" inputmode="decimal" placeholder="R$" style="max-width:100px" aria-label="Valor"></div><button class="btn full" style="margin-top:8px" onclick="addDesp('${T.id}','desp')">Adicionar despesa</button>${F.desp.map((x,i)=>`<div class="rowi"><span style="flex:1">${esc(x.t)}</span><b>${brl(x.v)}</b><button class="x" onclick="getT('${T.id}').fin.desp.splice(${i},1);render()" aria-label="Remover">${ic('trash',16)}</button></div>`).join('')}</div>
-  <h2>Premiação</h2><div class="card"><div class="row"><input id="p_t" placeholder="1º lugar, 2º lugar…" aria-label="Prêmio"><input id="p_v" type="number" inputmode="decimal" placeholder="R$" style="max-width:100px" aria-label="Valor"></div><button class="btn full" style="margin-top:8px" onclick="addDesp('${T.id}','premios')">Adicionar prêmio</button>${(F.premios||[]).map((x,i)=>`<div class="rowi"><span style="flex:1">${esc(x.t)}</span><b>${brl(x.v)}</b><button class="x" onclick="getT('${T.id}').fin.premios.splice(${i},1);render()" aria-label="Remover">${ic('trash',16)}</button></div>`).join('')}</div>`}
+  const F=T.fin,P=partic(T),c=caixaTotals(T);U.tcx=U.tcx||'insc';
+  let h=`<div class="hk"><div><b>${brl(c.rec).replace('R$ ','')}</b><span>arrecadado</span></div><div><b>${brl(c.des+c.pre).replace('R$ ','')}</b><span>saídas</span></div><div><b class="${c.saldo<0?'dn':'up'}">${brl(c.saldo).replace('R$ ','')}</b><span>saldo (R$)</span></div></div>
+  <div class="row wrap tgc">${chips([['insc','Inscrições '+c.n+'/'+P.length],['desp','Despesas'],['premios','Prêmios']],'tcx',U.tcx)}</div>`;
+  if(U.tcx==='insc')return h+`<div class="row addr"><span class="mut sm" style="flex:1">Inscrição por dupla (R$)</span><input type="number" inputmode="decimal" style="max-width:110px" value="${F.taxa||''}" onchange="getT('${T.id}').fin.taxa=+this.value;render()" aria-label="Inscrição por dupla"></div><div class="glist">${P.map(d=>`<label class="gr2"><span class="gn">${esc(dn(d.id))}</span><span class="mut sm">${F.pagos[d.id]?'pago':'a pagar'}</span><input type="checkbox" ${F.pagos[d.id]?'checked':''} onchange="getT('${T.id}').fin.pagos['${d.id}']=this.checked;render()" aria-label="Pago: ${esc(dn(d.id))}"></label>`).join('')}</div>`;
+  const k=U.tcx,pre=k==='desp'?'d':'p',L=F[k]||[];
+  return h+`<div class="row addr"><input id="${pre}_t" placeholder="${k==='desp'?'Arbitragem, bolas, troféu…':'1º lugar, 2º lugar…'}" aria-label="Descrição"><input id="${pre}_v" type="number" inputmode="decimal" placeholder="R$" style="max-width:90px" aria-label="Valor"><button class="btn" onclick="addDesp('${T.id}','${k}')" aria-label="Adicionar">${ic('plus',18)}</button></div>
+  <div class="glist">${L.map((x,i)=>`<div class="gr2"><span class="gn">${esc(x.t)}</span><b>${brl(x.v)}</b><button class="x" onclick="getT('${T.id}').fin.${k}.splice(${i},1);render()" aria-label="Remover">${ic('trash',15)}</button></div>`).join('')||`<div class="gr2 mut">Nada lançado.</div>`}</div>`}
 function addDesp(tid,k){const T=getT(tid),pre=k==='desp'?'d':'p',x=+v(pre+'_v'),t=v(pre+'_t').trim();if(!t||!x){toast('Informe descrição e valor');return}(T.fin[k]=T.fin[k]||[]).push({t,v:x});render()}
 /* ---------- duplas ---------- */
 function vDuplas(){
@@ -1230,20 +1269,20 @@ function newEvento(){modal('Novo evento',`<label>Nome<input id="ev_n" placeholde
 function saveEvento(){const n=v('ev_n').trim();if(!n){toast('Informe o nome');return}const EV={id:uid(),nome:n,tipo:v('ev_t'),data:v('ev_d'),hora:v('ev_h'),local:v('ev_l').trim(),conv:[],itens:[],taxa:0,pix:'',obs:''};S.eventos.push(EV);U.eview=EV.id;U.esec='conv';closeM();render()}
 function vEvento(EV){
   const ti=ETIPOS[EV.tipo]||ETIPOS.outro;
-  let h=backBtn("U.eview=null;render()",'Eventos')+hero(esc(EV.nome),`${ti[0]} · ${fdate(EV.data)}${EV.hora?' às '+esc(EV.hora):''}${EV.local?'<br>'+esc(EV.local):''}`);
-  h+=`<div class="row wrap"><button class="btn sec sm" onclick="msgE('${EV.id}')">${ic('chat',16)}Mensagem</button>${can('edit')?`<button class="btn sec sm" onclick="ask('Excluir este evento?','delEvento(\\'${EV.id}\\')')">${ic('trash',16)}Excluir</button>`:''}</div>`;
+  let h=dHead("U.eview=null;render()",esc(EV.nome),`${ti[0]} · ${fdate(EV.data)}${EV.hora?' às '+esc(EV.hora):''}${EV.local?' · '+esc(EV.local):''}`,ibtn(`msgE('${EV.id}')`,'chat','Mensagem')+(can('edit')?ibtn(`ask('Excluir este evento?','delEvento(\\'${EV.id}\\')')`,'trash','Excluir','dg'):''),'var(--a-evento)');
   h+=seg([['conv','Convidados'],['compras','Compras'],['caixa','Caixa']],'esec',U.esec);
   if(U.esec==='conv')h+=evConv(EV);else if(U.esec==='compras')h+=evCompras(EV);else h+=evCaixa(EV);
   return h}
 function delEvento(id){S.eventos=S.eventos.filter(e=>e.id!==id);U.eview=null;render()}
 function evConv(EV){
-  const c=EV.conv,n=k=>c.filter(x=>x.ok===k).reduce((a,x)=>a+1+(+x.ac||0),0);
-  return`<div class="tiles"><div class="tile"><b class="up">${n('sim')}</b><span>vão</span></div><div class="tile"><b>${n('talvez')}</b><span>talvez</span></div><div class="tile"><b class="dn">${n('nao')}</b><span>não vão</span></div></div>
-  <div class="card"><div class="row"><input id="cv_n" placeholder="Nome do convidado" aria-label="Nome do convidado" onkeydown="if(event.key==='Enter')cvAdd('${EV.id}')"><button class="btn" onclick="cvAdd('${EV.id}')">Adicionar</button></div>
-  ${S.duplas.length?`<button class="btn sec sm" style="margin-top:8px" onclick="cvFromDuplas('${EV.id}')">Convidar todos os jogadores cadastrados</button>`:''}</div>`+
-  (c.length?c.map(x=>`<div class="card"><div class="row sp"><h3 style="margin:0">${esc(x.n)}</h3><button class="x" onclick="cvDel('${EV.id}','${x.id}')" aria-label="Remover">${ic('trash',16)}</button></div>
-   <div class="row wrap" style="margin-top:8px">${[['sim','Vou'],['talvez','Talvez'],['nao','Não vou']].map(([k,t])=>`<button class="chip ${x.ok===k?'on':''}" onclick="cvSet('${EV.id}','${x.id}','ok','${k}')">${t}</button>`).join('')}</div>
-   <div class="row sp" style="margin-top:8px"><div class="row"><span class="mut sm">Acompanhantes</span><button class="x" onclick="cvAc('${EV.id}','${x.id}',-1)" aria-label="Menos">−</button><b>${x.ac||0}</b><button class="x" onclick="cvAc('${EV.id}','${x.id}',1)" aria-label="Mais">+</button></div><label class="row" style="margin:0"><span class="sm">Pago</span><input type="checkbox" ${x.pago?'checked':''} onchange="cvSet('${EV.id}','${x.id}','pago',this.checked)"></label></div></div>`).join(''):'<div class="card flat mut">Adicione os convidados e marque quem vai.</div>')}
+  const c=EV.conv,n=k=>c.filter(x=>x.ok===k).reduce((a,x)=>a+1+(+x.ac||0),0),pg=c.filter(x=>x.pago).length;
+  return`<div class="hk"><div><b class="up">${n('sim')}</b><span>vão</span></div><div><b>${n('talvez')}</b><span>talvez</span></div><div><b>${pg}<small>/${c.length}</small></b><span>pagaram</span></div></div>
+  <div class="row addr"><input id="cv_n" placeholder="Nome do convidado" aria-label="Nome do convidado" onkeydown="if(event.key==='Enter')cvAdd('${EV.id}')"><button class="btn" onclick="cvAdd('${EV.id}')" aria-label="Adicionar">${ic('plus',18)}</button>${S.duplas.length?`<button class="btn sec" onclick="cvFromDuplas('${EV.id}')" title="Convidar todos os jogadores" aria-label="Convidar todos os jogadores">${ic('users',18)}</button>`:''}</div>`+
+  (c.length?`<div class="glist">${c.map(x=>`<div class="gr2"><span class="gn">${esc(x.n)}${x.ac?` <small>+${x.ac}</small>`:''}</span>
+   <span class="gst">${[['sim','✓','Vou'],['talvez','?','Talvez'],['nao','✕','Não vou']].map(([k,t,l])=>`<button class="${x.ok===k?'on '+k:''}" onclick="cvSet('${EV.id}','${x.id}','ok','${k}')" aria-label="${l}" title="${l}">${t}</button>`).join('')}</span>
+   <span class="gac"><button onclick="cvAc('${EV.id}','${x.id}',-1)" aria-label="Menos acompanhantes">−</button><button onclick="cvAc('${EV.id}','${x.id}',1)" aria-label="Mais acompanhantes">+</button></span>
+   <label class="gpg"><input type="checkbox" ${x.pago?'checked':''} onchange="cvSet('${EV.id}','${x.id}','pago',this.checked)" aria-label="Pago: ${esc(x.n)}">R$</label>
+   <button class="x" onclick="cvDel('${EV.id}','${x.id}')" aria-label="Remover ${esc(x.n)}">${ic('trash',15)}</button></div>`).join('')}</div><div class="mut sm" style="margin-top:6px">✓ vai · ? talvez · ✕ não vai · +/− acompanhantes · R$ pago</div>`:'<div class="card flat mut">Adicione os convidados e marque quem vai.</div>')}
 function cvAdd(eid){const n=v('cv_n').trim();if(!n)return;getE(eid).conv.push({id:uid(),n,ok:'sim',ac:0,pago:false});render()}
 function cvFromDuplas(eid){const EV=getE(eid),have=new Set(EV.conv.map(x=>x.n));S.duplas.forEach(d=>[d.p1,d.p2].forEach(n=>{if(!have.has(n)){have.add(n);EV.conv.push({id:uid(),n,ok:'?',ac:0,pago:false})}}));render()}
 function cvSet(eid,cid,k,val){const x=getE(eid).conv.find(c=>c.id===cid);x[k]=val;render()}
@@ -1271,11 +1310,12 @@ function calcAdd(eid){const EV=getE(eid),a=+v('c_a')||0,c=+v('c_c')||0,p=a+c,L=[
 function evCaixa(EV){
   const t=etotals(EV),falta=EV.conv.filter(x=>x.ok==='sim'&&!x.pago);
   return`<div class="tiles"><div class="tile"><b>${brl(t.custo)}</b><span>custo</span></div><div class="tile"><b>${brl(t.arrec)}</b><span>arrecadado</span></div><div class="tile"><b class="${t.saldo<0?'dn':'up'}">${brl(t.saldo)}</b><span>saldo</span></div></div>
-  <div class="card"><div class="row sp"><span>Pessoas que vão</span><b>${t.pg}</b></div><div class="row sp" style="margin-top:6px"><span>Rateio sugerido por pessoa</span><b>${brl(t.sug)}</b></div>
-  <label>Valor cobrado por pessoa (R$). Em branco usa o sugerido.<input type="number" inputmode="decimal" value="${EV.taxa||''}" onchange="getE('${EV.id}').taxa=+this.value;render()"></label>
-  <label>Chave Pix para a cobrança<input value="${esc(EV.pix||'')}" onchange="getE('${EV.id}').pix=this.value"></label></div>
-  <h2>Falta pagar (${falta.length})</h2><div class="card">${falta.map(x=>`<div class="rowi"><span style="flex:1">${esc(x.n)}${x.ac?' +'+x.ac:''}</span><b>${brl((1+(+x.ac||0))*t.taxa)}</b></div>`).join('')||'<div class="mut">Ninguém pendente.</div>'}</div>
+  <button class="cxr card" onclick="evCobr('${EV.id}')"><span class="cxi">${ic('wallet',18)}</span><span class="grow"><b>${brl(t.taxa)} por pessoa</b><small>${t.pg} pessoas · sugerido ${brl(t.sug)}${EV.pix?' · Pix ok':' · sem Pix'}</small></span><span class="mut sm">Ajustar</span></button>
+  <div class="card"><div class="row sp"><b>Falta pagar</b><b class="dn">${falta.length}</b></div>${falta.slice(0,4).map(x=>`<div class="rowi"><span style="flex:1">${esc(x.n)}${x.ac?' +'+x.ac:''}</span><b>${brl((1+(+x.ac||0))*t.taxa)}</b></div>`).join('')||'<div class="mut sm">Ninguém pendente.</div>'}${falta.length>4?`<div class="mut sm">e mais ${falta.length-4}</div>`:''}</div>
   <button class="btn full" onclick="showMsg(txtE('${EV.id}','cobr'))">${ic('chat',18)}Mensagem de cobrança</button>`}
+function evCobr(id){const EV=getE(id),t=etotals(EV);modal('Cobrança do evento',`<div class="mut sm">Rateio sugerido: ${brl(t.sug)} por pessoa (${t.pg} pessoas).</div>
+  <label>Valor cobrado por pessoa (R$). Em branco usa o sugerido.<input type="number" inputmode="decimal" value="${EV.taxa||''}" onchange="getE('${id}').taxa=+this.value;save();render()"></label>
+  <label>Chave Pix para a cobrança<input value="${esc(EV.pix||'')}" onchange="getE('${id}').pix=this.value;save()"></label><button class="btn full" onclick="closeM();render()">Pronto</button>`)}
 function msgE(id){modal('Mensagem do evento',`<div class="col"><button class="btn sec" onclick="closeM();showMsg(txtE('${id}','conv'))">Convite</button><button class="btn sec" onclick="closeM();showMsg(txtE('${id}','lista'))">Quem vai</button><button class="btn sec" onclick="closeM();showMsg(txtE('${id}','compras'))">Lista de compras</button><button class="btn sec" onclick="closeM();showMsg(txtE('${id}','cobr'))">Cobrança do rateio</button></div>`)}
 function txtE(id,k){
   const EV=getE(id),t=etotals(EV),ti=(ETIPOS[EV.tipo]||ETIPOS.outro)[0];let s='';
@@ -1294,11 +1334,11 @@ function vCaixa(){
   const tt=S.torneios.map(t=>({t,c:caixaTotals(t)})),ee=S.eventos.map(e=>({e,x:etotals(e)}));
   const total=ledgerSaldo('time')+ledgerSaldo('arena')+tt.reduce((a,x)=>a+x.c.saldo,0)+ee.reduce((a,x)=>a+x.x.saldo,0);
   const sd=n=>`<b class="${n<0?'dn':'up'}">${brl(n)}</b>`;
+  const row=(go,icn,t,sub,v)=>`<button class="cxr" onclick="${go}"><span class="cxi">${ic(icn,18)}</span><span class="grow"><b>${t}</b><small>${sub}</small></span>${sd(v)}</button>`;
   let h=hero('Caixa','Time, arena, torneios e eventos')+`<div class="tiles t2"><div class="tile"><b class="${total<0?'dn':'up'}">${brl(total)}</b><span>saldo geral</span></div><div class="tile"><b>${S.torneios.length+S.eventos.length+2}</b><span>caixas</span></div></div>`;
-  h+=`<div class="card go" onclick="U.cview='time';render()"><span class="tag" style="padding:10px">${ic('users',22)}</span><div class="grow"><h3>Caixa do time</h3><div class="mut sm">Mensalidades, uniformes e material</div></div>${sd(ledgerSaldo('time'))}</div>
-  <div class="card go" onclick="U.cview='arena';render()"><span class="tag" style="padding:10px">${ic('wallet',22)}</span><div class="grow"><h3>Caixa da arena e do bar</h3><div class="mut sm">Aluguel, cantina, patrocínio e manutenção</div></div>${sd(ledgerSaldo('arena'))}</div>`;
-  if(tt.length)h+=`<h2>Torneios</h2>`+tt.map(({t,c})=>`<div class="card go" onclick="U.tab='torneios';U.tview='${t.id}';U.tsec='caixa';render()"><span class="tag" style="padding:10px">${ic('trophy',22)}</span><div class="grow"><h3>${esc(t.nome)}</h3><div class="mut sm">${c.n} inscrições pagas</div></div>${sd(c.saldo)}</div>`).join('');
-  if(ee.length)h+=`<h2>Eventos</h2>`+ee.map(({e,x})=>`<div class="card go" onclick="U.tab='eventos';U.eview='${e.id}';U.esec='caixa';render()"><span class="tag" style="padding:10px">${ic((ETIPOS[e.tipo]||ETIPOS.outro)[1],22)}</span><div class="grow"><h3>${esc(e.nome)}</h3><div class="mut sm">${x.pg} pessoas · rateio ${brl(x.taxa)}</div></div>${sd(x.saldo)}</div>`).join('');
+  h+=`<div class="card cxl">`+row("U.cview='time';render()",'users','Caixa do time','Mensalidade, uniforme, material',ledgerSaldo('time'))+row("U.cview='arena';render()",'wallet','Arena e bar','Aluguel, cantina, patrocínio',ledgerSaldo('arena'))
+   +tt.map(({t,c})=>row(`U.tab='torneios';U.tview='${t.id}';U.tsec='caixa';render()`,'trophy',esc(t.nome),`Torneio · ${c.n} inscrições pagas`,c.saldo)).join('')
+   +ee.map(({e,x})=>row(`U.tab='eventos';U.eview='${e.id}';U.esec='caixa';render()`,(ETIPOS[e.tipo]||ETIPOS.outro)[1],esc(e.nome),`Evento · ${x.pg} pessoas`,x.saldo)).join('')+`</div>`;
   return h}
 function vLedger(k){
   const L=S.cx[k],mes=today().slice(0,7),months=[...new Set([mes,...L.map(x=>x.data.slice(0,7))])].sort().reverse();
@@ -1353,12 +1393,13 @@ function vMsgHub(){
   `<h2>Eventos</h2>`+(S.eventos.map(e=>`<div class="card go" onclick="msgE('${e.id}')"><div class="grow"><h3>${esc(e.nome)}</h3></div><span class="tag">escolher</span></div>`).join('')||'<div class="card flat mut">Sem eventos.</div>')}
 function setRole(r){ROLE=r;ROLE_SET=true;try{localStorage.setItem('v6_role',r)}catch(e){}buildNav();if(!can('fin')&&U.tab==='caixa')U.tab=ROLE==='torcedor'?'torneios':'scout';if(ROLE==='torcedor'&&U.tab==='scout')U.tab='torneios';U.sub=null;render();scrollTo(0,0)}
 function vEq(){
-  return backBtn("U.sub=null;render()",'Mais')+hero('Equipe e dados',syncLabel())+
-  `<div class="card"><h3>Sincronização</h3><div class="mut sm">${CL_ON()?'Seus dados ficam na nuvem e acompanham sua conta em qualquer aparelho. Técnicos só veem as estatísticas das duplas que autorizarem. Gerencie em <b>Mais → Conta e acesso</b>.':'Sem login, os dados ficam só neste aparelho. Entre em <b>Mais → Conta e acesso</b> para guardar na nuvem e liberar técnicos.'}</div></div>
-  <div class="card"><label style="margin-top:0">Nome da arena ou do time<input id="e_r" value="${esc(S.eq.arena)}"></label><label>Técnico<input id="e_t" value="${esc(S.eq.tec)}"></label><label>Auxiliar ou estatístico<input id="e_a" value="${esc(S.eq.aux)}"></label><button class="btn full" onclick="S.eq.arena=v('e_r').trim();S.eq.tec=v('e_t').trim();S.eq.aux=v('e_a').trim();save();toast('Salvo')">Salvar</button></div>
-  <div class="card"><b>Meu perfil</b><div class="mut sm" style="margin:4px 0 8px">${(ROLES[ROLE]||ROLES.dono).n}: ${(ROLES[ROLE]||ROLES.dono).d}</div><button class="btn sec full" onclick="perfilPicker()">Trocar perfil</button><div class="mut sm" style="margin-top:8px">O perfil muda o que aparece na tela deste aparelho. Não é uma senha.</div></div></div>
-  <h2>Backup</h2><div class="card"><div class="mut sm">Cópia manual dos dados deste aparelho.</div><button class="btn full" style="margin:8px 0" onclick="copy(JSON.stringify(S))">Copiar backup</button><label>Restaurar (cole o backup)<textarea id="e_i" rows="3"></textarea></label><button class="btn sec full" onclick="restore()">Restaurar dados</button></div>
-  <h2>Testar</h2><div class="card"><button class="btn sec full" onclick="demo()">Carregar exemplo</button><button class="btn dng full" style="margin-top:8px" onclick="ask('Apagar TODOS os dados do app neste aparelho?','S=DEF();U.live=null;U.tview=null;U.eview=null;render()')">Apagar tudo</button></div>`}
+  U.eqs=U.eqs||'equipe';
+  let h=dHead("U.sub=null;render()",'Equipe e dados',syncLabel(),'','var(--a-mais)')+seg([['equipe','Equipe'],['perfil','Perfil'],['backup','Backup']],'eqs',U.eqs);
+  if(U.eqs==='equipe')return h+`<div class="card"><label style="margin-top:0">Nome da arena ou do time<input id="e_r" value="${esc(S.eq.arena)}"></label><label>Técnico<input id="e_t" value="${esc(S.eq.tec)}"></label><label>Auxiliar ou estatístico<input id="e_a" value="${esc(S.eq.aux)}"></label><button class="btn full" style="margin-top:12px" onclick="S.eq.arena=v('e_r').trim();S.eq.tec=v('e_t').trim();S.eq.aux=v('e_a').trim();save();toast('Salvo')">Salvar</button></div>`;
+  if(U.eqs==='perfil')return h+`<div class="card"><b>${(ROLES[ROLE]||ROLES.dono).n}</b><div class="mut sm" style="margin:4px 0 10px">${(ROLES[ROLE]||ROLES.dono).d}</div><button class="btn sec full" onclick="perfilPicker()">Trocar perfil</button><div class="mut sm" style="margin-top:8px">O perfil muda o que aparece na tela deste aparelho. Não é uma senha.</div></div>
+   <div class="card"><h3>Sincronização</h3><div class="mut sm">${CL_ON()?'Seus dados ficam na nuvem e acompanham sua conta em qualquer aparelho.':'Por enquanto os dados ficam só neste aparelho. A conta na nuvem chega numa próxima versão.'}</div></div>`;
+  return h+`<div class="card"><div class="mut sm">Cópia manual dos dados deste aparelho.</div><button class="btn full" style="margin:8px 0" onclick="copy(JSON.stringify(S))">Copiar backup</button><label>Restaurar (cole o backup)<textarea id="e_i" rows="3"></textarea></label><button class="btn sec full" style="margin-top:8px" onclick="restore()">Restaurar dados</button></div>
+  <div class="row"><button class="btn sec" style="flex:1" onclick="demo()">Carregar exemplo</button><button class="btn dng" style="flex:1" onclick="ask('Apagar TODOS os dados do app neste aparelho?','S=DEF();U.live=null;U.tview=null;U.eview=null;render()')">Apagar tudo</button></div>`}
 function restore(){try{const o=JSON.parse(v('e_i'));if(!o||!Array.isArray(o.duplas))throw 0;S=Object.assign(DEF(),o);norm();U.live=null;render();toast('Dados restaurados')}catch(e){toast('Backup inválido')}}
 function demo(){
   const N=[['Ana','Bia'],['Carla','Duda'],['Eva','Fer'],['Gabi','Lu'],['Rafa','Téo'],['Léo','Caio']];
@@ -1436,10 +1477,10 @@ const MAN=[
 ['#B7C4DD','dl','Instalar no celular','Vira um app de verdade',`<ol><li>Toque em <b>Instalar</b> no card azul da tela inicial.</li><li>Android: confirme a instalação. iPhone: Compartilhar › Adicionar à Tela de Início.</li><li>Depois é só abrir pelo ícone, como qualquer app.</li></ol>`]
 ];
 function vManual(){
-  return backBtn("U.sub=null;render()",'Mais')+hero('Manual','Aprenda a usar o app em poucos minutos')+
-  `<h2>Comece em 3 passos</h2><div class="card"><div class="stp" style="margin-top:0"><i>1</i><div><b>Cadastre a dupla</b><div class="mut sm">Mais › Duplas</div></div></div><div class="stp"><i>2</i><div><b>Toque em Novo jogo ou treino</b><div class="mut sm">Na tela inicial</div></div></div><div class="stp" style="margin-bottom:0"><i>3</i><div><b>Registre os lances</b><div class="mut sm">Ao salvar, as estatísticas aparecem sozinhas</div></div></div></div>
-  <h2>Cada função, passo a passo</h2><div class="man">${MAN.map(m=>`<details style="--c:${m[0]}"><summary><span class="ci">${ic(m[1],20)}</span><span>${m[2]}<small>${m[3]}</small></span></summary><div class="bd">${m[4]}</div></details>`).join('')}</div>${supCard()}`}
-
+  return dHead("U.sub=null;render()",'Manual','Toque num assunto para ver o passo a passo','','var(--a-treino)')+
+  `<div class="card stp3"><div><i>1</i><b>Cadastre a dupla</b><span>Mais › Duplas</span></div><div><i>2</i><b>Novo jogo ou treino</b><span>Na tela inicial</span></div><div><i>3</i><b>Registre os lances</b><span>As estatísticas aparecem sozinhas</span></div></div>
+  <div class="mg2 mg3">${MAN.map((m,i)=>`<button class="mt2" style="--c:${m[0]}" onclick="manAbrir(${i})"><span class="ci">${ic(m[1],20)}</span><b>${m[2]}</b></button>`).join('')}</div>${supCard()}`}
+function manAbrir(i){const m=MAN[i];modal(m[2],`<div class="man"><div class="bd" style="padding:0">${m[4]}</div></div>`)}
 /* ===== perfis ===== */
 const ROLES={
  dono:{n:'Dono da quadra',d:'Organiza torneios, eventos e caixa',v:'Vê tudo: scout, torneios, eventos, caixa e agenda.',i:'whistle',c:'#EDC97A'},
