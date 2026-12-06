@@ -32,6 +32,8 @@ button{cursor:pointer}
 /* topo */
 .top{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
 .top img{height:34px}
+.inst{--area:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--ln))}.inst .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);flex:none}
+.bk{flex:none;width:42px;height:42px;border-radius:14px;border:1px solid var(--ln);background:var(--s1);font:700 26px/1 var(--fb);color:var(--tx);display:grid;place-items:center;padding-bottom:3px}
 .top .nm{font:800 22px/1 var(--fd);letter-spacing:.02em}
 .top .nm small{display:block;font:600 11px/1.2 var(--fb);color:var(--mut);letter-spacing:0;margin-top:2px}
 .chipP{margin-left:auto;border:1px solid var(--ln);background:var(--s1);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--mut);display:flex;gap:6px;align-items:center;min-height:36px}
@@ -211,6 +213,7 @@ const IC={
  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
  ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 6l9-3 1 3"/>',
+ dl:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
  build:'<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/>'};
 const svg=(k,s)=>`<svg viewBox="0 0 24 24" width="${s||24}" height="${s||24}" aria-hidden="true">${IC[k]}</svg>`;
 
@@ -372,7 +375,7 @@ function render(keep){
  const pf=perf();if(!pf.tabs.includes(U.tab))U.tab='inicio';
  const T=TABS[U.tab];document.documentElement.style.setProperty('--area',`var(${T[2]})`);
  const y=keep?scrollY:0;
- $('#app').innerHTML=`<header class="top"><img src="img/marca.png" alt=""><div class="nm">${esc(S.time)}<small>Scout de vôlei de quadra</small></div><button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
+ $('#app').innerHTML=`<header class="top">${U.m||U.tor?'<button class="bk" data-a="back" aria-label="Voltar">‹</button>':''}<img src="img/marca.png" alt=""><div class="nm">${esc(S.time)}<small>Scout de vôlei de quadra</small></div><button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
  $('#nav').innerHTML=pf.tabs.map(k=>{const t=TABS[k];return `<button data-a="tab" data-t="${k}" style="--c:var(${t[2]})" class="${k===U.tab?'on':''}" ${k===U.tab?'aria-current="page"':''}>${svg(t[1])}${t[0]}</button>`}).join('');
  if(keep)scrollTo(0,y);else scrollTo(0,0);
  U.rotfx=0;
@@ -383,13 +386,20 @@ const V={};
 function nextItems(f,n){return S.agenda.filter(x=>!x.done&&x.data>=today()&&f(x)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,n)}
 const liveCard=g=>{const w=setsWon(g);return `<div class="card"><div class="row sp"><span class="tag" style="--c:var(--bad)">● AO VIVO</span><span class="sub">Set ${g.set} · sets ${w.n} × ${w.a}</span></div>
  <div class="score" style="margin-top:8px"><div><div class="t ${g.serve==='n'?'srv':''}">${esc(S.time)}</div><div class="p">${g.n}</div></div><div class="x">×</div><div><div class="t ${g.serve==='a'?'srv':''}">${esc(g.adv)}</div><div class="p">${g.a}</div></div></div></div>`};
+/* instalar: cartão fixo no Início até o app ser instalado */
+let deferredInst=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||(()=>{try{return localStorage.getItem('v6_inst')==='1'}catch(e){return false}})();
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;if(U.tab==='inicio')render(true)});
+window.addEventListener('appinstalled',()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}deferredInst=null;render(true);toast('App instalado!')});
+const instCard=()=>standalone()?'':`<div class="card inst"><div class="row"><span class="ic">${svg('dl',26)}</span><div class="grow"><b>Instale o Volei6</b><div class="sub">Abre pelo ícone na tela do celular, como um app.</div></div></div><button class="btn gold full" data-a="inst" style="margin-top:10px">Instalar app</button></div>`;
 V.inicio=()=>{const k=PERFIS[S.perfil]?S.perfil:'comissao';const g=cur();
  const H={comissao:['hero-salto.jpg','Comissão técnica',`Bom trabalho, ${first(FU(S.funcao).n)}`,'Agenda da semana e os números do time num lugar só.'],
   jogador:['hero-salto.jpg','Área do atleta',`Fala, ${first(P(S.me).nome)}!`,'Seus treinos, atendimentos e números.'],
   torcedor:['hero-arena.jpg','Torcida',`Vai, ${S.time}!`,'Placar ao vivo, próximos jogos e resultados.'],
   boleiro:['hero-rede.jpg','Boleiros','Escala da quadra','Seus jogos, sua posição e o checklist.'],
   clube:['hero-arena.jpg','Clube ou ginásio','Casa cheia','Agenda do ginásio, placar e TV.']}[k];
- let h=`<section class="hero" style="--img:url(img/${H[0]})"><div class="k">${H[1].toUpperCase()}</div><b>${esc(H[2])}</b><p>${H[3]}</p></section>`;
+ let h=instCard()+`<section class="hero" style="--img:url(img/${H[0]})"><div class="k">${H[1].toUpperCase()}</div><b>${esc(H[2])}</b><p>${H[3]}</p></section>`;
  if(g)h+=`<h2>Agora</h2>`+liveCard(g)+(k==='comissao'?`<button class="btn gold full" data-a="tab" data-t="scout">Abrir o scout</button>`:'');
  if(k==='comissao'){const {T}=agg(S.games.filter(x=>x.done));const af=new Set(S.agenda.filter(x=>!x.done&&x.afast).map(x=>x.pid)).size;
   h+=`<h2>Resumo</h2><div class="tiles"><div class="tile"><span>Side-out</span><b style="--c:var(--a-sta)">${T.so.t?pct(T.so.w,T.so.t)+'%':'–'}</b><small>pontos recebendo</small></div><div class="tile"><span>Afastados</span><b style="--c:var(--bad)">${can('h')?af:'–'}</b><small>${can('h')?'em tratamento':'sem acesso à saúde'}</small></div></div>`;
@@ -631,8 +641,8 @@ function pickFunc(){const ar=[...new Set(FUNC.map(f=>f.a))];
  ${ar.map(a=>`${areaHead(a)}${FUNC.filter(f=>f.a===a).map(f=>`<button class="pk fx" style="--c:${AREA[a][0]};padding:11px 14px" data-a="pickF" data-k="${f.k}"><span class="grow"><b>${f.n}</b><small>${f.d}</small></span></button>`).join('')}`).join('')}</div>`;scrollTo(0,0);$('#onb').scrollTop=0}
 
 /* ---------- modal e TV ---------- */
-function modal(h,lock){$('#modal').className='on';$('#modal').innerHTML=`<div class="bd" ${lock?'':'data-a="mclose"'}></div><div class="pnl" role="dialog" aria-modal="true">${h}</div>`}
-const closeM=()=>{$('#modal').className='';$('#modal').innerHTML=''};
+function modal(h,lock){ovOpen();$('#modal').className='on';$('#modal').innerHTML=`<div class="bd" ${lock?'':'data-a="mclose"'}></div><div class="pnl" role="dialog" aria-modal="true">${h}</div>`}
+const closeM=()=>{if(!$('#modal').className)return;$('#modal').className='';$('#modal').innerHTML='';ovClose()};
 const ask=(m,act,id,lbl)=>modal(`<p style="margin:0 0 14px;font-weight:700">${m}</p><div class="grid2"><button class="btn dng" data-a="${act}" ${id?`data-id="${id}"`:''}>${lbl||'Sim'}</button><button class="btn" data-a="mclose">Não</button></div>`);
 let tvI=null;
 function tvDraw(){const el=$('#tv');if(el.className!=='on')return;const g=cur()||S.games.filter(x=>x.done).slice(-1)[0];
@@ -644,39 +654,58 @@ function tvDraw(){const el=$('#tv');if(el.className!=='on')return;const g=cur()|
 
 /* ================= ações ================= */
 const A={};
-A.tab=d=>{U.tab=d.t;U.m=null;U.sel=null;sheet();render()};
-A.perfis=()=>onboard();
-A.onbx=()=>{$('#onb').hidden=true};
-A.pick=d=>{if(d.k==='comissao'){S.perfil='comissao';pickFunc();return}S.perfil=d.k;save();$('#onb').hidden=true;U.tab='inicio';U.agSet=0;U.ag='all';render();toast('Perfil: '+PERFIS[d.k].n)};
-A.pickF=d=>{S.funcao=d.k;save();if(!S.team)return teamScreen();$('#onb').hidden=true;U.tab='inicio';U.agSet=0;U.ag='all';render();toast(FU(d.k).n)};
+/* voltar: botão do app, botão e gesto do celular (history API) */
+const vst=()=>({tab:U.tab,m:U.m||null,tor:U.tor||null});
+const same=(a,b)=>a&&b&&a.tab===b.tab&&(a.m||null)===(b.m||null)&&(a.tor||null)===(b.tor||null);
+function go(o){Object.assign(U,o);U.sel=null;sheet();history.pushState(vst(),'');render()}
+function ovOpen(){if(!(history.state&&history.state.ov))history.pushState(Object.assign(vst(),{ov:1}),'')}
+function ovClose(){if(history.state&&history.state.ov)history.replaceState(vst(),'')}
+function hideOnb(){$('#onb').hidden=true;ovClose()}
+window.addEventListener('popstate',e=>{
+ if($('#modal').className){$('#modal').className='';$('#modal').innerHTML='';return}
+ if(U.sel){U.sel=null;sheet();return}
+ if($('#tv').className){tvOff();return}
+ if(!$('#onb').hidden&&S.perfil){hideOnb();return}
+ const st=e.state||{tab:'inicio'};if(same(st,vst())&&!st.ov){history.back();return}
+ U.tab=st.tab||'inicio';U.m=st.m;U.tor=st.tor;render()});
+A.back=()=>history.back();
+A.inst=async()=>{if(deferredInst){deferredInst.prompt();const r=await deferredInst.userChoice;deferredInst=null;if(r.outcome==='accepted'){try{localStorage.setItem('v6_inst','1')}catch(e){}render(true)}return}
+ if(isIOS())return modal(`<h3>Instalar no iPhone</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>Abra este app no <b>Safari</b></li><li>Toque em <b>Compartilhar</b> (quadrado com seta para cima)</li><li>Toque em <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol><button class="btn gold full" data-a="instOk">Já instalei</button><button class="btn full" data-a="mclose" style="margin-top:8px">Fechar</button>`);
+ modal(`<h3>Instalar o app</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>Abra no <b>Chrome</b></li><li>Toque no menu <b>⋮</b> no canto de cima</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></li></ol><button class="btn gold full" data-a="instOk">Já instalei</button><button class="btn full" data-a="mclose" style="margin-top:8px">Fechar</button>`)};
+A.instOk=()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}closeM();render(true)};
+A.tab=d=>{if(d.t===U.tab&&!U.m&&!U.tor)return;go({tab:d.t,m:null,tor:null})};
+A.perfis=()=>{onboard();ovOpen()};
+A.onbx=()=>history.back();
+A.pick=d=>{if(d.k==='comissao'){S.perfil='comissao';pickFunc();return}S.perfil=d.k;save();hideOnb();U.tab='inicio';U.agSet=0;U.ag='all';render();toast('Perfil: '+PERFIS[d.k].n)};
+A.pickF=d=>{S.funcao=d.k;save();if(!S.team)return teamScreen();hideOnb();U.tab='inicio';U.agSet=0;U.ag='all';render();toast(FU(d.k).n)};
 const mkCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r};
 A.tsave=async()=>{const nome=$('#tn').value.trim();if(!nome)return toast('Digite o nome do time');if(CL.busy)return;CL.busy=true;
  const v={nome,cidade:$('#tcid').value.trim(),cat:$('#tcat').value,naipe:$('#tnp').value};
  try{if(S.team&&S.team.id){const r=await tbl('v6_times').update({nome:v.nome,cidade:v.cidade,categoria:v.cat,naipe:v.naipe}).eq('id',S.team.id);if(r.error)throw r.error;Object.assign(S.team,v)}
   else{const r=await CL.sb.rpc('v6_criar_time',{p_nome:v.nome,p_cidade:v.cidade,p_categoria:v.cat,p_naipe:v.naipe,p_funcao:S.funcao,p_membro:CL.user.email||''});if(r.error)throw r.error;
    S.team=Object.assign(v,{id:r.data.id,code:r.data.codigo,admin:true,por:S.funcao});S.players=S.players.map(p=>p.ex?Object.assign(p,{del:true}):p);S.staff=[];S.agenda=[]}
-  S.time=v.nome;save();$('#onb').hidden=true;U.tab='mais';U.m='time';render();toast('Time salvo na nuvem')}catch(e){toast(cErr(e))}finally{CL.busy=false}};
+  S.time=v.nome;save();hideOnb();U.tab='mais';U.m='time';render();toast('Time salvo na nuvem')}catch(e){toast(cErr(e))}finally{CL.busy=false}};
 A.tjoin=async()=>{const c=$('#tcode').value.trim().toUpperCase();if(c.length<6)return toast('O código tem 6 letras ou números');if(!online())return teamScreen();
  const r=await CL.sb.rpc('v6_entrar',{p_codigo:c,p_perfil:S.perfil||'torcedor',p_funcao:S.perfil==='comissao'?S.funcao:null,p_membro:CL.user.email||''});if(r.error)return toast(cErr(r.error));
- $('#onb').hidden=true;await cloudLoad();U.tab='inicio';render();toast('Você entrou no time '+r.data.nome)};
-A.lin=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(r.error)return toast(cErr(r.error));CL.user=r.data.user;await cloudLoad();if(!S.team)teamScreen();else{$('#onb').hidden=true;render()}};
+ hideOnb();await cloudLoad();U.tab='inicio';render();toast('Você entrou no time '+r.data.nome)};
+A.lin=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(r.error)return toast(cErr(r.error));CL.user=r.data.user;await cloudLoad();if(!S.team)teamScreen();else{hideOnb();render()}};
 A.lup=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signUp({email:$('#le').value.trim(),password:$('#lp').value,options:{emailRedirectTo:location.origin+location.pathname}});if(r.error)return toast(cErr(r.error));if(!r.data.session)return toast('Conta criada. Confirme pelo link no seu e-mail e depois entre');CL.user=r.data.user;teamScreen()};
 A.lgo=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)toast(cErr(r.error))};
 A.lout=async()=>{await CL.sb.auth.signOut();CL.user=null;S.team=null;save();render();toast('Você saiu da conta')};
-A.tskip=()=>{$('#onb').hidden=true;U.tab='inicio';render()};
+A.tskip=()=>{hideOnb();U.tab='inicio';render()};
 A.tshare=()=>{const t=S.team;const txt=`Entre no time ${t.nome} no Volei6 Scout: ${location.origin+location.pathname} · código ${t.code}`;try{navigator.clipboard.writeText(txt);toast('Convite copiado')}catch(e){toast(t.code)}};
-A.tnew=()=>{$('#onb').hidden=false;teamScreen()};
-A.msub=d=>{if(d.k==='tv')return A.tv();if(d.k==='perfis')return onboard();U.m=d.k;render()};
-A.mback=()=>{U.m=null;render()};
+A.tnew=()=>{$('#onb').hidden=false;teamScreen();ovOpen()};
+A.msub=d=>{if(d.k==='tv')return A.tv();if(d.k==='perfis')return A.perfis();go({m:d.k})};
+A.mback=()=>history.back();
 A.first=(d,t)=>{U.first=d.v;document.querySelectorAll('#firstG .chip').forEach(b=>b.classList.toggle('on',b===t))};
 A.start=()=>{const lu=[0,1,2,3,4,5].map(i=>$('#lu'+i).value);const lib=$('#lib').value;
  if(lu.some(x=>!x))return toast('Escolha os 6 jogadores');if(new Set(lu).size<6)return toast('Jogador repetido na escalação');if(lib&&lu.includes(lib))return toast('O líbero não pode estar entre os 6');
  const g=newGame({adv:$('#adv').value.trim(),comp:$('#comp').value.trim(),first:U.first,lu,lib,libOn:$('#libOn').checked});S.games.push(g);S.cur=g.id;save();render();toast('Bom jogo!')};
-A.tok=d=>{U.sel={i:+d.i,f:null};sheet()};
+A.tok=d=>{U.sel={i:+d.i,f:null};ovOpen();sheet()};
 A.f=d=>{U.sel.f=d.k;sheet()};
 A.fback=()=>{U.sel.f=null;sheet()};
-A.close=()=>{U.sel=null;sheet()};
-A.q=d=>{const g=cur();const s=U.sel;const sl=slots(g)[s.i];rec(g,sl.pid,s.f,+d.q);U.sel=null;after()};
+A.close=()=>history.back();
+A.q=d=>{const g=cur();const s=U.sel;const sl=slots(g)[s.i];rec(g,sl.pid,s.f,+d.q);U.sel=null;ovClose();after()};
 A.pn=()=>{manual(cur(),'n');after()};
 A.pa=()=>{manual(cur(),'a');after()};
 A.undo=()=>{if(undo(cur()))after();else toast('Nada para desfazer')};
@@ -688,10 +717,11 @@ A.sub=()=>{const g=cur();if(g.subs>=S.cfg.subs)return toast('Substituições do 
 A.subOk=()=>{const g=cur();const i=+$('#sout').value,inn=$('#sin').value;if(!inn)return;g.ev.push({id:uid(),t:'sub',out:g.lu[i],inn,set:g.set,s:snap(g)});g.lu[i]=inn;g.subs++;closeM();save();render(true)};
 A.end=()=>ask('Encerrar o jogo agora? O set em andamento entra no resultado.','endOk',null,'Encerrar');
 A.endOk=()=>{const g=cur();if(g.n+g.a>0)g.sets.push({n:g.n,a:g.a});g.done=true;S.cur=null;closeM();save();U.tab='stats';U.stG=g.id;render()};
-A.gstat=d=>{U.stG=d.id;U.tab='stats';render()};
+A.gstat=d=>{U.stG=d.id;go({tab:'stats',m:null,tor:null})};
 A.stg=d=>{U.stG=d.id;render(true)};
-A.tv=()=>{$('#tv').className='on';tvDraw();clearInterval(tvI);tvI=setInterval(tvDraw,1000);try{$('#tv').requestFullscreen&&$('#tv').requestFullscreen()}catch(e){}};
-A.tvx=()=>{$('#tv').className='';clearInterval(tvI);try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}};
+A.tv=()=>{ovOpen();$('#tv').className='on';tvDraw();clearInterval(tvI);tvI=setInterval(tvDraw,1000);try{$('#tv').requestFullscreen&&$('#tv').requestFullscreen()}catch(e){}};
+function tvOff(){$('#tv').className='';clearInterval(tvI);try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+A.tvx=()=>history.back();
 A.day=d=>{U.day=U.day===d.d?null:d.d;render(true)};
 A.agf=d=>{U.ag=d.v;render(true)};
 A.anew=()=>agendaForm();
@@ -701,7 +731,7 @@ A.asave=()=>{const x={id:inTeam()?nid():uid(),ag:$('#fag').value,tipo:$('#ftp').
 A.adone=d=>{const x=S.agenda.find(y=>y.id===d.id);if(x){x.done=1;x.afast=0}save();render(true);cw(inTeam()&&tbl('v6_agenda').update({feito:true,afastado:false}).eq('id',d.id))};
 A.adel=d=>ask('Excluir este compromisso?','adelOk',d.id,'Excluir');
 A.adelOk=d=>{S.agenda=S.agenda.filter(x=>x.id!==d.id);closeM();save();render(true);cw(inTeam()&&tbl('v6_agenda').delete().eq('id',d.id))};
-A.topen=d=>{U.tor=d.id;render()};A.tback=()=>{U.tor=null;render()};
+A.topen=d=>go({tor:d.id});A.tback=()=>history.back();
 A.tnewT=()=>modal(`<h3>Novo torneio</h3><div class="fld"><label for="tnm">Nome</label><input id="tnm" placeholder="Copa de Verão" autocomplete="off"></div>
  <div class="fld"><label for="tfm">Formato</label><select id="tfm">${Object.entries(FMT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
  <div class="fld"><label for="tts">Times (um por linha)</label><textarea id="tts" rows="6">${esc(S.time)}\n</textarea></div><p class="sub sm" style="margin-top:-4px">Grupos e mata-mata: 2 grupos, os 2 melhores de cada vão para a semifinal. Mata-mata: até 8 times.</p>
@@ -741,7 +771,7 @@ A.pdelOk=d=>{const p=S.players.find(x=>x.id===d.id);if(p)p.del=1;closeM();save()
 A.sadd=()=>{const nome=$('#sn').value.trim();if(!nome)return toast('Digite o nome');const id=inTeam()?nid():uid(),f=$('#sf').value,tel=$('#stel').value.trim();S.staff.push({id,nome,f,tel});save();render(true);toast('Membro cadastrado');cw(inTeam()&&tbl('v6_comissao').insert({id,time_id:S.team.id,nome,funcao:f,tel}))};
 A.sdel=d=>ask('Remover este membro da comissão?','sdelOk',d.id,'Remover');
 A.sdelOk=d=>{S.staff=S.staff.filter(x=>x.id!==d.id);closeM();save();render(true);cw(inTeam()&&tbl('v6_comissao').delete().eq('id',d.id))};
-A.mclose=()=>closeM();
+A.mclose=()=>history.back();
 A.clrEx=()=>ask('Apagar o elenco, comissão, agenda e jogo de exemplo?','clrExOk',null,'Apagar');
 A.clrExOk=()=>{S.games=S.games.filter(g=>!g.demo);if(S.cur&&!S.games.find(g=>g.id===S.cur))S.cur=null;const used=new Set();S.games.forEach(g=>g.ev.forEach(e=>e.pid&&used.add(e.pid)));
  S.players=S.players.filter(p=>!p.ex||used.has(p.id));S.staff=S.staff.filter(s=>!s.ex);S.agenda=S.agenda.filter(x=>!x.ex);S.tor=S.tor.filter(x=>!x.ex);S.cx=S.cx.filter(x=>!x.ex);closeM();save();render();toast('Exemplos apagados')};
@@ -749,13 +779,15 @@ A.clrAll=()=>ask('Apagar TODOS os dados deste aparelho? Não dá para desfazer.'
 A.clrAllOk=()=>{const p=S.perfil,f=S.funcao;S={v:2,perfil:p,funcao:f,me:'',time:S.time,cfg:S.cfg,players:[],staff:[],agenda:[],games:[],cur:null,bol:{},_sim:1,tor:[],pal:[],cx:[]};closeM();save();render()};
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=A[t.dataset.a];if(f){if(t.tagName!=='INPUT')e.preventDefault();f(t.dataset,t)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#tv').className)A.tvx();else if(U.sel)A.close();else closeM()}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&($('#tv').className||U.sel||$('#modal').className||U.m||U.tor||(!$('#onb').hidden&&S.perfil)))history.back();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{const id=e.target.id;
  if(id==='apel'){S.apelido=e.target.value.trim();save()}
  if(id==='fag')$('#ftp').innerHTML=AGS[e.target.value].t.map(x=>`<option>${x}</option>`).join('');
  if(id==='cbo'){S.cfg.bo=+e.target.value;save()}if(id==='csubs'){S.cfg.subs=+e.target.value;save()}if(id==='ctime'){S.time=e.target.value.trim()||'Volei6';save();render(true)}});
 
 window.__v6={S:()=>S,rec,manual,undo,slots,setOver,nextSet,agg,newGame};
+history.replaceState(vst(),'');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!S.perfil)onboard();
 render();
 cloudBoot();
