@@ -341,7 +341,8 @@ const nid=()=>(crypto.randomUUID?crypto.randomUUID():uid());
 const cErr=e=>{const m=String((e&&e.message)||e||'Erro');if(/Invalid login/i.test(m))return'E-mail ou senha incorretos';if(/not confirmed/i.test(m))return'Confirme o e-mail antes de entrar';if(/already registered/i.test(m))return'Este e-mail já tem conta. Use Entrar';if(/at least|weak/i.test(m))return'A senha precisa ter pelo menos 6 caracteres';if(/codigo nao encontrado/i.test(m))return'Código não encontrado';if(/so tecnico/i.test(m))return'Só técnico, supervisor ou gerente cadastram o time';if(/Failed to fetch|NetworkError/i.test(m))return'Sem conexão';return m};
 const online=()=>!!(CL.sb&&CL.user);
 const inTeam=()=>online()&&S.team&&S.team.id;
-async function cloudBoot(){try{if(!window.supabase){authUi();return}CL.sb=window.supabase.createClient(SBU,SBK);const {data}=await CL.sb.auth.getSession();CL.user=data.session&&data.session.user||null;
+function authErrFromUrl(){try{const q=new URLSearchParams((location.hash||'').replace(/^#/,'')+'&'+location.search.replace(/^\?/,''));const e=q.get('error_description')||q.get('error');if(e){history.replaceState(history.state,'',location.pathname);setTimeout(()=>toast(/state/i.test(e)?'O login expirou. Toque em Entrar de novo':'Não deu para entrar: '+e.replace(/\+/g,' ')),600)}}catch(x){}}
+async function cloudBoot(){authErrFromUrl();try{if(!window.supabase){authUi();return}CL.sb=window.supabase.createClient(SBU,SBK);const {data}=await CL.sb.auth.getSession();CL.user=data.session&&data.session.user||null;
  CL.sb.auth.onAuthStateChange((ev,ss)=>{const was=!!CL.user;CL.user=ss&&ss.user||null;if(!was&&CL.user){toast('Conectado: '+(CL.user.email||''));cloudLoad().then(authUi)}});if(CL.user)await cloudLoad();else render(true);authUi()}catch(e){console.warn(e);authUi()}}
 /* depois do login: some o botão do Google e segue o fluxo */
 function authUi(){if($('#onb').hidden)return render(true);if(!S.perfil)return onboard();if(!CL.user&&needGate())return;if(CL.user&&!(S.team&&S.team.id)&&S.perfil==='comissao')return teamScreen();if(CL.user)hideOnb();render(true)}
@@ -721,6 +722,7 @@ function ovOpen(){if(!(history.state&&history.state.ov))history.pushState(Object
 function ovClose(){if(history.state&&history.state.ov)history.replaceState(vst(),'')}
 function hideOnb(){$('#onb').hidden=true;ovClose()}
 window.addEventListener('popstate',e=>{
+ if(e.state&&e.state.base){history.pushState(vst(),'');toast('Você já está na tela inicial');return}
  if($('#modal').className){$('#modal').className='';$('#modal').innerHTML='';return}
  if(U.sel){U.sel=null;sheet();return}
  if($('#tv').className){tvOff();return}
@@ -751,7 +753,7 @@ A.tjoin=async()=>{const c=$('#tcode').value.trim().toUpperCase();if(c.length<6)r
 
 A.lin=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(r.error)return toast(cErr(r.error));CL.user=r.data.user;await cloudLoad();toast('Conectado: '+(CL.user.email||''));authUi()};
 A.lup=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signUp({email:$('#le').value.trim(),password:$('#lp').value,options:{emailRedirectTo:location.origin+location.pathname}});if(r.error)return toast(cErr(r.error));if(!r.data.session)return toast('Conta criada. Confirme pelo link no seu e-mail e depois entre');CL.user=r.data.user;await cloudLoad();toast('Conta criada');authUi()};
-A.lgo=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(r.error)toast(cErr(r.error))};
+A.lgo=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');try{sessionStorage.setItem('v6_oauth','1')}catch(x){}const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(r.error)toast(cErr(r.error))};
 A.lout=async()=>{try{await CL.sb.auth.signOut()}catch(e){}CL.user=null;S.team=null;S.murC=null;S.skip=0;save();onboard();render();toast('Você saiu da conta')};
 A.tskip=()=>{hideOnb();U.tab='inicio';render()};
 A.tshare=()=>{const t=S.team;const txt=`Entre no time ${t.nome} no Volei6 Scout: ${location.origin+location.pathname} · código ${t.code}`;try{navigator.clipboard.writeText(txt);toast('Convite copiado')}catch(e){toast(t.code)}};
@@ -1104,6 +1106,7 @@ A.manT=d=>{U.manO=U.manO===+d.k?null:+d.k;render(true)};
 
 window.__v6={S:()=>S,rec,manual,undo,slots,setOver,nextSet,agg,newGame};
 history.replaceState(vst(),'');
+try{if(sessionStorage.getItem('v6_oauth')){sessionStorage.removeItem('v6_oauth');history.replaceState(Object.assign(vst(),{base:1}),'');history.pushState(vst(),'')}}catch(x){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!S.perfil){const o=$('#onb');o.hidden=false;o.innerHTML='<div class="in"><img class="logo" src="img/logo-dark.png" alt="Volei 6" style="width:130px"></div>'}
 render();
