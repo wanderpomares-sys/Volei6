@@ -731,7 +731,7 @@ window.addEventListener('popstate',e=>{
  const st=e.state||{tab:'inicio'};if(same(st,vst())&&!st.ov){history.back();return}
  U.tab=st.tab||'inicio';U.m=st.m;U.tor=st.tor;U.ev=st.ev;render()});
 A.back=()=>history.back();
-A.inst=async()=>{if(deferredInst){deferredInst.prompt();const r=await deferredInst.userChoice;deferredInst=null;if(r.outcome==='accepted'){try{localStorage.setItem('v6_inst','1')}catch(e){}render(true)}return}
+A.inst=async()=>{if(deferredInst){try{deferredInst.prompt();const r=await deferredInst.userChoice;deferredInst=null;if(r.outcome==='accepted'){toast('Instalando o Volei6...');render(true)}else toast('Tudo bem, você pode instalar depois');return}catch(e){deferredInst=null}}
  if(isIOS())return modal(`<h3>Instalar no iPhone</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>Abra este app no <b>Safari</b></li><li>Toque em <b>Compartilhar</b> (quadrado com seta para cima)</li><li>Toque em <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol><button class="btn gold full" data-a="instOk">Já instalei</button><button class="btn full" data-a="mclose" style="margin-top:8px">Fechar</button>`);
  modal(`<h3>Instalar o app</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>Abra no <b>Chrome</b></li><li>Toque no menu <b>⋮</b> no canto de cima</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></li></ol><button class="btn gold full" data-a="instOk">Já instalei</button><button class="btn full" data-a="mclose" style="margin-top:8px">Fechar</button>`)};
 A.instOk=()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}closeM();render(true)};
