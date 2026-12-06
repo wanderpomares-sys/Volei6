@@ -64,6 +64,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .hero{position:relative;border-radius:24px;filter:saturate(.88);overflow:hidden;min-height:210px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:1px solid color-mix(in srgb,var(--area) 30%,var(--ln));box-shadow:0 20px 50px -20px #000}
 .hero::before{content:'';position:absolute;inset:0;z-index:-2;background-image:var(--img);background-position:center;background-size:cover}
 .hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,23,28,.05) 0%,rgba(21,23,28,.55) 55%,rgba(21,23,28,.96) 100%),linear-gradient(90deg,rgba(21,23,28,.7),transparent 70%)}
+.hm{cursor:pointer}
 .hico{position:absolute;top:14px;right:14px;width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));z-index:0}
 .hero .k{font:700 12px/1 var(--fb);color:var(--area);letter-spacing:.04em;margin-bottom:8px}
 .hero b{font:800 36px/1 var(--fd);letter-spacing:.01em;text-wrap:balance}
@@ -423,7 +424,7 @@ function render(keep){
  const pf=perf();if(!pf.tabs.includes(U.tab))U.tab='inicio';
  const T=TABS[U.tab];document.documentElement.style.setProperty('--area',`var(${T[2]})`);
  const y=keep?scrollY:0;
- $('#app').innerHTML=`<header class="top">${U.m||U.tor?'<button class="bk" data-a="back" aria-label="Voltar">‹</button>':''}<img src="img/marca.png" alt=""><div class="nm">${esc(S.time)}<small>Scout de vôlei de quadra</small></div>${standalone()?'':`<button class="chipI" data-a="inst" aria-label="Instalar o app">${svg('dl',16)}Instalar</button>`}<button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
+ $('#app').innerHTML=`<header class="top">${U.m||U.tor?'<button class="bk" data-a="back" aria-label="Voltar">‹</button>':''}<img src="img/marca.png" alt="Início" data-a="home" class="hm"><div class="nm hm" data-a="home">${esc(S.time)}<small>Scout de vôlei de quadra</small></div>${standalone()?'':`<button class="chipI" data-a="inst" aria-label="Instalar o app">${svg('dl',16)}Instalar</button>`}<button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
  $('#nav').innerHTML=pf.tabs.map(k=>{const t=TABS[k];return `<button data-a="tab" data-t="${k}" style="--c:var(${t[2]})" class="${k===U.tab?'on':''}" ${k===U.tab?'aria-current="page"':''}>${svg(t[1])}${t[0]}</button>`}).join('');
  applyBanners();
  if(keep)scrollTo(0,y);else scrollTo(0,0);
@@ -743,6 +744,7 @@ A.inst=async()=>{if(deferredInst){try{deferredInst.prompt();const r=await deferr
  if(isIOS())return modal(`<h3>Instalar no iPhone</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>Abra este app no <b>Safari</b></li><li>Toque em <b>Compartilhar</b> (quadrado com seta para cima)</li><li>Toque em <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol><button class="btn gold full" data-a="instOk">Já instalei</button><button class="btn full" data-a="mclose" style="margin-top:8px">Fechar</button>`);
  modal(`<h3>Instalar o app</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>Abra no <b>Chrome</b></li><li>Toque no menu <b>⋮</b> no canto de cima</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></li></ol><button class="btn gold full" data-a="instOk">Já instalei</button><button class="btn full" data-a="mclose" style="margin-top:8px">Fechar</button>`)};
 A.instOk=()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}closeM();render(true)};
+A.home=()=>{go({tab:'inicio',m:null,tor:null,ev:null});scrollTo(0,0)};
 A.tab=d=>{if(d.t===U.tab&&!U.m&&!U.tor)return;go({tab:d.t,m:null,tor:null,ev:null})};
 A.perfis=()=>{profileScreen();ovOpen()};
 A.lskip=()=>{S.skip=1;save();if(S.perfil){hideOnb();render()}else profileScreen()};
