@@ -154,6 +154,7 @@ textarea{min-height:76px;resize:vertical}
 #nav .on{color:var(--ink);background:var(--c)}
 /* folhas e modais */
 #sheet,#modal{position:fixed;inset:0;z-index:40;display:none}
+#modal{z-index:60}#toast{z-index:70}
 #sheet.on,#modal.on{display:block}
 .bd{position:absolute;inset:0;background:rgba(8,9,12,.7)}
 .pnl{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--bg2);border:1px solid var(--ln);border-bottom:0;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}
