@@ -207,6 +207,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .gbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:16px;border:0;background:#fff;color:#1F1F1F;font-weight:800;font-size:16px;box-shadow:0 8px 20px -10px #000}
 .ou{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:12px 0}.ou::before,.ou::after{content:'';flex:1;height:1px;background:var(--ln)}
 .top .nm{flex:1;min-width:0}.top .nm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chipP,.chipI{flex:none;white-space:nowrap}.chipI{margin-left:auto;border:0;background:var(--gold);color:#15171C;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;display:flex;gap:5px;align-items:center;min-height:36px}.chipI+.chipP{margin-left:6px}
+#onb .tag1{text-align:center;color:#E6E1D6;margin:0 0 16px;font-size:15px}
+#onb .gate .card{margin-bottom:12px}
 #prt{display:none}
 @media print{@page{margin:14mm}:root{color-scheme:light}html,body{background:#fff none!important;color:#111;transition:none!important}#prt *{color:#111!important;opacity:1!important}#prt .pk4 span{color:#666!important}body>*:not(#prt){display:none!important}#prt{display:block!important;font:12px/1.4 Manrope,Arial,sans-serif;color:#111}
 #prt .ph{display:flex;gap:14px;align-items:center;border-bottom:3px solid #C9A44A;padding-bottom:10px}#prt .ph img{height:60px}#prt h1{font:800 28px/1 'Barlow Condensed',Arial;margin:0;color:#111}#prt h2{font:800 18px/1 'Barlow Condensed',Arial;margin:16px 0 6px;color:#111}#prt h2::before{display:none}
@@ -339,10 +341,10 @@ const nid=()=>(crypto.randomUUID?crypto.randomUUID():uid());
 const cErr=e=>{const m=String((e&&e.message)||e||'Erro');if(/Invalid login/i.test(m))return'E-mail ou senha incorretos';if(/not confirmed/i.test(m))return'Confirme o e-mail antes de entrar';if(/already registered/i.test(m))return'Este e-mail já tem conta. Use Entrar';if(/at least|weak/i.test(m))return'A senha precisa ter pelo menos 6 caracteres';if(/codigo nao encontrado/i.test(m))return'Código não encontrado';if(/so tecnico/i.test(m))return'Só técnico, supervisor ou gerente cadastram o time';if(/Failed to fetch|NetworkError/i.test(m))return'Sem conexão';return m};
 const online=()=>!!(CL.sb&&CL.user);
 const inTeam=()=>online()&&S.team&&S.team.id;
-async function cloudBoot(){try{if(!window.supabase)return;CL.sb=window.supabase.createClient(SBU,SBK);const {data}=await CL.sb.auth.getSession();CL.user=data.session&&data.session.user||null;
- CL.sb.auth.onAuthStateChange((ev,ss)=>{const was=!!CL.user;CL.user=ss&&ss.user||null;if(!was&&CL.user){toast('Conectado: '+(CL.user.email||''));cloudLoad().then(authUi)}});if(CL.user)await cloudLoad();else render(true);authUi()}catch(e){console.warn(e)}}
+async function cloudBoot(){try{if(!window.supabase){authUi();return}CL.sb=window.supabase.createClient(SBU,SBK);const {data}=await CL.sb.auth.getSession();CL.user=data.session&&data.session.user||null;
+ CL.sb.auth.onAuthStateChange((ev,ss)=>{const was=!!CL.user;CL.user=ss&&ss.user||null;if(!was&&CL.user){toast('Conectado: '+(CL.user.email||''));cloudLoad().then(authUi)}});if(CL.user)await cloudLoad();else render(true);authUi()}catch(e){console.warn(e);authUi()}}
 /* depois do login: some o botão do Google e segue o fluxo */
-function authUi(){if($('#onb').hidden)return render(true);if(!S.perfil)return onboard();if(CL.user&&!(S.team&&S.team.id)&&S.perfil==='comissao')return teamScreen();if(CL.user)hideOnb();render(true)}
+function authUi(){if($('#onb').hidden)return render(true);if(!S.perfil)return onboard();if(!CL.user&&needGate())return;if(CL.user&&!(S.team&&S.team.id)&&S.perfil==='comissao')return teamScreen();if(CL.user)hideOnb();render(true)}
 async function cloudLoad(){if(!online())return;try{
  const m=await CL.sb.from('v6_membros').select('time_id,perfil,funcao,admin,nome').eq('user_id',CL.user.id).order('criado',{ascending:false}).limit(1);if(m.error)throw m.error;
  const mb=m.data[0];if(!mb){render(true);return}
@@ -418,7 +420,7 @@ function render(keep){
  const pf=perf();if(!pf.tabs.includes(U.tab))U.tab='inicio';
  const T=TABS[U.tab];document.documentElement.style.setProperty('--area',`var(${T[2]})`);
  const y=keep?scrollY:0;
- $('#app').innerHTML=`<header class="top">${U.m||U.tor?'<button class="bk" data-a="back" aria-label="Voltar">‹</button>':''}<img src="img/marca.png" alt=""><div class="nm">${esc(S.time)}<small>Scout de vôlei de quadra</small></div>${standalone()?'':`<button class="chipI" data-a="inst" aria-label="Instalar o app">${svg('dl',16)}Instalar</button>`}<button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
+ $('#app').innerHTML=`<header class="top">${U.m||U.tor?'<button class="bk" data-a="back" aria-label="Voltar">‹</button>':''}<img src="img/marca.png" alt=""><div class="nm">${esc(S.time)}<small>Scout de vôlei de quadra</small></div><button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
  $('#nav').innerHTML=pf.tabs.map(k=>{const t=TABS[k];return `<button data-a="tab" data-t="${k}" style="--c:var(${t[2]})" class="${k===U.tab?'on':''}" ${k===U.tab?'aria-current="page"':''}>${svg(t[1])}${t[0]}</button>`}).join('');
  if(keep)scrollTo(0,y);else scrollTo(0,0);
  U.rotfx=0;
@@ -433,7 +435,7 @@ const liveCard=g=>{const w=setsWon(g);return `<div class="card"><div class="row 
 let deferredInst=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||(()=>{try{return localStorage.getItem('v6_inst')==='1'}catch(e){return false}})();
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;try{localStorage.removeItem('v6_inst')}catch(x){}render(true);if(!$('#onb').hidden&&!S.perfil)onboard()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;try{localStorage.removeItem('v6_inst')}catch(x){}render(true)});
 window.addEventListener('appinstalled',()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}deferredInst=null;render(true);toast('App instalado!')});
 const instCard=()=>standalone()?'':`<div class="card inst"><div class="row"><span class="ic">${svg('dl',26)}</span><div class="grow"><b>Instale o Volei6</b><div class="sub">Abre pelo ícone na tela do celular, como um app.</div></div></div><button class="btn gold full" data-a="inst" style="margin-top:10px">Instalar app</button></div>`;
 V.inicio=()=>{const k=PERFIS[S.perfil]?S.perfil:'comissao';const g=cur();
@@ -666,10 +668,23 @@ V.caixa=()=>{if(!canCx())return `<div class="card"><b>Caixa restrito</b><p class
 async function cxAdd(x){S.cx.push(x);save();render(true);cw(inTeam()&&tbl('v6_caixa').insert({id:x.id,time_id:S.team.id,tipo:x.tipo,cat:x.cat,descr:x.descr,valor:x.valor,data:x.data,ref:x.ref||''}))}
 
 /* ---------- perfis ---------- */
-function onboard(){const el=$('#onb');el.hidden=false;
- el.innerHTML=`<div class="in"><img class="logo" src="img/logo-dark.png" alt="Volei 6"><p style="text-align:center;color:#E6E1D6;margin:0 0 22px">Scout, agenda e comissão técnica do seu time de vôlei.</p>
- ${instCard()}${CL.user?`<div class="card glass row sp" style="margin-bottom:16px"><div class="grow"><span class="sub sm">Conectado como</span><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis">${esc(CL.user.email||'')}</div></div><button class="btn sm" data-a="lout">Sair / trocar</button></div>`:`${gBtn()}<button class="btn full" data-a="lmail" style="margin-top:8px">Entrar com e-mail e senha</button><p class="sub sm" style="text-align:center;margin:8px 0 18px">Com a conta, o time fica salvo na nuvem. Você também pode só escolher um perfil e testar.</p>`}<h2 style="justify-content:center">Como você vai usar?</h2>${Object.entries(PERFIS).map(([k,p])=>`<button class="pk ${S.perfil===k?'on':''}" style="--c:${p.c}" data-a="pick" data-k="${k}"><span class="ic">${svg(p.i)}</span><span class="grow"><b>${p.n}</b><small>${p.d}</small></span><span class="chev">›</span></button>`).join('')}
- ${S.perfil?'<button class="btn full" data-a="onbx" style="margin-top:6px">Cancelar</button>':''}</div>`}
+const needGate=()=>!CL.user&&!S.skip;
+function onboard(){needGate()?gate():profileScreen()}
+/* tela 1: entrada (login e instalar) */
+function gate(){const el=$('#onb');el.hidden=false;
+ el.innerHTML=`<div class="in gate"><img class="logo" src="img/logo-dark.png" alt="Volei 6" style="width:130px"><p class="tag1">Scout, agenda e comissão técnica do seu time de vôlei.</p>
+ <div class="card glass">${gBtn()}<p class="ou"><span>ou com e-mail</span></p>
+ <div class="fld"><label for="le">E-mail</label><input id="le" type="email" inputmode="email" autocomplete="email"></div><div class="fld"><label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password"></div>
+ <div class="grid2"><button class="btn gold" data-a="lin">Entrar</button><button class="btn" data-a="lup">Criar conta</button></div></div>
+ ${standalone()?'':`<button class="btn full" data-a="inst" style="margin-top:2px">${svg('dl',18)} Instalar o app no celular</button>`}
+ <button class="btn full" data-a="lskip" style="background:transparent;margin-top:6px">Continuar sem conta</button>
+ <p class="sub sm" style="text-align:center">Sem conta, os dados ficam só neste aparelho.</p></div>`;el.scrollTop=0}
+/* tela 2: escolha do perfil */
+function profileScreen(){const el=$('#onb');el.hidden=false;
+ el.innerHTML=`<div class="in"><img class="logo" src="img/logo-dark.png" alt="Volei 6" style="width:130px">
+ ${CL.user?`<p class="sub" style="text-align:center;margin:-4px 0 14px">${esc(CL.user.email||'')} · <a href="#" data-a="lout" style="color:var(--gold)">sair</a></p>`:''}
+ <h2 style="justify-content:center">Como você vai usar?</h2>${Object.entries(PERFIS).map(([k,p])=>`<button class="pk ${S.perfil===k?'on':''}" style="--c:${p.c}" data-a="pick" data-k="${k}"><span class="ic">${svg(p.i)}</span><span class="grow"><b>${p.n}</b><small>${p.d}</small></span><span class="chev">›</span></button>`).join('')}
+ ${S.perfil?'<button class="btn full" data-a="onbx" style="margin-top:6px">Cancelar</button>':''}</div>`;el.scrollTop=0}
 function teamScreen(){const pode=S.perfil==='comissao'&&CRIA.includes(S.funcao);if(!online()){$('#onb').innerHTML=`<div class="in"><img class="logo" src="img/marca.png" alt="" style="width:110px"><h2 style="justify-content:center">Seu time</h2>${loginCard()}<button class="btn full" data-a="tskip" style="background:transparent">Agora não</button></div>`;return}
  $('#onb').innerHTML=`<div class="in"><img class="logo" src="img/marca.png" alt="" style="width:110px"><h2 style="justify-content:center">Seu time</h2>
  <p class="sub" style="text-align:center;margin-top:-4px">Toda comissão técnica trabalha para um time.</p>
@@ -718,7 +733,8 @@ A.inst=async()=>{if(deferredInst){deferredInst.prompt();const r=await deferredIn
  modal(`<h3>Instalar o app</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>Abra no <b>Chrome</b></li><li>Toque no menu <b>⋮</b> no canto de cima</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></li></ol><button class="btn gold full" data-a="instOk">Já instalei</button><button class="btn full" data-a="mclose" style="margin-top:8px">Fechar</button>`)};
 A.instOk=()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}closeM();render(true)};
 A.tab=d=>{if(d.t===U.tab&&!U.m&&!U.tor)return;go({tab:d.t,m:null,tor:null,ev:null})};
-A.perfis=()=>{onboard();ovOpen()};
+A.perfis=()=>{profileScreen();ovOpen()};
+A.lskip=()=>{S.skip=1;save();if(S.perfil){hideOnb();render()}else profileScreen()};
 A.onbx=()=>history.back();
 A.pick=d=>{if(d.k==='comissao'){S.perfil='comissao';pickFunc();return}S.perfil=d.k;save();hideOnb();U.tab='inicio';U.agSet=0;U.ag='all';render();toast('Perfil: '+PERFIS[d.k].n)};
 A.pickF=d=>{S.funcao=d.k;save();if(!S.team)return teamScreen();hideOnb();U.tab='inicio';U.agSet=0;U.ag='all';render();toast(FU(d.k).n)};
@@ -732,12 +748,11 @@ A.tsave=async()=>{const nome=$('#tn').value.trim();if(!nome)return toast('Digite
 A.tjoin=async()=>{const c=$('#tcode').value.trim().toUpperCase();if(c.length<6)return toast('O código tem 6 letras ou números');if(!online())return teamScreen();
  const r=await CL.sb.rpc('v6_entrar',{p_codigo:c,p_perfil:S.perfil||'torcedor',p_funcao:S.perfil==='comissao'?S.funcao:null,p_membro:CL.user.email||''});if(r.error)return toast(cErr(r.error));
  hideOnb();await cloudLoad();U.tab='inicio';render();toast('Você entrou no time '+r.data.nome)};
-A.lmail=()=>{$('#onb').innerHTML=`<div class="in"><img class="logo" src="img/marca.png" alt="" style="width:110px"><h2 style="justify-content:center">Entrar ou criar conta</h2>${loginCard()}<button class="btn full" data-a="lback" style="background:transparent">Voltar</button></div>`;$('#onb').scrollTop=0};
-A.lback=()=>onboard();
+
 A.lin=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(r.error)return toast(cErr(r.error));CL.user=r.data.user;await cloudLoad();toast('Conectado: '+(CL.user.email||''));authUi()};
 A.lup=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signUp({email:$('#le').value.trim(),password:$('#lp').value,options:{emailRedirectTo:location.origin+location.pathname}});if(r.error)return toast(cErr(r.error));if(!r.data.session)return toast('Conta criada. Confirme pelo link no seu e-mail e depois entre');CL.user=r.data.user;await cloudLoad();toast('Conta criada');authUi()};
 A.lgo=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(r.error)toast(cErr(r.error))};
-A.lout=async()=>{try{await CL.sb.auth.signOut()}catch(e){}CL.user=null;S.team=null;S.murC=null;save();if(!$('#onb').hidden&&!S.perfil)onboard();render();toast('Você saiu. Entre com outra conta quando quiser')};
+A.lout=async()=>{try{await CL.sb.auth.signOut()}catch(e){}CL.user=null;S.team=null;S.murC=null;S.skip=0;save();onboard();render();toast('Você saiu da conta')};
 A.tskip=()=>{hideOnb();U.tab='inicio';render()};
 A.tshare=()=>{const t=S.team;const txt=`Entre no time ${t.nome} no Volei6 Scout: ${location.origin+location.pathname} · código ${t.code}`;try{navigator.clipboard.writeText(txt);toast('Convite copiado')}catch(e){toast(t.code)}};
 A.tnew=()=>{$('#onb').hidden=false;teamScreen();ovOpen()};
@@ -1086,7 +1101,7 @@ A.manT=d=>{U.manO=U.manO===+d.k?null:+d.k;render(true)};
 window.__v6={S:()=>S,rec,manual,undo,slots,setOver,nextSet,agg,newGame};
 history.replaceState(vst(),'');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(!S.perfil)onboard();
+if(!S.perfil){const o=$('#onb');o.hidden=false;o.innerHTML='<div class="in"><img class="logo" src="img/logo-dark.png" alt="Volei 6" style="width:130px"></div>'}
 render();
 cloudBoot();
 }
