@@ -64,6 +64,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .hero{position:relative;border-radius:24px;filter:saturate(.88);overflow:hidden;min-height:210px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:1px solid color-mix(in srgb,var(--area) 30%,var(--ln));box-shadow:0 20px 50px -20px #000}
 .hero::before{content:'';position:absolute;inset:0;z-index:-2;background-image:var(--img);background-position:center;background-size:cover}
 .hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,23,28,.05) 0%,rgba(21,23,28,.55) 55%,rgba(21,23,28,.96) 100%),linear-gradient(90deg,rgba(21,23,28,.7),transparent 70%)}
+.hico{position:absolute;top:14px;right:14px;width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));z-index:0}
 .hero .k{font:700 12px/1 var(--fb);color:var(--area);letter-spacing:.04em;margin-bottom:8px}
 .hero b{font:800 36px/1 var(--fd);letter-spacing:.01em;text-wrap:balance}
 .hero p{margin:6px 0 0;color:#E6E1D6;font-size:14px;max-width:32ch}
@@ -433,7 +434,8 @@ const V={};
    A cada 6 meses: criar a pasta nova e mudar BSET. */
 const BSET='2026-2';
 const BKEY={'COMISSÃO TÉCNICA':'inicio-comissao','ÁREA DO ATLETA':'inicio-jogador','TORCIDA':'inicio-torcida','BOLEIROS':'inicio-boleiro','CLUBE OU GINÁSIO':'inicio-clube','SCOUT AO VIVO':'scout','NÚMEROS':'numeros','AGENDA':'agenda','JOGOS':'jogos','ESCALA':'escala','TORNEIOS':'torneios','PALPITES':'palpites','CAIXA DO TIME':'caixa','PRIVACIDADE':'privacidade','PREPARAÇÃO FÍSICA':'fisico','EVENTOS':'eventos','MURAL':'mural','MANUAL':'manual','RELATÓRIOS':'relatorios'};
-function applyBanners(){document.querySelectorAll('.hero').forEach(h=>{if(h.dataset.bn)return;const k=h.querySelector('.k'),b=h.querySelector('b');const key=(b&&b.textContent.trim()==='Mais')?'mais':BKEY[(k&&k.textContent.trim().toUpperCase())||''];if(!key)return;h.dataset.bn=key;const old=h.style.getPropertyValue('--img').trim()||'none';h.style.setProperty('--img',`url(img/banners/${BSET}/${key}.jpg),${old}`)})}
+const HICO={caixa:'bau',scout:'prancheta',fisico:'halter',agenda:'saude',privacidade:'saude'};
+function applyBanners(){document.querySelectorAll('.hero').forEach(h=>{if(h.dataset.bn)return;const k=h.querySelector('.k'),b=h.querySelector('b');const key=(b&&b.textContent.trim()==='Mais')?'mais':BKEY[(k&&k.textContent.trim().toUpperCase())||''];if(!key)return;h.dataset.bn=key;const ic=HICO[key];if(ic&&!h.querySelector('.hico')){const i=document.createElement('img');i.className='hico';i.src='img/icons/'+ic+'.png';i.alt='';h.appendChild(i)}const old=h.style.getPropertyValue('--img').trim()||'none';h.style.setProperty('--img',`url(img/banners/${BSET}/${key}.jpg),${old}`)})}
 
 /* ---------- Início ---------- */
 function nextItems(f,n){return S.agenda.filter(x=>!x.done&&x.data>=today()&&f(x)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,n)}
