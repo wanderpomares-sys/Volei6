@@ -340,7 +340,9 @@ const cErr=e=>{const m=String((e&&e.message)||e||'Erro');if(/Invalid login/i.tes
 const online=()=>!!(CL.sb&&CL.user);
 const inTeam=()=>online()&&S.team&&S.team.id;
 async function cloudBoot(){try{if(!window.supabase)return;CL.sb=window.supabase.createClient(SBU,SBK);const {data}=await CL.sb.auth.getSession();CL.user=data.session&&data.session.user||null;
- CL.sb.auth.onAuthStateChange((ev,ss)=>{const was=!!CL.user;CL.user=ss&&ss.user||null;if(!was&&CL.user)cloudLoad()});if(CL.user)await cloudLoad();else render(true)}catch(e){console.warn(e)}}
+ CL.sb.auth.onAuthStateChange((ev,ss)=>{const was=!!CL.user;CL.user=ss&&ss.user||null;if(!was&&CL.user){toast('Conectado: '+(CL.user.email||''));cloudLoad().then(authUi)}});if(CL.user)await cloudLoad();else render(true);authUi()}catch(e){console.warn(e)}}
+/* depois do login: some o botão do Google e segue o fluxo */
+function authUi(){if($('#onb').hidden)return render(true);if(!S.perfil)return onboard();if(CL.user&&!(S.team&&S.team.id)&&S.perfil==='comissao')return teamScreen();if(CL.user)hideOnb();render(true)}
 async function cloudLoad(){if(!online())return;try{
  const m=await CL.sb.from('v6_membros').select('time_id,perfil,funcao,admin,nome').eq('user_id',CL.user.id).order('criado',{ascending:false}).limit(1);if(m.error)throw m.error;
  const mb=m.data[0];if(!mb){render(true);return}
