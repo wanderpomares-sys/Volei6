@@ -6,6 +6,22 @@
 <meta name="theme-color" content="#15171C">
 <title>Volei6 Scout</title>
 <meta name="description" content="Scout de vôlei de quadra: jogo ao vivo, estatísticas, agendas médica, de fisioterapia e de treino, comissão técnica e torcida.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Volei6">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://wanderpomares-sys.github.io/Volei6/">
+<meta property="og:title" content="Volei6 · Scout de vôlei na palma da mão">
+<meta property="og:description" content="Jogo ao vivo, estatísticas, agenda médica e de treino, comissão técnica, torneios e torcida num app só.">
+<meta property="og:image" content="https://wanderpomares-sys.github.io/Volei6/img/og.jpg">
+<meta property="og:image:secure_url" content="https://wanderpomares-sys.github.io/Volei6/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Volei6: scout de vôlei de quadra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Volei6 · Scout de vôlei na palma da mão">
+<meta name="twitter:description" content="Jogo ao vivo, estatísticas, agenda médica e de treino, comissão técnica, torneios e torcida num app só.">
+<meta name="twitter:image" content="https://wanderpomares-sys.github.io/Volei6/img/og.jpg">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -183,6 +199,11 @@ textarea{min-height:76px;resize:vertical}
 .mapc .dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);border:2px solid #15171C;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .lg{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:-1px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.man{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,var(--s1)),var(--s1) 60%);border:1px solid color-mix(in srgb,var(--c) 22%,var(--ln));border-radius:20px;margin-bottom:10px;overflow:hidden}
+.man summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}.man summary::-webkit-details-marker{display:none}
+.man summary .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);flex:none}.man summary b{flex:1;font:800 21px/1.05 var(--fd);letter-spacing:.01em}
+.man summary .chev{transition:transform .2s}.man[open] summary .chev{transform:rotate(90deg)}
+.man .mb{padding:0 14px 8px}.man .mi{padding:10px 0;border-top:1px solid var(--ln)}.man .mi b{color:var(--c)}.man .mi p{margin:3px 0 0;font-size:14px;color:#E6E1D6}
 #prt{display:none}
 @media print{@page{margin:14mm}:root{color-scheme:light}html,body{background:#fff none!important;color:#111;transition:none!important}#prt *{color:#111!important;opacity:1!important}#prt .pk4 span{color:#666!important}body>*:not(#prt){display:none!important}#prt{display:block!important;font:12px/1.4 Manrope,Arial,sans-serif;color:#111}
 #prt .ph{display:flex;gap:14px;align-items:center;border-bottom:3px solid #C9A44A;padding-bottom:10px}#prt .ph img{height:60px}#prt h1{font:800 28px/1 'Barlow Condensed',Arial;margin:0;color:#111}#prt h2{font:800 18px/1 'Barlow Condensed',Arial;margin:16px 0 6px;color:#111}#prt h2::before{display:none}
@@ -995,6 +1016,63 @@ document.addEventListener('change',e=>{const id=e.target.id;const g=gameSel&&gam
  if(id==='rvid'&&g){g.video=e.target.value.trim();if(!g.t0&&g.ev[0])g.t0=g.ev[0].ts||0;save()}
  if(id==='rvoff'&&g){g.vOff=parseT(e.target.value);save()}
  if(id==='mapOn'){S.cfg.mapa=e.target.checked?1:0;save()}});
+
+/* ---------- manual do app ---------- */
+IC.book='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>';
+const MANUAL=[
+ ['Primeiros passos','#E8CB7A','home',[
+  ['Escolher o perfil','Na primeira vez, toque em como você vai usar o app: Comissão técnica, Jogador, Torcedor, Boleiro ou Clube. Para trocar depois, toque no seu perfil no canto de cima.'],
+  ['Instalar no celular','No Início aparece o cartão "Instalar app". No Android, toque em Instalar. No iPhone, abra no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".'],
+  ['Voltar','Use a seta no canto de cima ou o botão voltar do celular. Funciona em todas as telas.'],
+  ['Dados de exemplo','O app vem com um time de exemplo para você testar. Para limpar, vá em Mais › Dados deste aparelho › Apagar exemplos.']]],
+ ['Conta e time','#C9A27E','build',[
+  ['Criar conta','Em Mais › Meu time, digite e-mail e senha e toque em Criar conta. Confirme pelo link que chega no e-mail e depois toque em Entrar.'],
+  ['Cadastrar o time','Só técnico, supervisor ou gerente cadastram o time. Depois de cadastrar, o app mostra um código de 6 letras.'],
+  ['Convidar a comissão e os atletas','Toque em "Copiar convite" e mande no grupo. Cada pessoa cria a conta, escolhe o perfil e entra com o código.'],
+  ['O que fica na nuvem','Elenco, comissão, agenda, torneios, palpites, caixa, eventos, avaliação física e autorizações. Os jogos do scout ficam no aparelho de quem anotou.']]],
+ ['Scout ao vivo','#A9CFAE','ball',[
+  ['Começar um jogo','Na aba Scout, preencha o adversário, quem saca primeiro e a escalação nas 6 posições. Escolha o líbero se tiver. Toque em Começar jogo.'],
+  ['Anotar um lance','Toque no jogador na quadra, escolha o fundamento (saque, recepção, ataque, bloqueio, levantamento ou defesa) e o resultado. Ace, ponto de ataque e bloqueio já somam ponto. Erros dão ponto ao adversário.'],
+  ['Pontos sem jogador','Use "+1 erro do adversário" ou "+1 ponto deles" quando o lance não for de um jogador seu.'],
+  ['Rodízio e líbero','O time gira sozinho quando recupera o saque. O líbero entra no lugar do central no fundo e nunca saca.'],
+  ['Tempo, substituição e desfazer','Os botões ficam abaixo da quadra. Desfazer volta o último lance, inclusive o placar e o rodízio.'],
+  ['Fim do set e do jogo','O app avisa quando o set acaba. Para parar antes, toque em Encerrar.'],
+  ['Mapa da quadra','Ao começar o jogo, ligue "Marcar onde a bola caiu". Depois de cada saque ou ataque, toque no lugar da quadra do adversário onde a bola caiu.'],
+  ['Vídeo do jogo','Cole o link do YouTube ao começar. Em Números, cada lance vira um link que abre o vídeo naquele momento. Se a gravação começou antes, ajuste o início em Mais › Relatórios.']]],
+ ['Números','#A9C6E8','chart',[
+  ['Side-out','Porcentagem de pontos que o time ganha quando o adversário saca. Quanto maior, melhor a virada de bola.'],
+  ['Break-point','Porcentagem de pontos que o time ganha quando está sacando.'],
+  ['Eficiência de ataque','(pontos − erros − bloqueados) ÷ total de ataques.'],
+  ['Recepção','Nota de 0 a 3. Recepção positiva é a soma das perfeitas e das boas.'],
+  ['Pontos por rodízio','Mostra em qual das 6 posições do levantador o time rende mais e onde perde mais pontos.'],
+  ['Filtrar por jogo','Toque no nome do jogo no topo da tela. "Todos" soma a temporada.']]],
+ ['Agenda, saúde e privacidade','#F0B894','cal',[
+  ['Agendar','Na aba Agenda, toque em "+ Agendar" e escolha médica, fisioterapia, treino ou jogo. Pode ser para o time todo ou para um atleta.'],
+  ['Afastado','Marque "Jogador afastado" num atendimento de saúde. O Início da comissão mostra quantos estão afastados.'],
+  ['Quem vê o quê','Cada função da comissão já vem com o que pode ver: estatísticas, físico, saúde e agendar. Veja em Mais › Comissão técnica.'],
+  ['Autorização do atleta','No perfil Jogador, em Mais › Privacidade e autorização, o atleta escolhe se a comissão vê a saúde dele e os números. Sem autorização, aparece só "Atendimento de saúde".']]],
+ ['Avaliação física','#F0B894','flag',[
+  ['Registrar um teste','Em Mais › Avaliação física, escolha o atleta e o teste (salto vertical, alcance de ataque e de bloqueio, velocidade 20 m, teste T ou peso), digite o valor e salve.'],
+  ['Evolução','O gráfico mostra as últimas medições e quanto o atleta melhorou desde a primeira. O ranking compara o elenco no mesmo teste.']]],
+ ['Torneios, palpites e torcida','#C5D49A','trophy',[
+  ['Criar torneio','Em Torneios, escolha pontos corridos, mata-mata ou grupos com mata-mata e liste os times. A tabela sai pronta.'],
+  ['Resultados','Toque no jogo para lançar os sets. Vitória por 3×0 ou 3×1 vale 3 pontos; 3×2 vale 2 para quem vence e 1 para quem perde.'],
+  ['Palpites','Cada torcedor começa com fichas, sem dinheiro. Quem acerta divide as fichas do jogo. O ranking mostra quem mais acerta.'],
+  ['Placar na TV','Em Mais › Placar na TV, a tela vira um placar grande para a TV do ginásio, atualizado ao vivo.']]],
+ ['Caixa, eventos e mensagens','#E6B980','wallet',[
+  ['Caixa e mensalidades','Lance entradas e saídas, marque quem pagou a mensalidade e copie a cobrança com a chave Pix para o WhatsApp.'],
+  ['Eventos','Crie a confraternização, monte a lista de compras e marque quem vai. O app calcula quanto cada um paga.'],
+  ['Mensagens prontas','Em Mais › Relatórios e WhatsApp: resultado do jogo, convocação e agenda da semana, prontos para enviar no grupo.'],
+  ['PDF e planilhas','No mesmo lugar, gere o relatório do jogo em PDF com as anotações do técnico, ou baixe planilhas de jogo, agenda, elenco, físico e caixa.']]],
+ ['Mural, boleiros e clube','#A9CFAE','list',[
+  ['Mural e peneiras','Publique peneiras, vagas de time, atletas procurando time e campeonatos com inscrição aberta. O mural é visto por todos os usuários do Volei6.'],
+  ['Boleiros','O perfil Boleiro mostra os jogos da escala, a posição de cada um e o checklist do jogo.'],
+  ['Clube ou ginásio','O perfil Clube vê a agenda do ginásio, torneios, caixa e o placar na TV.']]]];
+V.m_manual=()=>`<section class="hero" style="--img:url(img/hero-arena.jpg);min-height:150px;--area:var(--gold)"><div class="k">MANUAL</div><b>Como usar o Volei6</b><p>Tudo o que o app faz, explicado em poucas linhas.</p></section>
+ <div style="height:12px"></div>${MANUAL.map(([t,c,i,L],k)=>`<details class="man" style="--c:${c}" ${U.manO===k?'open':''}><summary data-a="manT" data-k="${k}"><span class="ic">${svg(i,20)}</span><b>${t}</b><span class="chev">›</span></summary><div class="mb">${L.map(([h,p])=>`<div class="mi"><b>${h}</b><p>${p}</p></div>`).join('')}</div></details>`).join('')}
+ <p class="sub sm" style="text-align:center">Dúvidas ou ideias? Fale com quem te convidou para o time.</p>`;
+A.manT=d=>{U.manO=U.manO===+d.k?null:+d.k;render(true)};
+{const j=MENU.findIndex(m=>m[0]==='perfis');MENU.splice(j,0,['manual','Manual do app','Como usar cada parte do Volei6',Object.keys(PERFIS)])}
 
 window.__v6={S:()=>S,rec,manual,undo,slots,setOver,nextSet,agg,newGame};
 history.replaceState(vst(),'');
