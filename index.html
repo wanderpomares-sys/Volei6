@@ -424,7 +424,7 @@ function render(keep){
  const pf=perf();if(!pf.tabs.includes(U.tab))U.tab='inicio';
  const T=TABS[U.tab];document.documentElement.style.setProperty('--area',`var(${T[2]})`);
  const y=keep?scrollY:0;
- $('#app').innerHTML=`<header class="top">${U.m||U.tor?'<button class="bk" data-a="back" aria-label="Voltar">‹</button>':''}<img src="img/marca.png" alt="Início" data-a="home" class="hm"><div class="nm hm" data-a="home">${esc(S.time)}<small>Scout de vôlei de quadra</small></div>${standalone()?'':`<button class="chipI" data-a="inst" aria-label="Instalar o app">${svg('dl',16)}Instalar</button>`}<button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
+ $('#app').innerHTML=`<header class="top">${U.m||U.tor?'<button class="bk" data-a="back" aria-label="Voltar">‹</button>':''}<img src="img/marca.png" alt="Início" data-a="home" class="hm"><div class="nm hm" data-a="home">${esc(S.time)}<small>Scout de vôlei de quadra</small></div>${jaInst()?'':`<button class="chipI" data-a="inst" aria-label="Instalar o app">${svg('dl',16)}Instalar</button>`}<button class="chipP" data-a="perfis" aria-label="Trocar perfil"><i style="background:${pf.c}"></i>${esc(S.perfil==='comissao'?FU(S.funcao).n:pf.n)}</button></header>`+(V[U.tab]?V[U.tab]():'');
  $('#nav').innerHTML=pf.tabs.map(k=>{const t=TABS[k];return `<button data-a="tab" data-t="${k}" style="--c:var(${t[2]})" class="${k===U.tab?'on':''}" ${k===U.tab?'aria-current="page"':''}>${svg(t[1])}${t[0]}</button>`}).join('');
  applyBanners();
  if(keep)scrollTo(0,y);else scrollTo(0,0);
@@ -445,10 +445,13 @@ const liveCard=g=>{const w=setsWon(g);return `<div class="card"><div class="row 
 /* instalar: cartão fixo no Início até o app ser instalado */
 let deferredInst=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+try{if(standalone())localStorage.setItem('v6_inst','1')}catch(e){}
+const jaInst=()=>{if(standalone())return true;if(deferredInst)return false;try{return localStorage.getItem('v6_inst')==='1'}catch(e){return false}};
+try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length){try{localStorage.setItem('v6_inst','1')}catch(e){}render(true)}}).catch(()=>{})}catch(e){}
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;try{localStorage.removeItem('v6_inst')}catch(x){}render(true)});
 window.addEventListener('appinstalled',()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}deferredInst=null;render(true);toast('App instalado!')});
-const instCard=()=>standalone()?'':`<div class="card inst"><div class="row"><span class="ic">${svg('dl',26)}</span><div class="grow"><b>Instale o Volei6</b><div class="sub">Abre pelo ícone na tela do celular, como um app.</div></div></div><button class="btn gold full" data-a="inst" style="margin-top:10px">Instalar app</button></div>`;
+const instCard=()=>jaInst()?'':`<div class="card inst"><div class="row"><span class="ic">${svg('dl',26)}</span><div class="grow"><b>Instale o Volei6</b><div class="sub">Abre pelo ícone na tela do celular, como um app.</div></div></div><button class="btn gold full" data-a="inst" style="margin-top:10px">Instalar app</button></div>`;
 V.inicio=()=>{const k=PERFIS[S.perfil]?S.perfil:'comissao';const g=cur();
  const H={comissao:['hero-salto.jpg','Comissão técnica',`Bom trabalho, ${first(FU(S.funcao).n)}`,'Agenda da semana e os números do time num lugar só.'],
   jogador:['hero-salto.jpg','Área do atleta',`Fala, ${first(P(S.me).nome)}!`,'Seus treinos, atendimentos e números.'],
@@ -687,14 +690,14 @@ function gate(){const el=$('#onb');el.hidden=false;
  <div class="card glass">${gBtn()}<p class="ou"><span>ou com e-mail</span></p>
  <div class="fld"><label for="le">E-mail</label><input id="le" type="email" inputmode="email" autocomplete="email"></div><div class="fld"><label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password"></div>
  <div class="grid2"><button class="btn gold" data-a="lin">Entrar</button><button class="btn" data-a="lup">Criar conta</button></div></div>
- ${standalone()?'':`<button class="btn full" data-a="inst" style="margin-top:2px">${svg('dl',18)} Instalar o app no celular</button>`}
+ ${jaInst()?'':`<button class="btn full" data-a="inst" style="margin-top:2px">${svg('dl',18)} Instalar o app no celular</button>`}
  <button class="btn full" data-a="lskip" style="background:transparent;margin-top:6px">Continuar sem conta</button>
  <p class="sub sm" style="text-align:center">Sem conta, os dados ficam só neste aparelho.</p></div>`;el.scrollTop=0}
 /* tela 2: escolha do perfil */
 function profileScreen(){const el=$('#onb');el.hidden=false;
  el.innerHTML=`<div class="in"><img class="logo" src="img/logo-dark.png" alt="Volei 6" style="width:130px">
  ${CL.user?`<p class="sub" style="text-align:center;margin:-4px 0 14px">${esc(CL.user.email||'')} · <a href="#" data-a="lout" style="color:var(--gold)">sair</a></p>`:''}
- ${standalone()?'':`<button class="btn gold full" data-a="inst" style="margin:0 0 6px">${svg('dl',18)} Instalar o app no celular</button>`}<h2 style="justify-content:center">Como você vai usar?</h2>${Object.entries(PERFIS).map(([k,p])=>`<button class="pk ${S.perfil===k?'on':''}" style="--c:${p.c}" data-a="pick" data-k="${k}"><span class="ic">${svg(p.i)}</span><span class="grow"><b>${p.n}</b><small>${p.d}</small></span><span class="chev">›</span></button>`).join('')}
+ ${jaInst()?'':`<button class="btn gold full" data-a="inst" style="margin:0 0 6px">${svg('dl',18)} Instalar o app no celular</button>`}<h2 style="justify-content:center">Como você vai usar?</h2>${Object.entries(PERFIS).map(([k,p])=>`<button class="pk ${S.perfil===k?'on':''}" style="--c:${p.c}" data-a="pick" data-k="${k}"><span class="ic">${svg(p.i)}</span><span class="grow"><b>${p.n}</b><small>${p.d}</small></span><span class="chev">›</span></button>`).join('')}
  ${S.perfil?'<button class="btn full" data-a="onbx" style="margin-top:6px">Cancelar</button>':''}</div>`;el.scrollTop=0}
 function teamScreen(){const pode=S.perfil==='comissao'&&CRIA.includes(S.funcao);if(!online()){$('#onb').innerHTML=`<div class="in"><img class="logo" src="img/marca.png" alt="" style="width:110px"><h2 style="justify-content:center">Seu time</h2>${loginCard()}<button class="btn full" data-a="tskip" style="background:transparent">Agora não</button></div>`;return}
  $('#onb').innerHTML=`<div class="in"><img class="logo" src="img/marca.png" alt="" style="width:110px"><h2 style="justify-content:center">Seu time</h2>
