@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Scout ao vivo, estatísticas, agenda médica e de treino, comissão técnica, torneios, caixa e torcida num app só. Entre com Google e instale no celular.">
 <meta name="twitter:image" content="https://www.volei6.com.br/img/og2.jpg">
 <link rel="icon" href="img/icon-192.png">
-<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-maskable-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -446,11 +446,11 @@ const liveCard=g=>{const w=setsWon(g);return `<div class="card"><div class="row 
 let deferredInst=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
 try{if(standalone())localStorage.setItem('v6_inst','1')}catch(e){}
-const jaInst=()=>{if(standalone())return true;if(deferredInst)return false;try{return localStorage.getItem('v6_inst')==='1'}catch(e){return false}};
-try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length){try{localStorage.setItem('v6_inst','1')}catch(e){}render(true)}}).catch(()=>{})}catch(e){}
+const jaInst=()=>{if(standalone())return true;try{return localStorage.getItem('v6_inst')==='1'}catch(e){return false}};
+try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length){try{localStorage.setItem('v6_inst','1')}catch(e){}render(true)}else if(!standalone()){try{if(localStorage.getItem('v6_inst')==='1'&&!window.__v6ai){localStorage.removeItem('v6_inst');render(true)}}catch(e){}}}).catch(()=>{})}catch(e){}
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;try{localStorage.removeItem('v6_inst')}catch(x){}render(true)});
-window.addEventListener('appinstalled',()=>{try{localStorage.setItem('v6_inst','1')}catch(e){}deferredInst=null;render(true);toast('App instalado!')});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;render(true)});
+window.addEventListener('appinstalled',()=>{window.__v6ai=1;try{localStorage.setItem('v6_inst','1')}catch(e){}deferredInst=null;render(true);toast('App instalado!')});
 const instCard=()=>jaInst()?'':`<div class="card inst"><div class="row"><span class="ic">${svg('dl',26)}</span><div class="grow"><b>Instale o Volei6</b><div class="sub">Abre pelo ícone na tela do celular, como um app.</div></div></div><button class="btn gold full" data-a="inst" style="margin-top:10px">Instalar app</button></div>`;
 V.inicio=()=>{const k=PERFIS[S.perfil]?S.perfil:'comissao';const g=cur();
  const H={comissao:['hero-salto.jpg','Comissão técnica',`Bom trabalho, ${first(FU(S.funcao).n)}`,'Agenda da semana e os números do time num lugar só.'],
