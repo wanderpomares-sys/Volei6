@@ -264,6 +264,32 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 #nav .on svg{color:var(--c)}.pfseg button.on svg{color:#F0B894}
 .chips{border-radius:999px;padding:4px;gap:4px}
 .chip{background:transparent;border-color:transparent;min-height:34px}
+/* notebook e computador: menu lateral, conteúdo largo, listas e números em colunas (celular continua igual) */
+@media (min-width:980px){
+ #app{max-width:1240px;padding:28px 32px 48px 152px}
+ #nav{left:20px;top:50%;bottom:auto;transform:translateY(-50%);width:104px;grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:auto;gap:6px;padding:8px;border-radius:26px}
+ #nav button{min-height:68px;font-size:12px}
+ #toast{bottom:32px}
+ .top{padding-bottom:18px}.top img{height:40px}.top .nm{font-size:26px}
+ .hero{min-height:260px;padding:28px 32px}.hero b{font-size:52px}.hero p{font-size:16px;max-width:52ch}.hico{width:96px;height:96px;top:20px;right:24px}
+ h1{font-size:48px}h2{font-size:28px;margin-top:28px}
+ .tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+ .card{padding:18px 20px;border-radius:22px}
+ .card:has(> .li ~ .li ~ .li ~ .li){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;align-content:start}
+ .card:has(> .li ~ .li ~ .li ~ .li) > :not(.li){grid-column:1/-1}
+ .card:has(> .li ~ .li ~ .li ~ .li) > .li:nth-child(2){border-top:0}
+ .grid2{gap:14px}
+ .card svg[viewBox^="0 0 320"]{max-height:230px}
+ .court,.actbar{max-width:640px;margin-left:auto;margin-right:auto}
+ .week,.pfstrip{gap:10px}.week button{padding:10px 0}.week b{font-size:24px}
+ .pfseg{justify-content:flex-start}.pfseg button{min-width:110px;flex-direction:row;justify-content:center;gap:8px;font-size:13px;padding:12px 14px}
+ .rings{grid-template-columns:repeat(3,minmax(0,200px));justify-content:space-around}
+ .pfgrid{grid-template-columns:1fr 110px 110px;max-width:640px}
+ .pse{max-width:720px}
+ .pnl{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(620px,calc(100% - 48px));border-radius:26px;border-bottom:1px solid var(--ln);max-height:86vh;padding:24px}
+ #onb .in{max-width:640px}
+}
+@media (min-width:1400px){#app{max-width:1360px}}
 </style>
 </head>
 <body>
@@ -493,7 +519,9 @@ const liveCard=g=>{const w=setsWon(g);return `<div class="card"><div class="row 
 let deferredInst=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
 try{if(standalone())localStorage.setItem('v6_inst','1')}catch(e){}
-const jaInst=()=>{if(standalone())return true;try{return localStorage.getItem('v6_inst')==='1'}catch(e){return false}};
+/* instalar só em celular e tablet; no computador o app abre no navegador */
+const isMobDev=()=>/android|iphone|ipad|ipod|mobile|tablet|silk|kindle/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const jaInst=()=>{if(standalone()||!isMobDev())return true;try{return localStorage.getItem('v6_inst')==='1'}catch(e){return false}};
 try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length){try{localStorage.setItem('v6_inst','1')}catch(e){}render(true)}else if(!standalone()){try{if(localStorage.getItem('v6_inst')==='1'&&!window.__v6ai){localStorage.removeItem('v6_inst');render(true)}}catch(e){}}}).catch(()=>{})}catch(e){}
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;render(true)});
