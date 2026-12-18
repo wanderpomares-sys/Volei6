@@ -377,10 +377,10 @@ const PERM={s:'Estatísticas',f:'Físico',h:'Saúde',a:'Agendar'};
 const PERFIS={
  comissao:{n:'Comissão técnica',d:'Agendar e consultar estatísticas',c:'var(--a-com)',i:'whistle',tabs:['inicio','scout','stats','agenda','mais']},
  jogador:{n:'Jogador',d:'Sua agenda, seus números e quem pode ver',c:'var(--a-sta)',i:'user',tabs:['inicio','agenda','stats','mais']},
- torcedor:{n:'Torcedor',d:'Placar ao vivo, torneios e palpites',c:'var(--a-tor)',i:'heart',tabs:['inicio','torneio','palp','mais']},
+ torcedor:{n:'Torcedor',d:'Placar ao vivo, jogos e torneios',c:'var(--a-tor)',i:'heart',tabs:['inicio','jogos','torneio','mais']},
  boleiro:{n:'Boleiro',d:'Escala dos jogos e checklist da quadra',c:'var(--a-esc)',i:'flag',tabs:['inicio','escala','mais']},
  clube:{n:'Clube ou ginásio',d:'Torneios, caixa, agenda e TV',c:'var(--gold)',i:'build',tabs:['inicio','torneio','caixa','agenda','mais']}};
-const TABS={torneio:['Torneios','trophy','--a-esc'],palp:['Palpites','ticket','--a-tor'],caixa:['Caixa','wallet','--a-sco'],inicio:['Início','home','--a-ini'],scout:['Scout','ball','--a-sco'],stats:['Números','chart','--a-sta'],agenda:['Agenda','cal','--a-age'],jogos:['Jogos','board','--a-tor'],escala:['Escala','list','--a-esc'],mais:['Mais','grid','--a-mais']};
+const TABS={torneio:['Torneios','trophy','--a-esc'],caixa:['Caixa','wallet','--a-sco'],inicio:['Início','home','--a-ini'],scout:['Scout','ball','--a-sco'],stats:['Números','chart','--a-sta'],agenda:['Agenda','cal','--a-age'],jogos:['Jogos','board','--a-tor'],escala:['Escala','list','--a-esc'],mais:['Mais','grid','--a-mais']};
 
 /* ================= estado ================= */
 const KEY='volei6_v2';
@@ -399,10 +399,10 @@ function seed(){
   A('med','Exame de imagem',3,'10:00','p3','s4','Clínica de imagem','Ressonância do joelho esquerdo'),A('jog','Jogo oficial',4,'19:30','','s0','Ginásio Municipal','Volei6 x Vôlei Norte · Estadual',{adv:'Vôlei Norte'}),
   A('tre','Treino tático',5,'18:00','','s0','Ginásio principal','Sistema 5-1 e side-out'),A('med','Avaliação médica',6,'14:00','p8','s4','Posto médico','Check-up da temporada'),
   A('jog','Amistoso',9,'16:00','','s0','Arena Sul','Volei6 x Atlético Praia',{adv:'Atlético Praia'}),A('fis','Liberação para treino',-2,'09:00','p4','s3','Clínica do clube','Liberado para treino leve')];
- return {v:2,perfil:null,funcao:'tec',me:'p2',time:'Volei6',cfg:{subs:6,bo:5,mens:80,pix:''},players:pl,staff:st,agenda,games:[],cur:null,bol:{},tor:seedTor(),pal:[],cx:seedCx(pl)};
+ return {v:2,perfil:null,funcao:'tec',me:'p2',time:'Volei6',cfg:{subs:6,bo:5,mens:80,pix:''},players:pl,staff:st,agenda,games:[],cur:null,bol:{},tor:seedTor(),cx:seedCx(pl)};
 }
 if(!S||S.v!==2){S=seed();}
-if(!S.tor)S.tor=seedTor();if(!S.pal)S.pal=[];if(!S.cx)S.cx=seedCx(S.players);if(S.cfg.mens==null){S.cfg.mens=80;S.cfg.pix=''}
+if(!S.tor)S.tor=seedTor();delete S.pal;delete S.apelido;if(!S.cx)S.cx=seedCx(S.players);if(S.cfg.mens==null){S.cfg.mens=80;S.cfg.pix=''}
 const U={tab:'inicio',sel:null,ag:'all',day:null,stG:'all',fx:null};
 const P=id=>S.players.find(p=>p.id===id)||{nome:'?',num:'',pos:'P'};
 const act=()=>S.players.filter(p=>!p.del).sort((a,b)=>a.num-b.num);
@@ -434,7 +434,7 @@ async function cloudLoad(){if(!online())return;try{
  S.staff=st.data.map(r=>({id:r.id,nome:r.nome,f:r.funcao,tel:r.tel}));
  S.agenda=ag.data.map(r=>({id:r.id,ag:r.agenda,tipo:r.tipo,pid:r.jogador_id||'',resp:r.resp_id||'',data:r.data,hora:r.hora,local:r.local,obs:r.obs,afast:r.afastado?1:0,done:r.feito?1:0,adv:r.agenda==='jog'?(r.obs.split(' x ').pop()||''):''}));
  const [tr,cx]=await Promise.all([tbl('v6_torneios').select('*').eq('time_id',t.data.id),mb.admin||['clube'].includes(mb.perfil)||['tec','sup','ger','adm'].includes(mb.funcao)?tbl('v6_caixa').select('*').eq('time_id',t.data.id):Promise.resolve({data:null})]);
- if(tr.data)S.tor=tr.data.map(r=>r.dados);if(cx.data)S.cx=cx.data.map(r=>({id:r.id,tipo:r.tipo,cat:r.cat,descr:r.descr,valor:+r.valor,data:r.data,ref:r.ref}));await palpLoad();await extLoad(t.data.id);
+ if(tr.data)S.tor=tr.data.map(r=>r.dados);if(cx.data)S.cx=cx.data.map(r=>({id:r.id,tipo:r.tipo,cat:r.cat,descr:r.descr,valor:+r.valor,data:r.data,ref:r.ref}));await extLoad(t.data.id);
  save();render(true)}catch(e){toast(cErr(e))}}
 async function cw(p){if(!inTeam())return;try{const r=await p;if(r&&r.error)throw r.error}catch(e){toast('Nuvem: '+cErr(e))}}
 const tbl=n=>CL.sb.from(n);
@@ -507,8 +507,8 @@ const V={};
 /* banners por tela: img/banners/<temporada>/<chave>.jpg. Se o arquivo não existir, fica a foto antiga.
    A cada 6 meses: criar a pasta nova e mudar BSET. */
 const BSET='2026-2';
-const BKEY={'COMISSÃO TÉCNICA':'inicio-comissao','ÁREA DO ATLETA':'inicio-jogador','TORCIDA':'inicio-torcida','BOLEIROS':'inicio-boleiro','CLUBE OU GINÁSIO':'inicio-clube','SCOUT AO VIVO':'scout','NÚMEROS':'numeros','AGENDA':'agenda','JOGOS':'jogos','ESCALA':'escala','TORNEIOS':'torneios','PALPITES':'palpites','CAIXA DO TIME':'caixa','PRIVACIDADE':'privacidade','PREPARAÇÃO FÍSICA':'fisico','EVENTOS':'eventos','MURAL':'mural','MANUAL':'manual','RELATÓRIOS':'relatorios'};
-const HICO={caixa:'bau',scout:'prancheta',fisico:'halter',agenda:'saude',privacidade:'saude',palpites:'ficha',torneios:'trofeu'};
+const BKEY={'COMISSÃO TÉCNICA':'inicio-comissao','ÁREA DO ATLETA':'inicio-jogador','TORCIDA':'inicio-torcida','BOLEIROS':'inicio-boleiro','CLUBE OU GINÁSIO':'inicio-clube','SCOUT AO VIVO':'scout','NÚMEROS':'numeros','AGENDA':'agenda','JOGOS':'jogos','ESCALA':'escala','TORNEIOS':'torneios','CAIXA DO TIME':'caixa','PRIVACIDADE':'privacidade','PREPARAÇÃO FÍSICA':'fisico','EVENTOS':'eventos','MURAL':'mural','MANUAL':'manual','RELATÓRIOS':'relatorios'};
+const HICO={caixa:'bau',scout:'prancheta',fisico:'halter',agenda:'saude',privacidade:'saude',torneios:'trofeu'};
 function applyBanners(){document.querySelectorAll('.hero').forEach(h=>{if(h.dataset.bn)return;const k=h.querySelector('.k'),b=h.querySelector('b');const key=(b&&b.textContent.trim()==='Mais')?'mais':BKEY[(k&&k.textContent.trim().toUpperCase())||''];if(!key)return;h.dataset.bn=key;const ic=HICO[key];if(ic&&!h.querySelector('.hico')){const i=document.createElement('img');i.className='hico';i.src='img/icons/'+ic+'.png';i.alt='';h.appendChild(i)}const old=h.style.getPropertyValue('--img').trim()||'none';h.style.setProperty('--img',`url(img/banners/${BSET}/${key}.jpg),${old}`)})}
 
 /* ---------- Início ---------- */
@@ -644,8 +644,8 @@ V.escala=(embed)=>{const nx=nextItems(x=>x.ag==='jog',4);
  <p class="sub sm">Exemplo: a posição de cada boleiro será definida pelo supervisor ao montar a escala.</p>`};
 
 /* ---------- Mais ---------- */
-const MENU=[['time','Meu time','Conta, time e código de convite',Object.keys(PERFIS)],['elenco','Elenco','Jogadores, números e posições',['comissao','clube']],['comissao','Comissão técnica','Membros e o papel de cada função',['comissao','clube']],['torneio','Torneios','Tabela, chave e resultados',['comissao','jogador','boleiro']],['palp','Palpites','Fichas e ranking da torcida',['comissao','jogador','boleiro','clube']],['caixa','Caixa e mensalidades','Entradas, saídas e quem falta pagar',['comissao']],['tv','Placar na TV','Para a TV do ginásio',['comissao','torcedor','clube','boleiro','jogador']],['regras','Regras do jogo','Sets, substituições e líbero',['comissao','clube']],['breve','Em breve','O que vem do AreiaScout e do QuadraFC',Object.keys(PERFIS)],['perfis','Trocar perfil','Comissão, jogador, torcedor, boleiro, clube',Object.keys(PERFIS)],['dados','Dados deste aparelho','Exemplos e apagar tudo',Object.keys(PERFIS)]];
-V.mais=()=>{if(U.m&&['torneio','palp','caixa'].includes(U.m))return `<button class="btn sm" data-a="mback" style="margin-bottom:12px">‹ Voltar</button>`+V[U.m]();if(U.m&&V['m_'+U.m])return `<button class="btn sm" data-a="mback" style="margin-bottom:12px">‹ Voltar</button>`+V['m_'+U.m]();
+const MENU=[['time','Meu time','Conta, time e código de convite',Object.keys(PERFIS)],['elenco','Elenco','Jogadores, números e posições',['comissao','clube']],['comissao','Comissão técnica','Membros e o papel de cada função',['comissao','clube']],['torneio','Torneios','Tabela, chave e resultados',['comissao','jogador','boleiro']],['caixa','Caixa e mensalidades','Entradas, saídas e quem falta pagar',['comissao']],['tv','Placar na TV','Para a TV do ginásio',['comissao','torcedor','clube','boleiro','jogador']],['regras','Regras do jogo','Sets, substituições e líbero',['comissao','clube']],['breve','Em breve','O que vem do AreiaScout e do QuadraFC',Object.keys(PERFIS)],['perfis','Trocar perfil','Comissão, jogador, torcedor, boleiro, clube',Object.keys(PERFIS)],['dados','Privacidade e conta','Política de privacidade, apagar dados e excluir conta',Object.keys(PERFIS)]];
+V.mais=()=>{if(U.m&&['torneio','caixa'].includes(U.m))return `<button class="btn sm" data-a="mback" style="margin-bottom:12px">‹ Voltar</button>`+V[U.m]();if(U.m&&V['m_'+U.m])return `<button class="btn sm" data-a="mback" style="margin-bottom:12px">‹ Voltar</button>`+V['m_'+U.m]();
  return `<section class="hero" style="--img:url(img/hero-arena.jpg);min-height:150px"><div class="k">${esc(perf().n.toUpperCase())}</div><b>Mais</b><p>${esc(perf().d)}.</p></section>${online()?`<div class="card row sp" style="margin-top:12px"><div class="grow" style="min-width:0"><span class="sub sm">Conta</span><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis">${esc(CL.user.email||'')}</div></div><button class="btn sm" data-a="lout">Sair / trocar</button></div>`:`<div style="margin-top:12px">${gBtn()}</div>`}<div class="card menu" style="margin-top:12px">${MENU.filter(m=>m[3].includes(S.perfil)).map(m=>`<div class="li" role="button" tabindex="0" data-a="msub" data-k="${m[0]}"><div class="grow"><b>${m[1]}</b><div class="sub">${m[2]}</div></div><span class="chev">›</span></div>`).join('')}</div>
  <p class="sub sm" style="text-align:center">${inTeam()?'Conectado ao time '+esc(S.team.nome)+'. Cadastros salvos na nuvem.':'Sem conta: os dados ficam só neste aparelho. Entre em Meu time para salvar na nuvem.'}</p>`};
 V.m_elenco=()=>`<h1>Elenco</h1><div class="card"><div class="grid2"><div class="fld"><label for="pn">Nome</label><input id="pn" autocomplete="off"></div><div class="fld"><label for="pnum">Camisa</label><input id="pnum" type="number" inputmode="numeric" min="0" max="99"></div></div><div class="fld"><label for="ppos">Posição</label><select id="ppos">${Object.entries(POS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div><button class="btn gold full" data-a="padd">Adicionar jogador</button></div>
@@ -669,7 +669,9 @@ V.m_regras=()=>`<h1>Regras do jogo</h1><div class="card"><div class="fld"><label
  <div class="card"><b>Como o app aplica</b><ul class="sub" style="margin:8px 0 0;padding-left:18px"><li>Set vence quem chega ao alvo com 2 pontos de vantagem.</li><li>Ao recuperar o saque, o time gira no sentido horário.</li><li>O líbero entra no lugar dos centrais no fundo e nunca saca.</li><li>2 tempos por set.</li></ul></div>`;
 const BREVE=[['Eventos','Confraternização, lista de compras e custo por pessoa'],['Mapa da quadra e vídeo','Onde a bola caiu e cada lance ligado ao momento do vídeo'],['Relatórios CSV e PDF','Exportar jogo ou treino com anotações do técnico'],['Mensagens para o WhatsApp','Convocação, resultado e agenda prontos para copiar'],['Mural e peneiras','Times procurando atleta e campeonatos com inscrição aberta'],['Avaliação física','Testes de salto, velocidade e agilidade com gráfico de evolução']];
 V.m_breve=()=>`<h1>Em breve</h1><p class="sub">Funções do AreiaScout e do QuadraFC que vamos trazer para o vôlei de quadra.</p>${BREVE.map(b=>`<div class="card"><b>${b[0]}</b><div class="sub">${b[1]}</div></div>`).join('')}`;
-V.m_dados=()=>`<h1>Dados</h1><div class="card"><p style="margin-top:0">Elenco, comissão, agenda e o jogo de exemplo servem para testar.</p><button class="btn full" data-a="clrEx">Apagar exemplos</button><button class="btn dng full" data-a="clrAll" style="margin-top:8px">Apagar tudo deste aparelho</button></div>`;
+V.m_dados=()=>`<h1>Privacidade e conta</h1><div class="card"><b>Política de privacidade</b><p class="sub" style="margin:4px 0 10px">O que o Volei6 guarda, para que serve e como apagar.</p><a class="btn full" href="privacidade.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Abrir política de privacidade</a></div>
+<div class="card"><b>Dados deste aparelho</b><p class="sub" style="margin:4px 0 10px">Elenco, comissão, agenda e o jogo de exemplo servem para testar.</p><button class="btn full" data-a="clrEx">Apagar exemplos</button><button class="btn dng full" data-a="clrAll" style="margin-top:8px">Apagar tudo deste aparelho</button></div>
+<div class="card"><b>Excluir minha conta</b><p class="sub" style="margin:4px 0 10px">${online()?'Apaga seus dados do Volei6 na nuvem: participação nos times, autorizações, publicações no mural e denúncias. Times em que só você participa são apagados por inteiro. Não dá para desfazer.':'Entre na sua conta para excluí-la. Também é possível pedir pela página volei6.com.br/excluir-conta.html.'}</p>${online()?'<button class="btn dng full" data-a="delAcc">Excluir minha conta</button>':''}</div>`;
 
 /* ---------- Torneios (do AreiaScout e QuadraFC, regras de vôlei) ---------- */
 // Pontuação: 3x0 ou 3x1 = 3 pontos ao vencedor; 3x2 = 2 ao vencedor e 1 ao perdedor. Desempate: vitórias, set average.
@@ -695,9 +697,9 @@ function advance(t){const add=(fase,a,b,rod)=>{if(!t.jogos.some(j=>j.fase===fase
  const step=(from,to)=>{const J=t.jogos.filter(j=>j.fase===from).sort((x,y)=>x.rod-y.rod);if(J.length&&J.every(j=>j.done)){for(let i=0;i<J.length;i+=2)if(J[i+1])add(to,winner(J[i]),winner(J[i+1]),i/2+1);if(from==='s'&&J.length===2)add('t',loser(J[0]),loser(J[1]),1)}};
  step('q','s');step('s','f')}
 function champ(t){if(t.formato==='pc'){return t.jogos.every(j=>j.done)?table(t,t.times)[0].n:null}const f=t.jogos.find(j=>j.fase==='f');return f&&f.done?winner(f):null}
-function jogoRow(t,j){const lbl=j.fase==='r'?'Rodada '+j.rod:j.fase==='A'||j.fase==='B'?'Grupo '+j.fase+' · rodada '+j.rod:FASE[j.fase];const o=odds(t,j);
+function jogoRow(t,j){const lbl=j.fase==='r'?'Rodada '+j.rod:j.fase==='A'||j.fase==='B'?'Grupo '+j.fase+' · rodada '+j.rod:FASE[j.fase];
  return `<div class="li"><div class="grow"><div class="sub sm">${lbl}${j.bye?' · folga':''}</div><div class="row sp" style="margin-top:3px"><b style="${j.done&&j.sa>j.sb?'color:var(--ok)':''}">${esc(j.a||'A definir')}</b><b class="mono">${j.done?j.sa:'–'}</b></div><div class="row sp"><b style="${j.done&&j.sb>j.sa?'color:var(--ok)':''}">${esc(j.b||'A definir')}</b><b>${j.done?j.sb:'–'}</b></div>
- ${!j.done&&o.t?`<div class="sub sm" style="margin-top:4px">Palpites: ${o.a} fichas em ${esc(first(j.a))} · ${o.b} em ${esc(first(j.b))}</div>`:''}</div>
+ </div>
  ${canTor()&&!j.bye&&j.a&&j.b?`<button class="btn sm" data-a="tres" data-t="${t.id}" data-j="${j.id}">${j.done?'Editar':'Resultado'}</button>`:''}</div>`}
 function tabHtml(rows){return `<div class="card scroll"><table class="tbl"><thead><tr><th>Time</th><th>J</th><th>V</th><th>D</th><th>Sets</th><th>Pts</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><b>${i+1}</b> ${esc(r.n)}</td><td>${r.j}</td><td>${r.v}</td><td>${r.d}</td><td>${r.sp}:${r.sc}</td><td><b>${r.p}</b></td></tr>`).join('')}</tbody></table></div>`}
 V.torneio=()=>{const t=S.tor.find(x=>x.id===U.tor);
@@ -720,22 +722,6 @@ function torText(t){const c=champ(t);let x=`🏐 ${t.nome}\n`;if(c)x+=`🏆 Camp
  if(t.formato==='pc')x+=`\n\nClassificação\n`+table(t,t.times).map((r,i)=>`${i+1}. ${r.n} · ${r.p} pts`).join('\n');
  const nx=t.jogos.filter(j=>!j.done&&j.a&&j.b);if(nx.length)x+=`\n\nPróximos\n`+nx.slice(0,6).map(j=>`${j.a} x ${j.b}`).join('\n');return x}
 async function torSave(t){save();cw(inTeam()&&tbl('v6_torneios').upsert({id:t.id,time_id:S.team.id,dados:t,atualizado:new Date().toISOString()}))}
-
-/* ---------- Palpites com fichas (sem dinheiro) ---------- */
-const FICHAS=200;
-const meuId=()=>online()?CL.user.id:'local';
-const odds=(t,j)=>{const P=S.pal.filter(p=>p.tor===t.id&&p.jogo===j.id);const a=P.filter(p=>p.esc==='a').reduce((s,p)=>s+p.f,0),b=P.filter(p=>p.esc==='b').reduce((s,p)=>s+p.f,0);return{a,b,t:a+b}};
-function saldo(uidv){let s=FICHAS;S.pal.filter(p=>p.uid===uidv).forEach(p=>{const t=S.tor.find(x=>x.id===p.tor);const j=t&&t.jogos.find(x=>x.id===p.jogo);s-=p.f;
- if(j&&j.done){const w=j.sa>j.sb?'a':'b';if(p.esc===w){const o=odds(t,j);const pool=o.t,win=w==='a'?o.a:o.b;s+=Math.floor(pool*p.f/win)}}});return s}
-function ranking(){const ids=[...new Set(S.pal.map(p=>p.uid))];return ids.map(id=>({id,nome:(S.pal.find(p=>p.uid===id)||{}).nome||'?',s:saldo(id)})).sort((a,b)=>b.s-a.s)}
-V.palp=()=>{const me=meuId();const s=saldo(me);const abertos=[];S.tor.forEach(t=>t.jogos.filter(j=>!j.done&&j.a&&j.b).forEach(j=>abertos.push([t,j])));const rk=ranking();
- return `<section class="hero" style="--img:url(img/hero-arena.jpg);min-height:170px"><div class="k">PALPITES</div><b>${s} fichas</b><p>Brincadeira sem dinheiro. Quem acerta divide as fichas do jogo.</p></section>
- <div class="fld" style="margin-top:12px"><label for="apel">Seu apelido no ranking</label><input id="apel" value="${esc(S.apelido||'')}" placeholder="Como a torcida te conhece" autocomplete="off"></div>
- <h2>Jogos abertos</h2><div class="card">${abertos.map(([t,j])=>{const mine=S.pal.find(p=>p.uid===me&&p.tor===t.id&&p.jogo===j.id);const o=odds(t,j);
-  return `<div class="li" style="flex-wrap:wrap"><div class="grow"><div class="sub sm">${esc(t.nome)}</div><b>${esc(j.a)} x ${esc(j.b)}</b><div class="sub sm">${o.t} fichas apostadas</div></div>
-  ${mine?`<span class="tag" style="--c:var(--ok)">${mine.f} em ${esc(first(mine.esc==='a'?j.a:j.b))}</span>`:`<div class="row" style="width:100%"><button class="btn sm grow" data-a="bet" data-t="${t.id}" data-j="${j.id}" data-e="a">${esc(first(j.a))}</button><button class="btn sm grow" data-a="bet" data-t="${t.id}" data-j="${j.id}" data-e="b">${esc(first(j.b))}</button></div>`}</div>`}).join('')||'<div class="empty">Nenhum jogo aberto agora.</div>'}</div>
- <h2>Ranking da torcida</h2><div class="card">${rk.map((r,i)=>`<div class="li">${i<3?`<img src="img/icons/${['medalha-ouro','medalha-prata','medalha-bronze'][i]}.png" alt="${i+1}º" style="width:34px;height:34px;object-fit:contain;flex:none">`:`<span class="num" style="--area:var(--a-tor)">${i+1}</span>`}<div class="grow"><b>${esc(r.nome)}</b>${r.id===me?' <span class="tag" style="--c:var(--a-tor)">Você</span>':''}</div><b>${r.s}</b></div>`).join('')||'<div class="empty">Ninguém palpitou ainda.</div>'}</div>`};
-async function palpLoad(){if(!inTeam())return;const r=await tbl('v6_palpites').select('*').eq('time_id',S.team.id);if(r.error)return;S.pal=r.data.map(x=>({id:x.id,uid:x.user_id,nome:x.apelido,tor:x.torneio_id,jogo:x.jogo_id,esc:x.escolha,f:x.fichas}));save()}
 
 /* ---------- Caixa e mensalidades ---------- */
 const canCx=()=>S.perfil==='clube'||(S.perfil==='comissao'&&['tec','sup','ger','adm'].includes(S.funcao));
@@ -857,6 +843,8 @@ A.tjoin=async()=>{const c=$('#tcode').value.trim().toUpperCase();if(c.length<6)r
 A.lin=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(r.error)return toast(cErr(r.error));CL.user=r.data.user;await cloudLoad();toast('Conectado: '+(CL.user.email||''));authUi()};
 A.lup=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');const r=await CL.sb.auth.signUp({email:$('#le').value.trim(),password:$('#lp').value,options:{emailRedirectTo:location.origin+location.pathname}});if(r.error)return toast(cErr(r.error));if(!r.data.session)return toast('Conta criada. Confirme pelo link no seu e-mail e depois entre');CL.user=r.data.user;await cloudLoad();toast('Conta criada');authUi()};
 A.lgo=async()=>{if(!CL.sb)return toast('Sem conexão com a nuvem');try{sessionStorage.setItem('v6_oauth','1')}catch(x){}const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:/(^|\.)volei6\.com\.br$/.test(location.hostname)?'https://'+location.hostname+'/':location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(r.error)toast(cErr(r.error))};
+A.delAcc=()=>ask('Excluir sua conta e todos os seus dados do Volei6? Não dá para desfazer.','delAccOk',null,'Excluir conta');
+A.delAccOk=async()=>{closeM();const r=await CL.sb.rpc('v6_excluir_conta');if(r.error)return toast(cErr(r.error));try{await CL.sb.auth.signOut()}catch(e){}try{localStorage.clear()}catch(e){}toast('Conta excluída');setTimeout(()=>location.reload(),900)};
 A.lout=async()=>{try{await CL.sb.auth.signOut()}catch(e){}CL.user=null;S.team=null;S.murC=null;S.skip=0;save();onboard();render();toast('Você saiu da conta')};
 A.tskip=()=>{hideOnb();U.tab='inicio';render()};
 A.tshare=()=>{const t=S.team;const txt=`Entre no time ${t.nome} no Volei6 Scout: ${location.origin+location.pathname} · código ${t.code}`;try{navigator.clipboard.writeText(txt);toast('Convite copiado')}catch(e){toast(t.code)}};
@@ -913,11 +901,6 @@ A.tresOk=d=>{const t=S.tor.find(x=>x.id===d.t),j=t.jogos.find(x=>x.id===d.j);con
 A.tcopy=d=>{const t=S.tor.find(x=>x.id===d.id);try{navigator.clipboard.writeText(torText(t));toast('Texto copiado')}catch(e){toast('Não deu para copiar')}};
 A.tdelT=d=>ask('Excluir este torneio?','tdelTOk',d.id,'Excluir');
 A.tdelTOk=d=>{S.tor=S.tor.filter(x=>x.id!==d.id);U.tor=null;closeM();save();render();cw(inTeam()&&tbl('v6_torneios').delete().eq('id',d.id))};
-A.bet=d=>{const t=S.tor.find(x=>x.id===d.t),j=t.jogos.find(x=>x.id===d.j);const s=saldo(meuId());if(s<1)return toast('Suas fichas acabaram');const nome=($('#apel')&&$('#apel').value.trim())||S.apelido;if(!nome)return toast('Escreva seu apelido primeiro');S.apelido=nome;
- modal(`<h3>Palpite: ${esc(d.e==='a'?j.a:j.b)}</h3><p class="sub" style="margin-top:-6px">Você tem ${s} fichas. Não vale dinheiro.</p><div class="grid3">${[10,25,50,100,s].filter((v,i,a)=>v<=s&&a.indexOf(v)===i).map(v=>`<button class="q" data-a="betOk" data-t="${t.id}" data-j="${j.id}" data-e="${d.e}" data-f="${v}">${v}<small>${v===s?'tudo':'fichas'}</small></button>`).join('')}</div><button class="btn full" data-a="mclose" style="margin-top:10px">Cancelar</button>`)};
-A.betOk=async d=>{const p={id:nid(),uid:meuId(),nome:S.apelido,tor:d.t,jogo:d.j,esc:d.e,f:+d.f};closeM();
- if(inTeam()){const r=await tbl('v6_palpites').insert({id:p.id,time_id:S.team.id,torneio_id:p.tor,jogo_id:p.jogo,apelido:p.nome,escolha:p.esc,fichas:p.f});if(r.error)return toast(cErr(r.error))}
- S.pal.push(p);save();render(true);toast('Palpite feito: '+p.f+' fichas')};
 A.mes=d=>{U.mes=d.v;render(true)};
 A.cxnew=d=>modal(`<h3>${d.t==='e'?'Entrada':'Saída'}</h3><div class="fld"><label for="xc">Categoria</label><select id="xc">${contas()[d.t].map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div class="fld"><label for="xd">Descrição</label><input id="xd" autocomplete="off"></div>
  <div class="grid2"><div class="fld"><label for="xv">Valor (R$)</label><input id="xv" inputmode="decimal" placeholder="0,00"></div><div class="fld"><label for="xdt">Data</label><input id="xdt" type="date" value="${today()}"></div></div>
@@ -948,12 +931,11 @@ A.clrEx=()=>ask('Apagar o elenco, comissão, agenda e jogo de exemplo?','clrExOk
 A.clrExOk=()=>{S.games=S.games.filter(g=>!g.demo);if(S.cur&&!S.games.find(g=>g.id===S.cur))S.cur=null;const used=new Set();S.games.forEach(g=>g.ev.forEach(e=>e.pid&&used.add(e.pid)));
  S.players=S.players.filter(p=>!p.ex||used.has(p.id));S.staff=S.staff.filter(s=>!s.ex);S.agenda=S.agenda.filter(x=>!x.ex);S.tor=S.tor.filter(x=>!x.ex);S.cx=S.cx.filter(x=>!x.ex);S.fis=(S.fis||[]).filter(x=>!x.ex);S.evs=(S.evs||[]).filter(x=>!x.ex);S.mur=(S.mur||[]).filter(x=>!x.ex);closeM();save();render();toast('Exemplos apagados')};
 A.clrAll=()=>ask('Apagar TODOS os dados deste aparelho? Não dá para desfazer.','clrAllOk',null,'Apagar tudo');
-A.clrAllOk=()=>{const p=S.perfil,f=S.funcao;S={v:2,perfil:p,funcao:f,me:'',time:S.time,cfg:S.cfg,players:[],staff:[],agenda:[],games:[],cur:null,bol:{},_sim:1,tor:[],pal:[],cx:[],fis:[],evs:[],mur:[],aut:{}};closeM();save();render()};
+A.clrAllOk=()=>{const p=S.perfil,f=S.funcao;S={v:2,perfil:p,funcao:f,me:'',time:S.time,cfg:S.cfg,players:[],staff:[],agenda:[],games:[],cur:null,bol:{},_sim:1,tor:[],cx:[],fis:[],evs:[],mur:[],aut:{}};closeM();save();render()};
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=A[t.dataset.a];if(f){if(t.tagName!=='INPUT')e.preventDefault();f(t.dataset,t)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&($('#tv').className||U.sel||$('#modal').className||U.m||U.tor||(!$('#onb').hidden&&S.perfil)))history.back();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{const id=e.target.id;
- if(id==='apel'){S.apelido=e.target.value.trim();save()}
  if(id==='fag')$('#ftp').innerHTML=AGS[e.target.value].t.map(x=>`<option>${x}</option>`).join('');
  if(id==='cbo'){S.cfg.bo=+e.target.value;save()}if(id==='csubs'){S.cfg.subs=+e.target.value;save()}if(id==='ctime'){S.time=e.target.value.trim()||'Volei6';save();render(true)}});
 
@@ -1054,22 +1036,26 @@ if(!S.mur)S.mur=[{id:'m1',tipo:'pen',titulo:'Peneira Sub-17 e Sub-19 masculino',
  {id:'m4',tipo:'tim',titulo:'Ponteiro, 1,88 m, 22 anos',texto:'Jogou estadual sub-21. Disponível à noite.',cidade:'Belo Horizonte',data:'',contato:'',time_nome:'',ex:1}];
 U.mf=U.mf||'all';
 async function murLoad(){if(!online())return;const r=await tbl('v6_mural').select('*').order('criado',{ascending:false}).limit(100);if(r.error)return;S.murC=r.data;save();if(U.m==='mural')render(true)}
-V.m_mural=()=>{const L=(online()&&S.murC&&S.murC.length?S.murC:[]).concat(S.mur).filter(x=>U.mf==='all'||x.tipo===U.mf);
+V.m_mural=()=>{const hid=S.murHid||[],blk=S.murBlk||[];const L=(online()&&S.murC&&S.murC.length?S.murC:[]).concat(S.mur).filter(x=>(U.mf==='all'||x.tipo===U.mf)&&!hid.includes(x.id)&&!(x.user_id&&blk.includes(x.user_id)));
  return `<section class="hero" style="--img:url(img/hero-rede.jpg);min-height:150px;--area:#A9CFAE"><div class="k">MURAL</div><b>Peneiras e vagas</b><p>Times procurando atleta, atletas procurando time e campeonatos abertos.</p></section>
  <div class="chips" style="margin-top:12px"><button class="chip ${U.mf==='all'?'on':''}" data-a="murf" data-v="all">Tudo</button>${Object.entries(MUR).map(([k,v])=>`<button class="chip ${U.mf===k?'on':''}" data-a="murf" data-v="${k}">${v[0]}</button>`).join('')}</div>
  <button class="btn gold full" data-a="murnew" style="margin-bottom:10px">+ Publicar no mural</button>
  ${L.map(x=>{const m=MUR[x.tipo]||MUR.pen;const tel=String(x.contato||'').replace(/\D/g,'');return `<div class="card" style="--area:${m[1]}"><div class="row wrap" style="gap:6px"><span class="pill" style="--c:${m[1]}">${m[0]}</span>${x.ex?'<span class="tag">Exemplo</span>':''}</div><b style="display:block;margin-top:6px;font-size:16px">${esc(x.titulo)}</b>${x.texto?`<p style="margin:4px 0 0;font-size:14px">${esc(x.texto)}</p>`:''}
  <div class="sub" style="margin-top:6px">${[x.time_nome,x.cidade,x.data?fdate(x.data):''].filter(Boolean).map(esc).join(' · ')}</div>
- <div class="row" style="margin-top:8px">${tel?`<a class="btn sm gold" href="https://wa.me/${tel.length<=11?'55'+tel:tel}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:x.contato?`<span class="sub">${esc(x.contato)}</span>`:''}${CL.user&&x.user_id===CL.user.id?`<button class="btn sm dng" data-a="murdel" data-id="${x.id}">Excluir</button>`:''}</div></div>`}).join('')||'<div class="card empty">Nada publicado nesta categoria.</div>'}
- <p class="sub sm" style="text-align:center">${online()?'O mural é visto por todos os usuários do Volei6.':'Entre na sua conta para publicar e ver o mural de todos os times.'}</p>`};
+ <div class="row" style="margin-top:8px">${tel?`<a class="btn sm gold" href="https://wa.me/${tel.length<=11?'55'+tel:tel}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:x.contato?`<span class="sub">${esc(x.contato)}</span>`:''}${CL.user&&x.user_id===CL.user.id?`<button class="btn sm dng" data-a="murdel" data-id="${x.id}">Excluir</button>`:x.ex?'':`<button class="btn sm" data-a="murden" data-id="${x.id}">Denunciar</button>${x.user_id?`<button class="btn sm" data-a="murblk" data-id="${x.user_id}">Bloquear autor</button>`:''}`}</div></div>`}).join('')||'<div class="card empty">Nada publicado nesta categoria.</div>'}
+ <p class="sub sm" style="text-align:center">${online()?'O mural é visto por todos os usuários do Volei6. Proibido conteúdo ofensivo, discriminatório, sexual, enganoso ou com dados de terceiros sem autorização. Publicações denunciadas por 3 pessoas saem do ar.':'Entre na sua conta para publicar e ver o mural de todos os times.'}</p>`};
 A.murf=d=>{U.mf=d.v;render(true)};
 A.murnew=()=>{if(!online())return toast('Entre na sua conta em Mais › Meu time');modal(`<h3>Publicar no mural</h3><div class="fld"><label for="mt">Tipo</label><select id="mt">${Object.entries(MUR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div>
  <div class="fld"><label for="mti">Título</label><input id="mti" placeholder="Peneira Sub-15 feminino" autocomplete="off"></div><div class="fld"><label for="mtx">Detalhes</label><textarea id="mtx"></textarea></div>
  <div class="grid2"><div class="fld"><label for="mci">Cidade</label><input id="mci" value="${esc(S.team&&S.team.cidade||'')}" autocomplete="off"></div><div class="fld"><label for="mdt">Data (opcional)</label><input id="mdt" type="date"></div></div>
  <div class="fld"><label for="mco">WhatsApp para contato</label><input id="mco" inputmode="tel" placeholder="(31) 99999-9999" autocomplete="off"></div>
- <div class="grid2"><button class="btn gold" data-a="mursave">Publicar</button><button class="btn" data-a="mclose">Cancelar</button></div>`)};
+ <p class="sub sm" style="margin:0 0 10px">Ao publicar, você concorda em não postar conteúdo ofensivo, discriminatório, sexual, enganoso ou dados de terceiros sem autorização. Publicações assim são removidas.</p><div class="grid2"><button class="btn gold" data-a="mursave">Publicar</button><button class="btn" data-a="mclose">Cancelar</button></div>`)};
 A.mursave=async()=>{const x={tipo:$('#mt').value,titulo:$('#mti').value.trim(),texto:$('#mtx').value.trim(),cidade:$('#mci').value.trim(),data:$('#mdt').value||null,contato:$('#mco').value.trim(),time_nome:S.team&&S.team.nome||''};if(!x.titulo)return toast('Escreva o título');
  const r=await tbl('v6_mural').insert(x).select().single();if(r.error)return toast(cErr(r.error));S.murC=[r.data].concat(S.murC||[]);closeM();save();render(true);toast('Publicado')};
+A.murden=d=>modal(`<h3>Denunciar publicação</h3><div class="fld"><label for="dm">Motivo</label><select id="dm"><option>Ofensivo ou discriminatório</option><option>Conteúdo sexual</option><option>Golpe ou enganoso</option><option>Dados pessoais de terceiros</option><option>Spam</option><option>Outro</option></select></div><div class="grid2"><button class="btn dng" data-a="murdenOk" data-id="${d.id}">Denunciar</button><button class="btn" data-a="mclose">Cancelar</button></div>`);
+A.murdenOk=async d=>{const mot=$('#dm').value;closeM();if(!online())return toast('Entre na sua conta para denunciar');const r=await tbl('v6_denuncias').insert({mural_id:d.id,motivo:mot});if(r.error&&r.error.code!=='23505')return toast(cErr(r.error));S.murHid=(S.murHid||[]).concat(d.id);save();render(true);toast('Denúncia enviada. A publicação sumiu para você.')};
+A.murblk=d=>ask('Bloquear este autor? Você não verá mais as publicações dessa pessoa no mural.','murblkOk',d.id,'Bloquear');
+A.murblkOk=d=>{closeM();S.murBlk=(S.murBlk||[]).concat(d.id);save();render(true);toast('Autor bloqueado')};
 A.murdel=d=>ask('Excluir esta publicação?','murdelOk',d.id,'Excluir');
 A.murdelOk=async d=>{closeM();const r=await tbl('v6_mural').delete().eq('id',d.id);if(r.error)return toast(cErr(r.error));S.murC=(S.murC||[]).filter(x=>x.id!==d.id);save();render(true)};
 
@@ -1167,7 +1153,7 @@ const MANUAL=[
   ['Sair ou trocar de conta','Em Mais, no topo, toque em "Sair / trocar". A tela de entrada volta e você escolhe outra conta.'],
   ['Cadastrar o time','Só técnico, supervisor ou gerente cadastram o time. Depois de cadastrar, o app mostra um código de 6 letras.'],
   ['Convidar a comissão e os atletas','Toque em "Copiar convite" e mande no grupo. Cada pessoa cria a conta, escolhe o perfil e entra com o código.'],
-  ['O que fica na nuvem','Elenco, comissão, agenda, torneios, palpites, caixa, eventos, avaliação física e autorizações. Os jogos do scout ficam no aparelho de quem anotou.'],
+  ['O que fica na nuvem','Elenco, comissão, agenda, torneios, caixa, eventos, avaliação física e autorizações. Os jogos do scout ficam no aparelho de quem anotou.'],
   ['Endereço do app','Use sempre www.volei6.com.br. Dá para divulgar no WhatsApp: o link aparece com foto e descrição.']]],
  ['Scout ao vivo','#A9CFAE','ball',[
   ['Começar um jogo','Na aba Scout, preencha o adversário, quem saca primeiro e a escalação nas 6 posições. Escolha o líbero se tiver. Toque em Começar jogo.'],
@@ -1189,14 +1175,14 @@ const MANUAL=[
   ['Agendar','Na aba Agenda, toque em "+ Agendar" e escolha médica, fisioterapia, treino ou jogo. Pode ser para o time todo ou para um atleta.'],
   ['Afastado','Marque "Jogador afastado" num atendimento de saúde. O Início da comissão mostra quantos estão afastados.'],
   ['Quem vê o quê','Cada função da comissão já vem com o que pode ver: estatísticas, físico, saúde e agendar. Veja em Mais › Comissão técnica.'],
+  ['Privacidade e conta','Em Mais › Privacidade e conta você abre a política de privacidade, apaga os dados do aparelho ou exclui sua conta e seus dados da nuvem.'],
   ['Autorização do atleta','No perfil Jogador, em Mais › Privacidade e autorização, o atleta escolhe se a comissão vê a saúde dele e os números. Sem autorização, aparece só "Atendimento de saúde".']]],
  ['Avaliação física','#F0B894','flag',[
   ['Registrar um teste','Em Mais › Avaliação física, escolha o atleta e o teste (salto vertical, alcance de ataque e de bloqueio, velocidade 20 m, teste T ou peso), digite o valor e salve.'],
   ['Evolução','O gráfico mostra as últimas medições e quanto o atleta melhorou desde a primeira. O ranking compara o elenco no mesmo teste.']]],
- ['Torneios, palpites e torcida','#C5D49A','trophy',[
+ ['Torneios e torcida','#C5D49A','trophy',[
   ['Criar torneio','Em Torneios, escolha pontos corridos, mata-mata ou grupos com mata-mata e liste os times. A tabela sai pronta.'],
   ['Resultados','Toque no jogo para lançar os sets. Vitória por 3×0 ou 3×1 vale 3 pontos; 3×2 vale 2 para quem vence e 1 para quem perde.'],
-  ['Palpites','Cada torcedor começa com fichas, sem dinheiro. Quem acerta divide as fichas do jogo. O ranking mostra quem mais acerta.'],
   ['Placar na TV','Em Mais › Placar na TV, a tela vira um placar grande para a TV do ginásio, atualizado ao vivo.']]],
  ['Caixa, eventos e mensagens','#E6B980','wallet',[
   ['Caixa e mensalidades','Lance entradas e saídas, marque quem pagou a mensalidade e copie a cobrança com a chave Pix para o WhatsApp.'],
@@ -1204,7 +1190,7 @@ const MANUAL=[
   ['Mensagens prontas','Em Mais › Relatórios e WhatsApp: resultado do jogo, convocação e agenda da semana, prontos para enviar no grupo.'],
   ['PDF e planilhas','No mesmo lugar, gere o relatório do jogo em PDF com as anotações do técnico, ou baixe planilhas de jogo, agenda, elenco, físico e caixa.']]],
  ['Mural, boleiros e clube','#A9CFAE','list',[
-  ['Mural e peneiras','Publique peneiras, vagas de time, atletas procurando time e campeonatos com inscrição aberta. O mural é visto por todos os usuários do Volei6.'],
+  ['Mural e peneiras','Publique peneiras, vagas de time, atletas procurando time e campeonatos com inscrição aberta. O mural é visto por todos os usuários do Volei6. Viu algo impróprio? Toque em Denunciar ou Bloquear autor; publicações denunciadas por 3 pessoas saem do ar.'],
   ['Boleiros','O perfil Boleiro mostra os jogos da escala, a posição de cada um e o checklist do jogo.'],
   ['Clube ou ginásio','O perfil Clube vê a agenda do ginásio, torneios, caixa e o placar na TV.']]]];
 V.m_manual=()=>`<section class="hero" style="--img:url(img/hero-arena.jpg);min-height:150px;--area:var(--gold)"><div class="k">MANUAL</div><b>Como usar o Volei6</b><p>Tudo o que o app faz, explicado em poucas linhas.</p></section>
