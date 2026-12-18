@@ -217,6 +217,42 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 #prt .ph{display:flex;gap:14px;align-items:center;border-bottom:3px solid #C9A44A;padding-bottom:10px}#prt .ph img{height:60px}#prt h1{font:800 28px/1 'Barlow Condensed',Arial;margin:0;color:#111}#prt h2{font:800 18px/1 'Barlow Condensed',Arial;margin:16px 0 6px;color:#111}#prt h2::before{display:none}
 #prt .pk4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}#prt .pk4 div{border:1px solid #ddd;border-radius:8px;padding:8px}#prt .pk4 span{display:block;font-size:10px;color:#666}#prt .pk4 b{font-size:20px}
 #prt table{width:100%;border-collapse:collapse}#prt th,#prt td{border:1px solid #ddd;padding:4px 6px;text-align:center}#prt th{background:#F3EBD6}#prt td:nth-child(2){text-align:left}#prt .nt{white-space:pre-wrap;border-left:3px solid #C9A44A;padding-left:10px}#prt .ft{color:#888;font-size:10px;margin-top:18px}}
+/* módulo físico: mesmo padrão do app, identidade própria (damasco + pistache, raias diagonais, anéis) */
+.pf{--area:#F0B894}
+.pfh .k{align-self:flex-start;color:var(--ink);background:linear-gradient(90deg,#F0B894,#C5D49A);border-radius:999px;padding:6px 11px;letter-spacing:.08em}
+.pfseg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:12px 0;padding:5px;background:var(--bg2);border:1px solid color-mix(in srgb,#F0B894 25%,var(--ln));border-radius:18px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.pfseg button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;padding:8px 6px;border:0;background:transparent;border-radius:13px;color:var(--mut);font-size:11px;font-weight:800}
+.pfseg button.on{background:linear-gradient(180deg,#F5CDB0,#F0B894);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12)}
+.pfc{position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 16px,rgba(240,184,148,.045) 16px 18px),linear-gradient(160deg,color-mix(in srgb,#F0B894 12%,var(--s1)),var(--s1) 65%)}
+.pfc::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#F0B894,#C5D49A)}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ring{position:relative;display:flex;flex-direction:column;align-items:center}
+.ring svg{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.ring b{position:absolute;top:0;height:78px;display:grid;place-items:center;font:800 21px/1 var(--fd)}
+.ring small{font-size:11px;font-weight:700;color:var(--mut);margin-top:2px;text-align:center}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.pfrow{cursor:pointer}.pfk{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.pfk small{font-size:11px;color:var(--mut)}
+.pfstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.pfstrip div{border:1px dashed var(--ln);border-radius:12px;padding:5px 0;display:flex;flex-direction:column;align-items:center}
+.pfstrip small{font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase}.pfstrip b{font:800 18px/1 var(--fd)}.pfstrip i{font:800 10px/1.4 var(--fb);font-style:normal;color:var(--ink);min-width:16px;text-align:center;border-radius:8px}
+.pfstrip .has{border-style:solid;border-color:color-mix(in srgb,#F0B894 55%,var(--ln))}.pfstrip .has i{background:#F0B894}.pfstrip .td{background:color-mix(in srgb,#F0B894 16%,var(--s1))}
+.pfses{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--ln)}
+.pfex{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed color-mix(in srgb,var(--ln) 80%,transparent)}.pfses .row+.pfex{border-top:0}
+.srs{flex:none;min-width:50px;text-align:center;font:800 15px/1 var(--fd);padding:6px 6px;border-radius:9px;background:color-mix(in srgb,#C5D49A 20%,transparent);color:#C5D49A}
+.pfscale .srs{min-width:30px;background:hsl(var(--h) 32% 70%);color:var(--ink);margin-right:8px}
+.x{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--mut);font-size:18px;line-height:1}
+.pse{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.pse button{min-height:46px;border-radius:10px;border:1px solid var(--ln);background:linear-gradient(180deg,hsl(var(--h) 26% 30%),hsl(var(--h) 22% 22%));padding:0}
+.pse button b{font:800 19px/1 var(--fd)}.pse button.on{background:hsl(var(--h) 34% 72%);color:var(--ink);border-color:transparent;transform:translateY(-2px);box-shadow:0 6px 12px -6px rgba(0,0,0,.7)}
+.beq{padding:8px 0;border-top:1px dashed var(--ln)}.beq:first-of-type{border-top:0}
+.lik{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.lik button{min-height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--s2);font:800 18px/1 var(--fd)}.lik button.on{background:#C5D49A;color:var(--ink);border-color:transparent}
+.pfgrid{display:grid;grid-template-columns:1fr 76px 76px;gap:6px 8px;align-items:center;margin:4px 0}
+.pfgrid label{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfgrid label b{color:#F0B894;font-family:var(--fd);font-size:17px;margin-right:4px}.pfgrid input{min-height:40px;padding:6px 8px;text-align:center}
+.pfscale summary{cursor:pointer;list-style:none}.pfscale summary::-webkit-details-marker{display:none}
+.pftips{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.bechips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bechips span{font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.pfref p{font-size:14px;margin:6px 0}.pfref a{color:#F0B894;text-decoration:none}
 </style>
 </head>
 <body>
@@ -334,7 +370,7 @@ const U={tab:'inicio',sel:null,ag:'all',day:null,stG:'all',fx:null};
 const P=id=>S.players.find(p=>p.id===id)||{nome:'?',num:'',pos:'P'};
 const act=()=>S.players.filter(p=>!p.del).sort((a,b)=>a.num-b.num);
 const cur=()=>S.cur?S.games.find(g=>g.id===S.cur):null;
-const perf=()=>PERFIS[S.perfil]||PERFIS.comissao;
+let perf=()=>PERFIS[S.perfil]||PERFIS.comissao;
 const can=k=>S.perfil==='comissao'?FU(S.funcao).p.includes(k):S.perfil==='jogador'?k!=='a':S.perfil==='clube'?k==='a':false;
 
 /* ================= nuvem (Supabase: tabelas v6_) ================= */
@@ -531,10 +567,10 @@ function aItem(x){const p=x.pid?P(x.pid):null;const r=S.staff.find(s=>s.id===x.r
  <div class="sub" style="margin-top:3px"><b style="color:var(--tx)">${esc(x.hora)}</b> · ${p?esc(p.nome):'Time todo'}${r?' · resp. '+esc(first(r.nome)):''}</div>${x.local?`<div class="sub">${esc(x.local)}</div>`:''}${x.obs&&!priv?`<div style="font-size:13px;margin-top:2px">${esc(x.obs)}</div>`:''}
  ${can('a')&&!x.done?`<div class="row" style="margin-top:8px"><button class="btn sm" data-a="adone" data-id="${x.id}">Feito</button><button class="btn sm dng" data-a="adel" data-id="${x.id}">Excluir</button></div>`:''}</div></div>`}
 V.agenda=()=>{const days=[...Array(7)].map((_,i)=>addD(i));const vis=x=>S.perfil==='jogador'?(!x.pid||x.pid===S.me):S.perfil==='clube'?(x.ag==='tre'||x.ag==='jog'):true;
- if(!U.ag||U.ag==='all'&&S.perfil==='comissao'&&!U.agSet){const a=FU(S.funcao).a;U.ag=a==='Saúde'?(S.funcao==='med'?'med':'fis'):a==='Física'?'tre':'all';U.agSet=1}
+ if(!U.ag||U.ag==='all'&&S.perfil==='comissao'&&!U.agSet){const a=FU(S.funcao).a;U.ag=a==='Saúde'?(S.funcao==='med'?'med':'fis'):a==='Física'?'pf':'all';U.agSet=1}
  let L=S.agenda.filter(vis);if(U.ag!=='all')L=L.filter(x=>x.ag===U.ag);const shown=U.day?L.filter(x=>x.data===U.day):L.filter(x=>!x.done&&x.data>=today());
  shown.sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));const feitos=L.filter(x=>x.done).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,5);
- const ks=S.perfil==='clube'?['all','tre','jog']:['all','med','fis','tre','jog'];
+ const ks=S.perfil==='clube'?['all','tre','jog']:['all','med','fis','tre','pf','jog'];
  return `<section class="hero" style="--img:url(img/hero-rede.jpg);min-height:150px"><div class="k">AGENDA</div><b>Semana do time</b><p>Treinos, jogos, médico e fisioterapia.</p></section>
  <div class="week" style="margin-top:12px">${days.map(d=>{const dt=new Date(d+'T12:00');return `<button class="${U.day===d?'on':''} ${L.some(x=>x.data===d)?'has':''}" data-a="day" data-d="${d}" aria-pressed="${U.day===d}"><small>${DSEM[dt.getDay()]}</small><b>${dt.getDate()}</b><i></i></button>`}).join('')}</div>
  <div class="chips">${ks.map(k=>`<button class="chip ${U.ag===k?'on':''}" data-a="agf" data-v="${k}">${k==='all'?'Todas':AGS[k].n}</button>`).join('')}</div>
@@ -1137,6 +1173,250 @@ V.m_manual=()=>`<section class="hero" style="--img:url(img/hero-arena.jpg);min-h
  <p class="sub sm" style="text-align:center">Dúvidas ou ideias? Fale com quem te convidou para o time.</p>`;
 A.manT=d=>{U.manO=U.manO===+d.k?null:+d.k;render(true)};
 {const j=MENU.findIndex(m=>m[0]==='perfis');MENU.splice(j,0,['manual','Manual do app','Como usar cada parte do Volei6',Object.keys(PERFIS)])}
+
+
+/* ================= preparação física: módulo do preparador físico ================= */
+/* Base: PSE da sessão (Foster 2001), monotonia e strain (Foster 1998), carga aguda:crônica (Gabbett 2016),
+   volume de saltos e tendão patelar no vôlei (Bahr & Bahr 2014), bem-estar em 5 itens (McLean 2010). */
+IC.dumb='<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>';
+IC.bolt='<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>';
+IC.pulse='<path d="M3 12h4l2-5 4 10 2-5h6"/>';
+IC.moon='<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>';
+IC.plan='<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/>';
+IC.gauge='<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>';
+IC.flask='<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>';
+if(!IC.book)IC.book='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>';
+const PFC='#F0B894',PF2='#C5D49A',PFW='#E8CB7A';
+AGS.pf={n:'Preparação física',c:PFC,t:['Musculação','Pliometria e salto','Potência','Condicionamento','Prevenção (ombro, joelho, core)','Mobilidade','Recuperação','Avaliação física']};
+TABS.prep=['Físico','dumb','--a-age'];
+BKEY['MÓDULO FÍSICO']='fisico';HICO.fisico='halter';
+TESTES.push(['cmj','Salto contramovimento (CMJ)','cm',1],['sj','Squat jump','cm',1],['rsi','Força reativa (RSI)','índice',1],['rm','1RM agachamento','kg',1],['yoyo','Yo-Yo IR1','m',1],['gord','Gordura corporal','%',0]);
+const isPF=()=>S.perfil==='comissao'&&FU(S.funcao).a==='Física';
+const canPF=()=>S.perfil==='jogador'||(S.perfil==='comissao'&&can('f'));
+
+const PSE=[[0,'Repouso'],[1,'Muito, muito leve'],[2,'Leve'],[3,'Moderado'],[4,'Um pouco pesado'],[5,'Pesado'],[6,'Pesado +'],[7,'Muito pesado'],[8,'Muito pesado +'],[9,'Quase máximo'],[10,'Máximo']];
+const BEQ=[['sono','Sono','Péssimo','Ótimo'],['fad','Disposição','Exausto','Descansado'],['dor','Dor muscular','Muita dor','Sem dor'],['est','Estresse','Muito estressado','Tranquilo'],['hum','Humor','Muito ruim','Muito bom']];
+const PFTIPOS=['Treino de quadra','Jogo'].concat(AGS.pf.t);
+const PFMOD=[
+ {k:'adapt',n:'Pré-temporada · base e hipertrofia',fase:'Preparatório geral',sem:4,obj:'Adaptação anatômica, hipertrofia funcional e base aeróbia intermitente. Volume alto e intensidade moderada.',
+  ses:[{d:1,n:'Força geral A',t:'Musculação',ex:[['Agachamento livre','3','10-12','65-70% 1RM'],['Levantamento terra romeno','3','10','PSE 7'],['Supino com halteres','3','10-12','PSE 7'],['Remada unilateral','3','12','PSE 7'],['Prancha com antirrotação (Pallof)','3','30 s','—']]},
+   {d:3,n:'Prevenção e mobilidade',t:'Prevenção (ombro, joelho, core)',ex:[['Rotação externa com elástico (ombro)','3','15','leve'],['Agachamento unilateral em declive (tendão patelar)','3','15','descida em 3 s'],['Nórdico (posterior de coxa)','3','5-6','excêntrico'],['Copenhagen (adutor)','2','8 por lado','—'],['Mobilidade torácica e de tornozelo','2','10','—']]},
+   {d:5,n:'Força geral B e condicionamento',t:'Condicionamento',ex:[['Afundo búlgaro','3','10 por perna','PSE 7'],['Elevação de quadril (hip thrust)','3','12','PSE 7'],['Desenvolvimento com halteres','3','10','PSE 7'],['Barra fixa','3','8-10','PSE 7'],['Intervalado 15 s/15 s com deslocamentos de quadra','2','8 min','85-90% FCmáx']]}]},
+ {k:'forca',n:'Força máxima',fase:'Preparatório específico',sem:4,obj:'Aumentar a força máxima de pernas e cadeia posterior, base para saltar mais. Volume moderado e intensidade alta.',
+  ses:[{d:1,n:'Força A',t:'Musculação',ex:[['Agachamento livre','4','4-6','80-87% 1RM'],['Levantamento terra hexagonal','4','4-5','80-85% 1RM'],['Supino reto','4','5','80% 1RM'],['Remada curvada','4','6','PSE 8'],['Salto na caixa','3','5','máxima intenção']]},
+   {d:3,n:'Prevenção e core',t:'Prevenção (ombro, joelho, core)',ex:[['Rotação externa a 90° (ombro)','3','12','leve'],['Agachamento em declive (tendão patelar)','3','12','lento'],['Prancha lateral','3','30 s','—'],['Copenhagen (adutor)','2','8 por lado','—']]},
+   {d:5,n:'Força B',t:'Musculação',ex:[['Agachamento frontal','4','5','80% 1RM'],['Afundo búlgaro','3','6 por perna','PSE 8'],['Nórdico','3','6','excêntrico'],['Desenvolvimento militar','3','6','PSE 8'],['Arremesso de medicine ball acima da cabeça','3','6','máxima intenção']]}]},
+ {k:'pot',n:'Potência e salto',fase:'Pré-competitivo',sem:4,obj:'Transformar força em potência para o salto de ataque e de bloqueio. Pliometria progressiva (80 a 120 contatos por sessão) e cargas em máxima velocidade.',
+  ses:[{d:1,n:'Potência A',t:'Potência',ex:[['Power clean','4','3','70-80% 1RM'],['Agachamento com salto (barra)','4','5','30-40% 1RM'],['Salto em profundidade (drop jump 30-40 cm)','4','5','contato curto'],['Salto de ataque com passada','3','5','máximo'],['Arremesso rotacional de medicine ball','3','6 por lado','máxima intenção']]},
+   {d:3,n:'Pliometria e agilidade',t:'Pliometria e salto',ex:[['Saltos laterais sobre barreiras','3','8','reativo'],['Salto de bloqueio com deslocamento lateral','4','6','máximo'],['Deslocamentos de defesa (teste T)','4','20 s','máximo'],['Sprints de 5 a 10 m','6','1','pausa de 1 min']]},
+   {d:5,n:'Força e velocidade',t:'Musculação',ex:[['Agachamento livre','3','3','85% 1RM'],['Hip thrust explosivo','3','5','60% 1RM'],['Saltos contramovimento (CMJ)','4','4','máximo'],['Prevenção de ombro e tendão patelar','2','15','—']]}]},
+ {k:'manut',n:'Manutenção na temporada',fase:'Competitivo',sem:6,obj:'Manter força e potência durante as competições com pouco volume. Força pesada até 48 h antes do jogo e recuperação no dia seguinte.',
+  ses:[{d:1,n:'Recuperação pós-jogo',t:'Recuperação',ex:[['Bicicleta leve','1','15 min','zona 1'],['Mobilidade e alongamento','1','15 min','—'],['Imersão em água fria','1','10 min','10-15 °C']]},
+   {d:2,n:'Força e potência curtas',t:'Musculação',ex:[['Agachamento livre','3','3','85% 1RM'],['Power clean','3','3','75% 1RM'],['Salto na caixa','3','4','máximo'],['Nórdico','2','5','excêntrico'],['Rotação externa (ombro)','2','15','leve']]},
+   {d:4,n:'Ativação e prevenção',t:'Prevenção (ombro, joelho, core)',ex:[['Ativação de glúteo e core','2','10','—'],['Agachamento em declive (tendão patelar)','3','10','lento'],['Saltos reativos curtos','3','5','baixo volume']]}]},
+ {k:'taper',n:'Polimento para a competição',fase:'Polimento',sem:2,obj:'Chegar descansado e rápido na competição principal: cortar 40 a 60% do volume e manter a intensidade alta.',
+  ses:[{d:1,n:'Força curta',t:'Musculação',ex:[['Agachamento livre','2','3','85% 1RM'],['Saltos contramovimento','3','3','máximo'],['Rotação externa (ombro)','2','12','leve']]},
+   {d:3,n:'Velocidade e reação',t:'Potência',ex:[['Sprints de 5 m','5','1','máximo'],['Saltos de bloqueio','3','4','máximo'],['Mobilidade','1','10 min','—']]}]},
+ {k:'trans',n:'Transição (pós-temporada)',fase:'Transição',sem:3,obj:'Recuperar corpo e cabeça com atividades leves e variadas, sem perder a base. Bom momento para tratar dores e fazer avaliações.',
+  ses:[{d:2,n:'Atividade alternativa',t:'Condicionamento',ex:[['Natação, bicicleta ou corrida leve','1','30-40 min','PSE 3-4']]},{d:4,n:'Força leve e mobilidade',t:'Musculação',ex:[['Circuito com peso do corpo','2','12 cada','PSE 5'],['Mobilidade geral','1','15 min','—']]}]}];
+const PFMODk=k=>PFMOD.find(m=>m.k===k)||PFMOD[0];
+const mkPlan=(k,pid,ini)=>{const m=PFMODk(k);return {id:nid(),mod:k,nome:m.n,fase:m.fase,obj:m.obj,pid:pid||'',ini:ini||today(),sem:m.sem,ses:JSON.parse(JSON.stringify(m.ses)).map(s=>({d:s.d,n:s.n,t:s.t||'Musculação',ex:s.ex.map(e=>({n:e[0],s:e[1],r:e[2],i:e[3]}))}))}};
+
+/* ---------- dados de exemplo ---------- */
+function pfSeed(){const ps=act();S.pfCg=[];S.pfBe=[];S.pfPl=[];const H=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+ const SES={1:['Musculação',60,5],2:['Treino de quadra',120,6],3:['Recuperação',40,2],4:['Pliometria e salto',75,7],5:['Treino de quadra',90,5],6:['Jogo',100,8]};
+ ps.forEach((p,j)=>{for(let d=-69;d<=0;d++){const dt=addD(d);const w=new Date(dt+'T12:00').getDay();const s=SES[w];if(!s)continue;const r=(H(p.id+dt)%100)/100;
+   let pse=s[2]+(r<.3?-1:r>.8?1:0),min=s[1]+Math.round((r-.5)*20);if(d<-28)min=Math.round(min*.9);if(p.id==='p2'&&d>-7){pse=Math.min(10,pse+3);min+=45}if(p.id==='p5'&&d>-9&&d<-2){continue}
+   const jb={C:1.25,O:1.1,P:1,L:.9,Li:.15}[p.pos]||1;const sal=s[0]==='Treino de quadra'||s[0]==='Jogo'||s[0]==='Pliometria e salto'?Math.round((s[0]==='Jogo'?70:s[0]==='Pliometria e salto'?90:110)*jb*(.85+r*.3)):0;
+   S.pfCg.push({id:uid(),pid:p.id,data:dt,tipo:s[0],min,pse,saltos:sal,ex:1})}
+  for(let d=-13;d<=0;d++){const dt=addD(d);const r=(H(dt+p.id)%100)/100;const low=p.id==='p2'&&d>-4;const b=v=>Math.max(1,Math.min(5,Math.round(v)));
+   if(d===0&&j%4===3)continue;S.pfBe.push({id:uid(),pid:p.id,data:dt,sono:b(low?2:3.6+r),fad:b(low?2:3.3+r),dor:b(low?2:3.2+r*1.2),est:b(3.5+r),hum:b(low?3:3.8+r),ex:1})}});
+ const pl=mkPlan('manut','',addD(-14));pl.ex=1;S.pfPl.push(pl);const p2=mkPlan('pot',(ps.find(p=>p.pos==='C')||{}).id||'',addD(-7));p2.ex=1;S.pfPl.push(p2)}
+if(!S.pfCg||!S.pfBe||!S.pfPl){pfSeed();save()}
+
+/* ---------- métricas ---------- */
+const pfLoad=x=>(+x.min||0)*(+x.pse||0);
+function pfDaily(pid,n,end){const m={};S.pfCg.forEach(x=>{if(x.pid===pid)m[x.data]=(m[x.data]||0)+pfLoad(x)});return [...Array(n)].map((_,i)=>{const d=addD(i-n+1,end||today());return {d,v:m[d]||0}})}
+function pfMet(pid,end){const d28=pfDaily(pid,28,end).map(x=>x.v);const a=d28.slice(-7);const ag=a.reduce((s,v)=>s+v,0);const cr=d28.reduce((s,v)=>s+v,0)/4;
+ const mean=ag/7,sd=Math.sqrt(a.reduce((s,v)=>s+(v-mean)**2,0)/7);const mono=sd?mean/sd:0;const e=end||today();
+ const sal=S.pfCg.filter(x=>x.pid===pid&&x.data>addD(-7,e)&&x.data<=e).reduce((s,x)=>s+(+x.saltos||0),0);
+ const bes=S.pfBe.filter(x=>x.pid===pid&&x.data<=e).sort((x,y)=>x.data.localeCompare(y.data));const be=bes[bes.length-1];const beOk=be&&be.data>addD(-2,e);
+ const sc=b=>b?Math.round((BEQ.reduce((s,q)=>s+(+b[q[0]]||0),0)-5)*100/20):null;const base=bes.slice(-14,-1).map(sc);const bm=base.length?base.reduce((s,v)=>s+v,0)/base.length:null;
+ const w=beOk?sc(be):null;const acwr=cr>0?ag/cr:null;
+ const why=[];let st=0;
+ if(acwr!=null&&acwr>1.5){st=2;why.push('Carga da semana '+Math.round((acwr-1)*100)+'% acima da média do mês')}else if(acwr!=null&&acwr>1.3){st=Math.max(st,1);why.push('Carga subindo rápido')}
+ if(acwr!=null&&acwr<.8&&cr>0){st=Math.max(st,1);why.push('Carga baixa: risco de destreino')}
+ if(w!=null&&w<45){st=2;why.push('Bem-estar baixo ('+w+'%)')}else if(w!=null&&(w<60||(bm!=null&&w<bm-15))){st=Math.max(st,1);why.push('Bem-estar caiu')}
+ if(be&&beOk&&+be.dor<=2){st=Math.max(st,1);why.push('Relata dor muscular forte')}
+ if(mono>2){st=Math.max(st,1);why.push('Monotonia alta: dias parecidos demais')}
+ return {ag,cr,acwr,mono,strain:Math.round(ag*mono),sal,w,be:beOk?be:null,st,why}}
+const STC=['var(--ok)',PFW,'var(--bad)'],STN=['Liberado','Atenção','Risco'];
+const f2=v=>v==null?'–':v.toFixed(2).replace('.',',');
+const kfmt=v=>v>=10000?(v/1000).toFixed(1).replace('.',',')+' mil':String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const acwrC=a=>a==null?'var(--mut)':a>1.5?'var(--bad)':a>1.3||a<.8?PFW:'var(--ok)';
+function pfTips(m){const t=[];if(m.acwr!=null&&m.acwr>1.5)t.push('Reduzir 20 a 30% do volume nos próximos 3 a 4 dias, cortando primeiro os saltos.');
+ if(m.acwr!=null&&m.acwr>1.3&&m.acwr<=1.5)t.push('Segurar a progressão: manter a carga desta semana, sem aumentar.');
+ if(m.acwr!=null&&m.acwr<.8&&m.cr>0)t.push('Voltar a subir a carga aos poucos (até 10% por semana).');
+ if(m.w!=null&&m.w<60)t.push('Conversar com o atleta e trocar a sessão pesada por regenerativa.');
+ if(m.be&&+m.be.dor<=2)t.push('Avisar a fisioterapia e checar a região da dor antes do treino.');
+ if(m.be&&+m.be.sono<=2)t.push('Sono ruim: orientar higiene do sono e evitar treino pesado cedo.');
+ if(m.mono>2)t.push('Alternar dias pesados e leves na semana para baixar a monotonia.');
+ if(m.sal>700)t.push('Volume de saltos alto na semana: atenção ao tendão patelar.');
+ return t.length?t:['Tudo dentro do esperado. Seguir o plano.']}
+
+/* ---------- gráficos do módulo ---------- */
+const ring=(f,val,lbl,c)=>{const r=26,C=2*Math.PI*r,k=Math.max(0,Math.min(1,f||0));return `<div class="ring"><svg viewBox="0 0 64 64" width="78" height="78" aria-hidden="true"><circle cx="32" cy="32" r="${r}" stroke="var(--s2)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" stroke="${c}" stroke-width="7" stroke-dasharray="${(C*k).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg><b>${val}</b><small>${lbl}</small></div>`};
+function pfBars(days,c){const W=320,H=110;const mx=Math.max(1,...days.map(d=>d.v));const bw=W/days.length;
+ return `<svg viewBox="0 0 ${W} ${H+16}" width="100%" role="img" aria-label="Carga diária" style="display:block">${days.map((d,i)=>{const h=Math.max(d.v?3:0,d.v/mx*(H-8));const wk=new Date(d.d+'T12:00').getDay();
+  return `<rect x="${(i*bw+1.5).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${Math.max(1,bw-3).toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:${i>=days.length-7?c:'#6E6259'};stroke:none"/>${wk===1?`<text x="${(i*bw+bw/2).toFixed(1)}" y="${H+12}" text-anchor="middle" style="fill:var(--mut);stroke:none" font-size="9.5">${fdate(d.d)}</text>`:''}`}).join('')}<path d="M0 ${H}H${W}" stroke="var(--ln)" stroke-width="1"/></svg>`}
+
+/* ---------- tela ---------- */
+const PFSEG={painel:['Painel','gauge'],agenda:['Agenda','cal'],plano:['Planos','plan'],registro:['Registrar','pulse'],atleta:['Por atleta','user'],testes:['Testes','flask'],ciencia:['Base científica','book']};
+const PFSEGJ={atleta:['Meus dados','user'],registro:['Registrar','pulse'],plano:['Meu plano','plan'],testes:['Testes','flask'],ciencia:['Base científica','book']};
+V.prep=()=>{const jog=S.perfil==='jogador';const seg=jog?PFSEGJ:PFSEG;if(!U.pt||!seg[U.pt])U.pt=jog?'atleta':'painel';
+ const hero=`<section class="hero pfh" style="--img:url(img/hero-salto.jpg);min-height:150px"><div class="k">MÓDULO FÍSICO</div><b>${jog?'Seu corpo, seus números':'Preparação física'}</b><p>${jog?'Registre o esforço e o bem-estar. O preparador acompanha tudo.':'Agenda, planos, carga, bem-estar e testes de cada atleta.'}</p></section>`;
+ if(!canPF())return hero+`<div class="card" style="margin-top:12px"><b>Sem acesso</b><p class="sub">A função ${esc(FU(S.funcao).n)} não vê dados físicos.</p></div>`;
+ const nav=`<nav class="pfseg" aria-label="Seções do módulo físico">${Object.entries(seg).map(([k,v])=>`<button class="${U.pt===k?'on':''}" data-a="pfs" data-k="${k}" ${U.pt===k?'aria-current="page"':''}>${svg(v[1],20)}${v[0]}</button>`).join('')}</nav>`;
+ return `<div class="pf">${hero}${nav}${(PFV[U.pt]||PFV.painel)()}</div>`};
+V.m_prep=V.prep;
+const PFV={};
+const pfPlayers=()=>act();
+const pfRow=(p,m)=>`<div class="li pfrow" role="button" tabindex="0" data-a="pfAt" data-id="${p.id}"><span class="dot" style="--c:${STC[m.st]}" title="${STN[m.st]}"></span><span class="num">${p.num}</span><div class="grow"><b>${esc(p.nome)}</b><div class="sub">${POS[p.pos][1]} · ${kfmt(m.ag)} UA · ${m.sal} saltos</div></div><div class="pfk"><span class="tag" style="--c:${acwrC(m.acwr)}">${f2(m.acwr)}</span><small>${m.w==null?'sem resposta':m.w+'% bem'}</small></div></div>`;
+PFV.painel=()=>{const ps=pfPlayers();const M=ps.map(p=>({p,m:pfMet(p.id)}));const resp=M.filter(x=>x.m.w!=null);const wAvg=resp.length?Math.round(resp.reduce((s,x)=>s+x.m.w,0)/resp.length):null;
+ const ac=M.filter(x=>x.m.acwr!=null);const acAvg=ac.length?ac.reduce((s,x)=>s+x.m.acwr,0)/ac.length:null;const risk=M.filter(x=>x.m.st===2),warn=M.filter(x=>x.m.st===1);
+ const hoje=S.agenda.filter(x=>x.ag==='pf'&&!x.done&&x.data===today()).sort((a,b)=>a.hora.localeCompare(b.hora));
+ return `<div class="card pfc"><div class="rings">${ring(wAvg==null?0:wAvg/100,wAvg==null?'–':wAvg+'%','Prontidão',wAvg==null?'var(--mut)':wAvg<50?'var(--bad)':wAvg<65?PFW:'var(--ok)')}${ring(acAvg==null?0:acAvg/2,f2(acAvg),'ACWR médio',acwrC(acAvg))}${ring(resp.length/(ps.length||1),resp.length+'/'+ps.length,'Responderam',PF2)}</div>
+ <p class="sub sm" style="margin:8px 0 0;text-align:center">Prontidão = bem-estar de hoje. ACWR ideal entre 0,8 e 1,3.</p></div>
+ <h2>Alertas</h2><div class="card">${risk.concat(warn).map(({p,m})=>`<div class="li" role="button" tabindex="0" data-a="pfAt" data-id="${p.id}"><span class="pill" style="--c:${STC[m.st]}">${STN[m.st]}</span><div class="grow"><b>${esc(p.nome)}</b><div class="sub">${m.why.join(' · ')}</div></div><span class="chev">›</span></div>`).join('')||'<div class="empty">Nenhum alerta. Elenco liberado.</div>'}</div>
+ <div class="tiles"><div class="tile" style="--c:${PFC}"><span>Carga do time · 7 dias</span><b>${kfmt(M.reduce((s,x)=>s+x.m.ag,0)/(ps.length||1))}</b><small>UA por atleta (PSE × min)</small></div><div class="tile" style="--c:${PF2}"><span>Saltos · 7 dias</span><b>${Math.round(M.reduce((s,x)=>s+x.m.sal,0)/(ps.length||1))}</b><small>média por atleta</small></div></div>
+ <h2>Hoje</h2><div class="card">${hoje.map(aItem).join('')||`<div class="empty">Nenhuma sessão física hoje.</div>`}<button class="btn sm" data-a="pfs" data-k="agenda" style="margin-top:6px">Ver agenda física ›</button></div>
+ <h2>Elenco</h2><div class="card">${M.sort((a,b)=>b.m.st-a.m.st||(b.m.acwr||0)-(a.m.acwr||0)).map(({p,m})=>pfRow(p,m)).join('')||'<div class="empty">Cadastre o elenco em Mais › Elenco.</div>'}</div>
+ <div class="row wrap"><button class="btn sm" data-a="pfCsv">Baixar planilha de carga</button><button class="btn sm" data-a="pfs" data-k="registro">Registrar sessão</button></div>`};
+PFV.agenda=()=>{const L=S.agenda.filter(x=>x.ag==='pf'&&!x.done&&x.data>=today()).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));const days=[...Array(14)].map((_,i)=>addD(i));
+ const feitos=S.agenda.filter(x=>x.ag==='pf'&&x.done).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,5);
+ return `<div class="pfstrip">${days.map(d=>{const n=L.filter(x=>x.data===d).length;const dt=new Date(d+'T12:00');return `<div class="${n?'has':''} ${d===today()?'td':''}"><small>${DSEM[dt.getDay()]}</small><b>${dt.getDate()}</b><i>${n||''}</i></div>`}).join('')}</div>
+ ${can('a')?`<button class="btn gold full" data-a="pfAg" style="margin-bottom:10px">+ Agendar sessão física</button>`:''}
+ <h2>Próximas sessões</h2><div class="card">${L.slice(0,20).map(aItem).join('')||'<div class="empty">Nada marcado. Agende ou gere a agenda a partir de um plano.</div>'}</div>
+ ${feitos.length?`<h2>Realizadas</h2><div class="card">${feitos.map(aItem).join('')}</div>`:''}
+ <p class="sub sm" style="text-align:center">As sessões físicas também aparecem na Agenda do time.</p>`};
+const exRow=(pl,si,ei,e,ed)=>`<div class="pfex"><span class="srs">${esc(e.s)}×${esc(e.r)}</span><div class="grow"><b>${esc(e.n)}</b>${e.i&&e.i!=='—'?`<div class="sub">${esc(e.i)}</div>`:''}</div>${ed?`<button class="x" data-a="pfExDel" data-id="${pl.id}" data-s="${si}" data-e="${ei}" aria-label="Remover ${esc(e.n)}">×</button>`:''}</div>`;
+PFV.plano=()=>{const jog=S.perfil==='jogador';const ed=!jog&&can('f');const L=S.pfPl.filter(p=>!jog||!p.pid||p.pid===S.me).sort((a,b)=>b.ini.localeCompare(a.ini));
+ return `${ed?`<button class="btn gold full" data-a="pfPlNew">+ Novo plano de treino físico</button>`:''}
+ ${L.map(pl=>{const fim=addD(pl.sem*7-1,pl.ini);const at=today()>=pl.ini&&today()<=fim;const wk=at?Math.floor((new Date(today())-new Date(pl.ini))/6048e5)+1:null;
+  return `<div class="card pfc pfplan" style="margin-top:12px"><div class="row sp wrap"><span class="pill" style="--c:${at?PFC:'var(--a-mais)'}">${esc(pl.fase)}</span><span class="sub sm">${fdate(pl.ini)} a ${fdate(fim)} · ${pl.sem} semanas${wk?' · semana '+wk:''}</span></div>
+  <h3 style="margin:8px 0 2px;font:800 24px/1.05 var(--fd)">${esc(pl.nome)}</h3><div class="sub">${pl.pid?esc(P(pl.pid).nome):'Time todo'}${pl.ex?' · <span class="tag">Exemplo</span>':''}</div><p style="font-size:13px;margin:8px 0 4px">${esc(pl.obj)}</p>
+  ${pl.ses.map((s,si)=>`<div class="pfses"><div class="row sp"><b>${DSEM[s.d].toUpperCase()} · ${esc(s.n)}</b><span class="tag" style="--c:${PF2}">${esc(s.t)}</span></div>${s.ex.map((e,ei)=>exRow(pl,si,ei,e,ed)).join('')}${ed?`<button class="btn sm" data-a="pfExNew" data-id="${pl.id}" data-s="${si}" style="margin-top:6px">+ Exercício</button>`:''}</div>`).join('')}
+  ${ed?`<div class="row wrap" style="margin-top:10px"><button class="btn sm" data-a="pfPlAg" data-id="${pl.id}">${svg('cal',16)} Lançar na agenda</button><button class="btn sm" data-a="pfPlWa" data-id="${pl.id}">WhatsApp</button><button class="btn sm dng" data-a="pfPlDel" data-id="${pl.id}">Excluir</button></div>`:`<button class="btn sm" data-a="pfPlWa" data-id="${pl.id}" style="margin-top:8px">Enviar no WhatsApp</button>`}</div>`}).join('')||'<div class="card empty" style="margin-top:12px">Nenhum plano ainda.</div>'}
+ <p class="sub sm" style="text-align:center">Modelos baseados na periodização do vôlei: base, força, potência, manutenção, polimento e transição. Ajuste ao seu grupo.</p>`};
+PFV.registro=()=>{const jog=S.perfil==='jogador';const ps=pfPlayers();
+ const beForm=pid=>{const b=U.be||{};return `<h2>Bem-estar de hoje</h2><div class="card pfc"><p class="sub" style="margin-top:0">Responda antes do treino. De 1 (pior) a 5 (melhor).</p>${BEQ.map(q=>`<div class="beq"><div class="row sp"><b>${q[1]}</b><span class="sub sm">${q[2]} → ${q[3]}</span></div><div class="lik" role="group" aria-label="${q[1]}">${[1,2,3,4,5].map(v=>`<button class="${+b[q[0]]===v?'on':''}" data-a="beSet" data-k="${q[0]}" data-v="${v}" aria-pressed="${+b[q[0]]===v}">${v}</button>`).join('')}</div></div>`).join('')}
+  ${jog?'':`<div class="fld" style="margin-top:8px"><label for="bePid">Atleta</label><select id="bePid">${ps.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${p.num} · ${esc(p.nome)}</option>`).join('')}</select></div>`}<button class="btn gold full" data-a="beSave" style="margin-top:6px">Salvar bem-estar</button></div>`};
+ const pseRow=`<div class="pse" role="group" aria-label="Esforço percebido">${PSE.map(([v,n])=>`<button class="${U.pse===v?'on':''}" data-a="pseSet" data-v="${v}" style="--h:${Math.round(120-v*9.5)}" aria-pressed="${U.pse===v}"><b>${v}</b></button>`).join('')}</div><p class="sub sm" style="text-align:center;margin:4px 0 0">${U.pse==null?'Quão pesado foi o treino como um todo? (escala de 0 a 10)':U.pse+' · '+PSE[U.pse][1]}</p>`;
+ if(jog){const me=S.me&&S.players.some(p=>p.id===S.me&&!p.del)?S.me:'';if(!me)return `<div class="card"><b>Quem é você no elenco?</b><p class="sub">Escolha seu nome em Mais › Privacidade e autorização.</p></div>`;
+  const mine=S.pfCg.filter(x=>x.pid===me).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,6);
+  return `<h2>Esforço do treino (PSE)</h2><div class="card pfc"><p class="sub" style="margin-top:0">Responda uns 30 minutos depois do treino.</p>${pseRow}
+  <div class="grid2" style="margin-top:10px"><div class="fld"><label for="cgTp">Sessão</label><select id="cgTp">${PFTIPOS.map(t=>`<option>${t}</option>`).join('')}</select></div><div class="fld"><label for="cgMin">Duração (min)</label><input id="cgMin" type="number" inputmode="numeric" value="90"></div></div>
+  <div class="grid2"><div class="fld"><label for="cgDt">Data</label><input id="cgDt" type="date" value="${today()}"></div><div class="fld"><label for="cgSal">Saltos (opcional)</label><input id="cgSal" type="number" inputmode="numeric" placeholder="0"></div></div>
+  <button class="btn gold full" data-a="cgMe">Salvar esforço</button></div>${beForm(me)}
+  <h2>Seus últimos registros</h2><div class="card">${mine.map(x=>`<div class="li"><div class="dt" style="--c:${PFC}"><b>${+x.data.slice(8)}</b><small>${MES[+x.data.slice(5,7)-1]}</small></div><div class="grow"><b>${esc(x.tipo)}</b><div class="sub">${x.min} min · PSE ${x.pse}${x.saltos?' · '+x.saltos+' saltos':''}</div></div><b>${pfLoad(x)} UA</b></div>`).join('')||'<div class="empty">Nada registrado.</div>'}</div>`}
+ const ultimos=S.pfCg.slice().sort((a,b)=>(b.data+b.id).localeCompare(a.data+a.id)).slice(0,8);
+ const hoje=S.pfBe.filter(x=>x.data===today());const falta=ps.filter(p=>!hoje.some(b=>b.pid===p.id));
+ return `<h2>Sessão do grupo</h2><div class="card pfc"><p class="sub" style="margin-top:0">Lance a sessão de uma vez: duração, e a PSE e os saltos de cada atleta. Deixe em branco quem não treinou.</p>
+ <div class="grid2"><div class="fld"><label for="cgDt">Data</label><input id="cgDt" type="date" value="${today()}"></div><div class="fld"><label for="cgMin">Duração (min)</label><input id="cgMin" type="number" inputmode="numeric" value="90"></div></div>
+ <div class="fld"><label for="cgTp">Sessão</label><select id="cgTp">${PFTIPOS.map(t=>`<option>${t}</option>`).join('')}</select></div>
+ <div class="pfgrid"><span class="sub sm">Atleta</span><span class="sub sm">PSE 0-10</span><span class="sub sm">Saltos</span>${ps.map(p=>`<label for="rp_${p.id}"><b>${p.num}</b> ${esc(first(p.nome))}</label><input id="rp_${p.id}" type="number" inputmode="numeric" min="0" max="10" placeholder="–"><input id="rs_${p.id}" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Saltos de ${esc(p.nome)}">`).join('')}</div>
+ <div class="row" style="margin:6px 0 10px"><button class="btn sm" data-a="cgFill">Mesma PSE para todos</button></div>
+ <button class="btn gold full" data-a="cgSave">Salvar sessão</button></div>
+ <details class="card pfscale"><summary><b>Escala de PSE (CR-10)</b></summary>${PSE.map(([v,n])=>`<div class="row" style="padding:3px 0"><span class="srs" style="--h:${Math.round(120-v*9.5)}">${v}</span><span>${n}</span></div>`).join('')}</details>
+ ${beForm(U.bePid||(ps[0]||{}).id)}
+ <h2>Quem respondeu hoje</h2><div class="card"><div class="sub">${hoje.length} de ${ps.length} responderam${falta.length?' · faltam: '+falta.slice(0,8).map(p=>esc(first(p.nome))).join(', ')+(falta.length>8?'…':''):''}</div></div>
+ <h2>Últimos registros</h2><div class="card">${ultimos.map(x=>`<div class="li"><div class="dt" style="--c:${PFC}"><b>${+x.data.slice(8)}</b><small>${MES[+x.data.slice(5,7)-1]}</small></div><div class="grow"><b>${esc(P(x.pid).nome)}</b><div class="sub">${esc(x.tipo)} · ${x.min} min · PSE ${x.pse}${x.saltos?' · '+x.saltos+' saltos':''}</div></div><button class="x" data-a="cgDel" data-id="${x.id}" aria-label="Excluir registro">×</button></div>`).join('')||'<div class="empty">Nada registrado.</div>'}</div>`};
+PFV.atleta=()=>{const jog=S.perfil==='jogador';const ps=pfPlayers();const pid=jog?S.me:(U.pp&&ps.some(p=>p.id===U.pp)?U.pp:(ps[0]||{}).id);if(!pid||!S.players.some(p=>p.id===pid))return `<div class="card empty">${jog?'Escolha seu nome em Mais › Privacidade e autorização.':'Nenhum atleta no elenco.'}</div>`;
+ const p=P(pid);const m=pfMet(pid);const d28=pfDaily(pid,28);
+ const hist=[5,4,3,2,1,0].map(w=>{const e=addD(-7*w);const x=pfMet(pid,e);return {data:e,valor:x.acwr==null?0:+x.acwr.toFixed(2)}});
+ const bes=S.pfBe.filter(x=>x.pid===pid).sort((a,b)=>a.data.localeCompare(b.data)).slice(-7).map(b=>({data:b.data,valor:Math.round((BEQ.reduce((s,q)=>s+(+b[q[0]]||0),0)-5)*5)}));
+ const tl=TESTES.map(t=>{const L=S.fis.filter(x=>x.pid===pid&&x.teste===t[0]).sort((a,b)=>a.data.localeCompare(b.data));if(!L.length)return '';const l=L[L.length-1],f=L[0];const d=L.length>1?+(l.valor-f.valor).toFixed(2):null;const good=d==null?null:t[3]===0?d<0:d>0;
+  return `<div class="li"><div class="grow"><b>${t[1]}</b><div class="sub">${fdate(l.data)} · ${L.length} medição(ões)</div></div><div style="text-align:right"><b>${String(l.valor).replace('.',',')} ${t[2]}</b>${d==null||d===0?'':`<div class="sm" style="color:${good?'var(--ok)':'var(--bad)'}">${d>0?'▲ +':'▼ '}${String(d).replace('.',',')}</div>`}</div></div>`}).join('');
+ return `${jog?'':`<div class="fld"><label for="ppSel">Atleta</label><select id="ppSel">${ps.map(x=>`<option value="${x.id}" ${x.id===pid?'selected':''}>${x.num} · ${esc(x.nome)}</option>`).join('')}</select></div>`}
+ <div class="card pfc pfath"><div class="row"><span class="num" style="width:52px;height:52px;font-size:26px">${p.num}</span><div class="grow"><b style="font:800 26px/1 var(--fd)">${esc(p.nome)}</b><div class="sub">${POS[p.pos][0]}</div></div><span class="pill" style="--c:${STC[m.st]}">${STN[m.st]}</span></div>
+ <div class="rings" style="margin-top:12px">${ring(m.w==null?0:m.w/100,m.w==null?'–':m.w+'%','Bem-estar',m.w==null?'var(--mut)':m.w<50?'var(--bad)':m.w<65?PFW:'var(--ok)')}${ring(m.acwr==null?0:m.acwr/2,f2(m.acwr),'ACWR',acwrC(m.acwr))}${ring(Math.min(1,m.sal/800),m.sal,'Saltos 7 d',PF2)}</div></div>
+ <div class="tiles"><div class="tile" style="--c:${PFC}"><span>Carga aguda · 7 d</span><b>${kfmt(m.ag)}</b><small>UA · crônica ${kfmt(m.cr)}</small></div><div class="tile" style="--c:${m.mono>2?PFW:PF2}"><span>Monotonia</span><b>${f2(m.mono)}</b><small>strain ${kfmt(m.strain)} · ideal &lt; 2</small></div></div>
+ <div class="card pfc"><b>Recomendação</b><ul class="pftips">${pfTips(m).map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ <div class="card"><div class="row sp"><b>Carga diária · 28 dias</b><span class="sub sm">PSE × minutos</span></div>${pfBars(d28,PFC)}<p class="sub sm" style="margin:2px 0 0">Em destaque, os últimos 7 dias (carga aguda).</p></div>
+ <div class="card" style="--c:${PFC}"><div class="row sp"><b>ACWR · 6 semanas</b><span class="sub sm">zona ideal 0,8 a 1,3</span></div>${chart(hist,'')}</div>
+ <div class="card" style="--c:${PF2}"><div class="row sp"><b>Bem-estar</b><span class="sub sm">% do máximo</span></div>${bes.length?chart(bes,'%'):'<div class="empty">Sem respostas.</div>'}${m.be?`<div class="bechips">${BEQ.map(q=>`<span style="--c:${+m.be[q[0]]<=2?'var(--bad)':+m.be[q[0]]===3?PFW:'var(--ok)'}">${q[1]} <b>${m.be[q[0]]}</b></span>`).join('')}</div>`:''}</div>
+ <h2>Testes físicos</h2><div class="card">${tl||'<div class="empty">Sem testes ainda.</div>'}<button class="btn sm" data-a="pfs" data-k="testes" style="margin-top:6px">${jog?'Ver evolução':'Lançar teste'} ›</button></div>`};
+PFV.testes=()=>V.m_fisico().replace(/^\s*<section[\s\S]*?<\/section>/,'');
+const PFREF=[
+ ['Carga da sessão (PSE × minutos)','Foster C. et al., 2001. A new approach to monitoring exercise training. J Strength Cond Res 15(1):109-115.','O atleta dá uma nota de 0 a 10 para o treino todo, 30 minutos depois. Nota × minutos = carga em unidades arbitrárias (UA). Monotonia (média ÷ desvio da semana) acima de 2 e strain alto se associam a doença e queda de rendimento (Foster, 1998).','https://pubmed.ncbi.nlm.nih.gov/11708692/'],
+ ['Carga aguda e crônica (ACWR)','Gabbett T., 2016. The training-injury prevention paradox. Br J Sports Med 50:273-280.','Compara a carga dos últimos 7 dias com a média das últimas 4 semanas. Entre 0,8 e 1,3 é a zona mais segura; acima de 1,5 o risco de lesão sobe. Use como alerta, não como regra fixa: a ferramenta tem limitações estatísticas.','https://bjsm.bmj.com/content/50/5/273'],
+ ['Saltos e tendão patelar no vôlei','Bahr M.A., Bahr R., 2014. Jump frequency may contribute to risk of jumper\u2019s knee. Br J Sports Med 48:1322-1326.','Atletas de vôlei saltam muito, com grande diferença entre posições (centrais e opostos mais). Mais saltos por semana se associaram a mais joelho do saltador. Por isso o app conta os saltos por atleta.','https://bjsm.bmj.com/content/48/17/1322'],
+ ['Tendão patelar na pré-temporada','Rudavsky A. et al., 2019. Patellar tendon structure responds to load over a 7-week preseason in elite male volleyball players. Scand J Med Sci Sports.','A estrutura do tendão muda com a carga de saltos ao longo da pré-temporada: progredir o volume de pliometria aos poucos.','https://pubmed.ncbi.nlm.nih.gov/30942914/'],
+ ['Bem-estar em 5 perguntas','McLean B.D. et al., 2010. Neuromuscular, endocrine, and perceptual fatigue responses during different length between-match microcycles. Int J Sports Physiol Perform 5:367-383.','Sono, disposição, dor muscular, estresse e humor de 1 a 5, todo dia antes do treino. Queda em relação à média do próprio atleta é sinal de fadiga acumulada.','https://pubmed.ncbi.nlm.nih.gov/20861526/'],
+ ['Salto vertical no vôlei','Ziv G., Lidor R., 2010. Vertical jump in female and male volleyball players: a review of observational and experimental studies. Scand J Med Sci Sports 20:556-567.','O salto diferencia níveis de jogo e melhora com treino de força e pliometria combinados. CMJ, squat jump e alcance de ataque e bloqueio são os testes mais usados.','https://pubmed.ncbi.nlm.nih.gov/20459471/'],
+ ['Monitoramento no vôlei de base','Monitoring and assessment of jump performance, workload, and injury risk in the Romanian under-16 women\u2019s national volleyball team, 2025.','Exemplo recente de acompanhamento de salto, carga e risco de lesão em seleção de base, com a mesma lógica de PSE e saltos.','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12503388/']];
+PFV.ciencia=()=>`<div class="card pfc"><p style="margin:0">O módulo usa métodos simples e validados, que cabem na rotina de qualquer comissão: <b>nota de esforço</b>, <b>minutos</b>, <b>saltos</b> e <b>5 perguntas de bem-estar</b>. Os alertas ajudam a decidir, mas a palavra final é do preparador físico, junto com a fisioterapia e o médico.</p></div>
+ ${PFREF.map(r=>`<div class="card pfref"><b>${r[0]}</b><p>${r[2]}</p><a href="${r[3]}" target="_blank" rel="noopener" class="sub sm">${esc(r[1])} ›</a></div>`).join('')}`;
+
+/* ---------- ações ---------- */
+const pfCloud=(tipo,x)=>cw(inTeam()&&tbl('v6_preparo').upsert({id:x.id,time_id:S.team.id,tipo,jogador_id:x.pid||null,dados:x,atualizado:new Date().toISOString()}));
+const pfDelC=id=>cw(inTeam()&&tbl('v6_preparo').delete().eq('id',id));
+A.pfs=d=>{U.pt=d.k;render()};
+A.pfAt=d=>{U.pp=d.id;U.pt='atleta';render()};
+A.pfAg=()=>{U.ag='pf';agendaForm()};
+A.pseSet=d=>{U.pse=+d.v;render(true)};
+A.beSet=d=>{U.be=Object.assign({},U.be||{},{[d.k]:+d.v});render(true)};
+A.beSave=()=>{const b=U.be||{};if(BEQ.some(q=>!b[q[0]]))return toast('Responda as 5 perguntas');const pid=S.perfil==='jogador'?S.me:$('#bePid').value;if(!pid)return toast('Escolha o atleta');
+ const old=S.pfBe.find(x=>x.pid===pid&&x.data===today());const x=Object.assign({id:old?old.id:nid(),pid,data:today()},b);S.pfBe=S.pfBe.filter(y=>y!==old);S.pfBe.push(x);U.be={};U.bePid=pid;save();render(true);toast('Bem-estar salvo');pfCloud('bem',x)};
+A.cgMe=()=>{if(U.pse==null)return toast('Escolha a nota de esforço');const min=+$('#cgMin').value;if(!(min>0))return toast('Digite a duração');
+ const x={id:nid(),pid:S.me,data:$('#cgDt').value||today(),tipo:$('#cgTp').value,min,pse:U.pse,saltos:+$('#cgSal').value||0};S.pfCg.push(x);U.pse=null;save();render(true);toast('Carga: '+pfLoad(x)+' UA');pfCloud('carga',x)};
+A.cgFill=()=>{const f=act().map(p=>$('#rp_'+p.id)).find(i=>i&&i.value!=='');if(!f)return toast('Digite a PSE de um atleta primeiro');act().forEach(p=>{const i=$('#rp_'+p.id);if(i&&i.value==='')i.value=f.value})};
+A.cgSave=()=>{const min=+$('#cgMin').value;if(!(min>0))return toast('Digite a duração');const data=$('#cgDt').value||today(),tipo=$('#cgTp').value;let n=0;
+ act().forEach(p=>{const v=$('#rp_'+p.id).value;if(v==='')return;const pse=Math.max(0,Math.min(10,Math.round(+v)));const x={id:nid(),pid:p.id,data,tipo,min,pse,saltos:+$('#rs_'+p.id).value||0};S.pfCg.push(x);pfCloud('carga',x);n++});
+ if(!n)return toast('Preencha a PSE de pelo menos um atleta');save();render(true);toast('Sessão salva para '+n+' atleta(s)')};
+A.cgDel=d=>ask('Excluir este registro de carga?','cgDelOk',d.id,'Excluir');
+A.cgDelOk=d=>{S.pfCg=S.pfCg.filter(x=>x.id!==d.id);closeM();save();render(true);pfDelC(d.id)};
+A.pfPlNew=()=>modal(`<h3>Novo plano de treino físico</h3><div class="fld"><label for="plMod">Modelo</label><select id="plMod">${PFMOD.map(m=>`<option value="${m.k}">${m.n} · ${m.sem} sem</option>`).join('')}</select></div>
+ <p class="sub sm" id="plObj" style="margin:-4px 0 10px">${PFMOD[0].obj}</p>
+ <div class="fld"><label for="plPid">Para quem</label><select id="plPid">${opt('','Time todo')}</select></div>
+ <div class="grid2"><div class="fld"><label for="plIni">Início</label><input id="plIni" type="date" value="${addD((8-new Date().getDay())%7||7)}"></div><div class="fld"><label for="plSem">Semanas</label><input id="plSem" type="number" inputmode="numeric" min="1" max="16" value="${PFMOD[0].sem}"></div></div>
+ <div class="grid2"><button class="btn gold" data-a="pfPlOk">Criar plano</button><button class="btn" data-a="mclose">Cancelar</button></div>`);
+A.pfPlOk=()=>{const x=mkPlan($('#plMod').value,$('#plPid').value,$('#plIni').value||today());x.sem=Math.max(1,Math.min(16,+$('#plSem').value||x.sem));S.pfPl.push(x);closeM();save();render(true);toast('Plano criado');pfCloud('plano',x)};
+const plOf=id=>S.pfPl.find(x=>x.id===id);
+A.pfPlDel=d=>ask('Excluir este plano? As sessões já lançadas na agenda continuam lá.','pfPlDelOk',d.id,'Excluir');
+A.pfPlDelOk=d=>{S.pfPl=S.pfPl.filter(x=>x.id!==d.id);closeM();save();render(true);pfDelC(d.id)};
+A.pfExDel=d=>{const pl=plOf(d.id);if(!pl)return;pl.ses[+d.s].ex.splice(+d.e,1);save();render(true);pfCloud('plano',pl)};
+A.pfExNew=d=>modal(`<h3>Novo exercício</h3><div class="fld"><label for="exN">Exercício</label><input id="exN" placeholder="Ex.: agachamento livre" autocomplete="off"></div><div class="grid2"><div class="fld"><label for="exS">Séries</label><input id="exS" value="3"></div><div class="fld"><label for="exR">Repetições ou tempo</label><input id="exR" value="8"></div></div><div class="fld"><label for="exI">Intensidade</label><input id="exI" placeholder="% 1RM, PSE, velocidade..."></div><div class="grid2"><button class="btn gold" data-a="pfExOk" data-id="${d.id}" data-s="${d.s}">Adicionar</button><button class="btn" data-a="mclose">Cancelar</button></div>`);
+A.pfExOk=d=>{const n=$('#exN').value.trim();if(!n)return toast('Digite o exercício');const pl=plOf(d.id);if(!pl)return;pl.ses[+d.s].ex.push({n,s:$('#exS').value.trim()||'3',r:$('#exR').value.trim()||'8',i:$('#exI').value.trim()||'—'});closeM();save();render(true);pfCloud('plano',pl)};
+A.pfPlAg=d=>{const pl=plOf(d.id);if(!pl)return;const resp=(S.staff.find(s=>s.f==='pf')||{}).id||'';let n=0;
+ for(let w=0;w<pl.sem;w++)pl.ses.forEach(s=>{const b=new Date(pl.ini+'T12:00');const off=(s.d-b.getDay()+7)%7+w*7;const data=addD(off,pl.ini);if(data<today())return;
+  const obs=pl.nome+' · '+s.n;if(S.agenda.some(a=>a.ag==='pf'&&a.data===data&&a.obs===obs))return;
+  const x={id:inTeam()?nid():uid(),ag:'pf',tipo:s.t,pid:pl.pid,resp,data,hora:'16:00',local:'Academia do clube',obs,afast:0,done:0};S.agenda.push(x);n++;
+  cw(inTeam()&&tbl('v6_agenda').insert({id:x.id,time_id:S.team.id,agenda:'pf',tipo:x.tipo,jogador_id:isUuid(x.pid)?x.pid:null,resp_id:isUuid(resp)?resp:null,data,hora:x.hora,local:x.local,obs,afastado:false}))});
+ save();render(true);toast(n?n+' sessões lançadas na agenda':'A agenda já tem essas sessões')};
+A.pfPlWa=d=>{const pl=plOf(d.id);if(!pl)return;const t=`💪 ${pl.nome}\n${pl.fase} · ${fdate(pl.ini)} · ${pl.sem} semanas\n${pl.pid?'Atleta: '+P(pl.pid).nome:'Time todo'}\n\n`+pl.ses.map(s=>`*${DSEM[s.d].toUpperCase()} · ${s.n}*\n`+s.ex.map(e=>`• ${e.n}: ${e.s}×${e.r}${e.i&&e.i!=='—'?' ('+e.i+')':''}`).join('\n')).join('\n\n');open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+A.pfCsv=()=>dl('carga_fisica.csv',csv([['Data','Atleta','Sessão','Minutos','PSE','Carga (UA)','Saltos']].concat(S.pfCg.slice().sort((a,b)=>a.data.localeCompare(b.data)).map(x=>[x.data,P(x.pid).nome,x.tipo,x.min,x.pse,pfLoad(x),x.saltos||0]))));
+document.addEventListener('change',e=>{const id=e.target.id;
+ if(id==='ppSel'){U.pp=e.target.value;render(true)}
+ if(id==='bePid')U.bePid=e.target.value;
+ if(id==='plMod'){const m=PFMODk(e.target.value);$('#plObj').textContent=m.obj;$('#plSem').value=m.sem}});
+
+/* ---------- integração com o resto do app ---------- */
+{const _perf=perf;perf=()=>{const p=_perf();return isPF()?Object.assign({},p,{tabs:['inicio','prep','agenda','stats','mais']}):p}}
+{const i=MENU.findIndex(m=>m[0]==='fisico');const it=['prep','Preparação física','Planos, carga, bem-estar e testes',['comissao','jogador']];if(i>=0)MENU.splice(i,1,it);else MENU.unshift(it)}
+{const _ini=V.inicio;V.inicio=()=>{let h=_ini();if(!isPF()&&!(S.perfil==='comissao'&&FU(S.funcao).a==='Técnica'&&can('f')))return h;
+ const M=pfPlayers().map(p=>({p,m:pfMet(p.id)}));const al=M.filter(x=>x.m.st>0).sort((a,b)=>b.m.st-a.m.st);
+ return h+`<h2>Preparação física</h2><div class="card pfc" style="--area:${PFC}">${al.slice(0,4).map(({p,m})=>`<div class="li" role="button" tabindex="0" data-a="pfGo" data-id="${p.id}"><span class="pill" style="--c:${STC[m.st]}">${STN[m.st]}</span><div class="grow"><b>${esc(p.nome)}</b><div class="sub">${m.why[0]||''}</div></div><span class="chev">›</span></div>`).join('')||'<div class="empty">Elenco liberado, sem alertas de carga.</div>'}<button class="btn sm" data-a="pfGo" style="margin-top:6px">Abrir o módulo físico ›</button></div>`}}
+A.pfGo=d=>{if(d.id){U.pp=d.id;U.pt='atleta'}else U.pt='painel';if(perf().tabs.includes('prep'))go({tab:'prep',m:null,tor:null,ev:null});else go({tab:'mais',m:'prep'})};
+{const _x=extLoad;extLoad=async tid=>{await _x(tid);try{const r=await tbl('v6_preparo').select('*').eq('time_id',tid);if(r.error)throw r.error;const L=r.data||[];
+ S.pfPl=L.filter(x=>x.tipo==='plano').map(x=>x.dados);S.pfCg=L.filter(x=>x.tipo==='carga').map(x=>x.dados);S.pfBe=L.filter(x=>x.tipo==='bem').map(x=>x.dados);save();render(true)}catch(e){console.warn(e)}}}
+{const _c=A.clrExOk;A.clrExOk=d=>{S.pfCg=S.pfCg.filter(x=>!x.ex);S.pfBe=S.pfBe.filter(x=>!x.ex);S.pfPl=S.pfPl.filter(x=>!x.ex);_c(d)}}
+MANUAL.splice(Math.max(0,MANUAL.length-1),0,['Módulo do preparador físico',PFC,'dumb',[
+ ['Onde fica','Para o preparador físico e o assistente, a aba Físico aparece no menu de baixo. Para o técnico e o jogador, fica em Mais › Preparação física.'],
+ ['Painel','Prontidão do time (bem-estar de hoje), ACWR médio, alertas de risco e a lista do elenco com semáforo: verde liberado, amarelo atenção, vermelho risco.'],
+ ['Registrar','Depois do treino, lance a duração e a nota de esforço (PSE de 0 a 10) e os saltos de cada atleta numa tela só. O jogador também pode lançar pelo próprio celular, junto com as 5 perguntas de bem-estar.'],
+ ['Planos','Escolha um modelo (base, força, potência, manutenção, polimento ou transição), ajuste os exercícios e lance as sessões na agenda com um toque.'],
+ ['Por atleta','Carga diária de 28 dias, ACWR das últimas 6 semanas, monotonia, saltos, bem-estar, testes físicos e uma recomendação automática.']]]);
 
 window.__v6={S:()=>S,rec,manual,undo,slots,setOver,nextSet,agg,newGame};
 history.replaceState(vst(),'');
