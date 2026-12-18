@@ -220,9 +220,9 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 /* módulo físico: mesmo padrão do app, identidade própria (damasco + pistache, raias diagonais, anéis) */
 .pf{--area:#F0B894}
 .pfh .k{align-self:flex-start;color:var(--ink);background:linear-gradient(90deg,#F0B894,#C5D49A);border-radius:999px;padding:6px 11px;letter-spacing:.08em}
-.pfseg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:12px 0;padding:5px;background:var(--bg2);border:1px solid color-mix(in srgb,#F0B894 25%,var(--ln));border-radius:18px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
-.pfseg button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;padding:8px 6px;border:0;background:transparent;border-radius:13px;color:var(--mut);font-size:11px;font-weight:800}
-.pfseg button.on{background:linear-gradient(180deg,#F5CDB0,#F0B894);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12)}
+.pfseg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:12px 0;padding:5px;background:linear-gradient(180deg,#DCE6C8,#C9D8B4);border:1px solid #B7C79F;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -12px rgba(0,0,0,.8)}
+.pfseg button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;padding:8px 6px;border:0;background:transparent;border-radius:13px;color:#3E4A36;font-size:11px;font-weight:800}
+
 .pfc{position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 16px,rgba(240,184,148,.045) 16px 18px),linear-gradient(160deg,color-mix(in srgb,#F0B894 12%,var(--s1)),var(--s1) 65%)}
 .pfc::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#F0B894,#C5D49A)}
 .rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -253,6 +253,17 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .pftips{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
 .bechips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bechips span{font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
 .pfref p{font-size:14px;margin:6px 0}.pfref a{color:#F0B894;text-decoration:none}
+/* padrão de menus (pedido do usuário 18/12): faixa clara pastel, botões escuros, ativo escuro com ícone na cor da área.
+   Cada módulo tinge a faixa com a própria cor (--area); o Físico usa verde-sálvia claro. */
+#nav,.chips,.pfseg{--mt:color-mix(in srgb,var(--area) 45%,#F4F0E6);--mt2:color-mix(in srgb,var(--area) 60%,#E9E3D6);--md:color-mix(in srgb,var(--area) 18%,#2F2924);--mx:color-mix(in srgb,var(--area) 30%,#2B2723)}
+.pf .chips,.pf .pfseg{--mt:#DCE6C8;--mt2:#C9D8B4;--md:#463A31;--mx:#3E4A36}
+#nav,.chips,.pfseg{background:linear-gradient(180deg,var(--mt),var(--mt2));border:1px solid color-mix(in srgb,var(--mt2) 80%,#000);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -12px rgba(0,0,0,.8)}
+#nav{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 40px -10px #000}
+#nav button,.chip,.pfseg button{color:var(--mx)}
+#nav .on,.chip.on,.pfseg button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--md) 85%,#fff),var(--md));color:#F3EDE2;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px -4px rgba(0,0,0,.5)}
+#nav .on svg{color:var(--c)}.pfseg button.on svg{color:#F0B894}
+.chips{border-radius:999px;padding:4px;gap:4px}
+.chip{background:transparent;border-color:transparent;min-height:34px}
 </style>
 </head>
 <body>
@@ -1188,7 +1199,7 @@ IC.flask='<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><p
 if(!IC.book)IC.book='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>';
 const PFC='#F0B894',PF2='#C5D49A',PFW='#E8CB7A';
 AGS.pf={n:'Preparação física',c:PFC,t:['Musculação','Pliometria e salto','Potência','Condicionamento','Prevenção (ombro, joelho, core)','Mobilidade','Recuperação','Avaliação física']};
-TABS.prep=['Físico','dumb','--a-age'];
+TABS.prep=['Físico','dumb','--a-sco'];
 BKEY['MÓDULO FÍSICO']='fisico';HICO.fisico='halter';
 TESTES.push(['cmj','Salto contramovimento (CMJ)','cm',1],['sj','Squat jump','cm',1],['rsi','Força reativa (RSI)','índice',1],['rm','1RM agachamento','kg',1],['yoyo','Yo-Yo IR1','m',1],['gord','Gordura corporal','%',0]);
 const isPF=()=>S.perfil==='comissao'&&FU(S.funcao).a==='Física';
