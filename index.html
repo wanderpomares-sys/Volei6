@@ -782,7 +782,7 @@ function gate(){const el=$('#onb');el.hidden=false;
  <div class="grid2"><button class="btn gold" data-a="lin">Entrar</button><button class="btn" data-a="lup">Criar conta</button></div></div>
  ${jaInst()?'':`<button class="btn full" data-a="inst" style="margin-top:2px">${svg('dl',18)} Instalar o app no celular</button>`}
  <button class="btn full" data-a="lskip" style="background:transparent;margin-top:6px">Continuar sem conta</button>
- <p class="sub sm" style="text-align:center">Sem conta, os dados ficam só neste aparelho.</p></div>`;el.scrollTop=0}
+ <p class="sub sm" style="text-align:center">Sem conta, os dados ficam só neste aparelho.</p><p class="sub sm" style="text-align:center;margin-top:4px">Ao entrar, você aceita os <a href="termos.html" target="_blank" rel="noopener" style="color:var(--gold)">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener" style="color:var(--gold)">Política de privacidade</a>.</p></div>`;el.scrollTop=0}
 /* tela 2: escolha do perfil */
 function profileScreen(){const el=$('#onb');el.hidden=false;
  el.innerHTML=`<div class="in"><img class="logo" src="img/logo-dark.png" alt="Volei 6" style="width:130px">
@@ -1150,7 +1150,7 @@ const MAILC='contato@wprepresenta-apps.com.br';
 V.m_legal=()=>`<h1>Privacidade e termos</h1><div class="card menu">
  ${[['privacidade.html','Política de privacidade','Quais dados o app usa e quem vê'],['termos.html','Termos de uso','Regras do app e do mural'],['excluir-conta.html','Como excluir a conta','Pelo app ou por e-mail']].map(l=>`<a class="li" href="${l[0]}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="grow"><b>${l[1]}</b><div class="sub">${l[2]}</div></div><span class="chev">›</span></a>`).join('')}</div>
  ${online()?`<div class="card"><b>Excluir minha conta</b><p class="sub">Apaga da nuvem os times em que só você é administrador (com elenco, jogos, agenda, saúde e caixa), sua participação nos outros times, suas publicações no mural, palpites e autorizações. Não dá para desfazer.</p><button class="btn dng full" data-a="delAcc">Excluir minha conta e meus dados</button></div>`:`<div class="card"><p style="margin:0">Sem conta, seus dados ficam só neste aparelho. Para apagar, use <b>Mais › Dados deste aparelho</b>.</p></div>`}
- <p class="sub sm" style="text-align:center">Volei6 · WP Representações Comerciais LTDA<br><a href="mailto:${MAILC}">${MAILC}</a></p>`;
+ <p class="sub sm" style="text-align:center">Volei6 · WP Representações Comerciais LTDA<br><a href="mailto:${MAILC}" style="color:var(--gold)">${MAILC}</a></p>`;
 A.delAcc=()=>ask('Excluir sua conta e todos os seus dados do Volei6? Os times em que só você é administrador serão apagados junto. Não dá para desfazer.','delAccOk',null,'Excluir tudo');
 A.delAccOk=async()=>{closeM();if(!CL.sb||!CL.user)return;const r=await CL.sb.rpc('v6_apagar_minha_conta');
  if(r.error)return toast('Não deu para excluir agora. Tente de novo ou escreva para '+MAILC);
