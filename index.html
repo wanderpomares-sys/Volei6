@@ -290,6 +290,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  #onb .in{max-width:640px}
 }
 @media (min-width:1400px){#app{max-width:1360px}}
+.lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -657,7 +658,7 @@ V.m_comissao=()=>{const ar=[...new Set(FUNC.map(f=>f.a))];
  <h2>Funções de uma comissão de vôlei</h2>${ar.map(a=>`${areaHead(a)}<div class="card" style="--area:${AREA[a][0]}">${FUNC.filter(f=>f.a===a).map(f=>`<div class="li" style="align-items:flex-start"><div class="grow"><b>${f.n}</b><div class="sub">${f.d}</div><div class="row wrap" style="margin-top:6px;gap:5px">${[...f.p].map(c=>`<span class="tag" style="--c:var(--a-sta)">${PERM[c]}</span>`).join('')||'<span class="tag" style="--c:var(--mut)">Só informações públicas</span>'}</div></div></div>`).join('')}</div>`).join('')}
  <p class="sub sm">No banco oficial (regras FIVB) entram técnico, até dois assistentes, fisioterapeuta e médico.</p>`};
 V.m_time=()=>{const t=S.team;const pode=S.perfil==='comissao'&&CRIA.includes(S.funcao);
- const conta=online()?`<div class="card"><div class="row sp"><div><b>Conta</b><div class="sub">${esc(CL.user.email||'')}</div></div><button class="btn sm" data-a="lout">Sair</button></div></div>`:'';
+ const conta=online()?`<div class="card"><div class="row sp"><div><b>Conta</b><div class="sub">${esc(CL.user.email||'')}</div></div><button class="btn sm" data-a="lout">Sair</button></div><button class="lnk" data-a="msub" data-k="legal" style="margin-top:8px">Privacidade e excluir conta</button></div>`:'';
  if(!online())return `<h1>Meu time</h1>${loginCard()}<p class="sub sm">O time é cadastrado pelo técnico, supervisor ou gerente. Os outros entram com o código do time.</p>`;
  if(!t||!t.id)return `<h1>Meu time</h1>${conta}<div class="card"><p style="margin-top:0">Você ainda não está em nenhum time.</p><button class="btn gold full" data-a="tnew">${pode?'Cadastrar ou entrar num time':'Entrar com o código do time'}</button></div>`;
  return `<h1>${esc(t.nome)}</h1><p class="sub">${esc([t.cat,t.naipe,t.cidade].filter(Boolean).join(' · '))} · criado por ${esc(FU(t.por).n)}</p>
@@ -1054,14 +1055,14 @@ if(!S.mur)S.mur=[{id:'m1',tipo:'pen',titulo:'Peneira Sub-17 e Sub-19 masculino',
  {id:'m4',tipo:'tim',titulo:'Ponteiro, 1,88 m, 22 anos',texto:'Jogou estadual sub-21. Disponível à noite.',cidade:'Belo Horizonte',data:'',contato:'',time_nome:'',ex:1}];
 U.mf=U.mf||'all';
 async function murLoad(){if(!online())return;const r=await tbl('v6_mural').select('*').order('criado',{ascending:false}).limit(100);if(r.error)return;S.murC=r.data;save();if(U.m==='mural')render(true)}
-V.m_mural=()=>{const L=(online()&&S.murC&&S.murC.length?S.murC:[]).concat(S.mur).filter(x=>U.mf==='all'||x.tipo===U.mf);
+V.m_mural=()=>{const L=(online()&&S.murC&&S.murC.length?S.murC:[]).concat(S.mur).filter(x=>U.mf==='all'||x.tipo===U.mf).filter(x=>!(S.blq||[]).includes(x.user_id)&&!(S.murH||[]).includes(x.id));
  return `<section class="hero" style="--img:url(img/hero-rede.jpg);min-height:150px;--area:#A9CFAE"><div class="k">MURAL</div><b>Peneiras e vagas</b><p>Times procurando atleta, atletas procurando time e campeonatos abertos.</p></section>
  <div class="chips" style="margin-top:12px"><button class="chip ${U.mf==='all'?'on':''}" data-a="murf" data-v="all">Tudo</button>${Object.entries(MUR).map(([k,v])=>`<button class="chip ${U.mf===k?'on':''}" data-a="murf" data-v="${k}">${v[0]}</button>`).join('')}</div>
  <button class="btn gold full" data-a="murnew" style="margin-bottom:10px">+ Publicar no mural</button>
  ${L.map(x=>{const m=MUR[x.tipo]||MUR.pen;const tel=String(x.contato||'').replace(/\D/g,'');return `<div class="card" style="--area:${m[1]}"><div class="row wrap" style="gap:6px"><span class="pill" style="--c:${m[1]}">${m[0]}</span>${x.ex?'<span class="tag">Exemplo</span>':''}</div><b style="display:block;margin-top:6px;font-size:16px">${esc(x.titulo)}</b>${x.texto?`<p style="margin:4px 0 0;font-size:14px">${esc(x.texto)}</p>`:''}
  <div class="sub" style="margin-top:6px">${[x.time_nome,x.cidade,x.data?fdate(x.data):''].filter(Boolean).map(esc).join(' · ')}</div>
- <div class="row" style="margin-top:8px">${tel?`<a class="btn sm gold" href="https://wa.me/${tel.length<=11?'55'+tel:tel}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:x.contato?`<span class="sub">${esc(x.contato)}</span>`:''}${CL.user&&x.user_id===CL.user.id?`<button class="btn sm dng" data-a="murdel" data-id="${x.id}">Excluir</button>`:''}</div></div>`}).join('')||'<div class="card empty">Nada publicado nesta categoria.</div>'}
- <p class="sub sm" style="text-align:center">${online()?'O mural é visto por todos os usuários do Volei6.':'Entre na sua conta para publicar e ver o mural de todos os times.'}</p>`};
+ <div class="row wrap" style="margin-top:8px;gap:6px">${tel?`<a class="btn sm gold" href="https://wa.me/${tel.length<=11?'55'+tel:tel}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:x.contato?`<span class="sub">${esc(x.contato)}</span>`:''}${CL.user&&x.user_id===CL.user.id?`<button class="btn sm dng" data-a="murdel" data-id="${x.id}">Excluir</button>`:''}${x.user_id&&!(CL.user&&x.user_id===CL.user.id)?`<button class="btn sm" data-a="murden" data-id="${x.id}">Denunciar</button><button class="btn sm" data-a="murblq" data-id="${x.user_id}">Bloquear</button>`:''}</div></div>`}).join('')||'<div class="card empty">Nada publicado nesta categoria.</div>'}
+ <p class="sub sm" style="text-align:center">${online()?'O mural é visto por todos os usuários do Volei6.':'Entre na sua conta para publicar e ver o mural de todos os times.'} <a href="termos.html#mural" target="_blank" rel="noopener">Regras do mural</a>${(S.blq||[]).length?` · <button class="lnk" data-a="murdesb">Desbloquear todos</button>`:''}</p>`};
 A.murf=d=>{U.mf=d.v;render(true)};
 A.murnew=()=>{if(!online())return toast('Entre na sua conta em Mais › Meu time');modal(`<h3>Publicar no mural</h3><div class="fld"><label for="mt">Tipo</label><select id="mt">${Object.entries(MUR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div>
  <div class="fld"><label for="mti">Título</label><input id="mti" placeholder="Peneira Sub-15 feminino" autocomplete="off"></div><div class="fld"><label for="mtx">Detalhes</label><textarea id="mtx"></textarea></div>
@@ -1143,6 +1144,31 @@ async function extLoad(tid){try{const [au,ev,fi]=await Promise.all([tbl('v6_auto
 {const i=MENU.findIndex(m=>m[0]==='breve');if(i>=0)MENU.splice(i,1);const j=MENU.findIndex(m=>m[0]==='perfis');
  MENU.splice(j,0,['aut','Privacidade e autorização','Quem vê sua saúde e seus números',['jogador']],['fisico','Avaliação física','Salto, alcance, velocidade e evolução',['comissao','jogador']],['relat','Relatórios e WhatsApp','PDF, planilha e mensagens prontas',['comissao','clube']],['eventos','Eventos','Confraternização, lista e custo por pessoa',['comissao','jogador','torcedor','boleiro','clube']],['mural','Mural e peneiras','Vagas, peneiras e campeonatos abertos',Object.keys(PERFIS)])}
 const _msub=A.msub;A.msub=d=>{if(d.k==='mural')murLoad();U.ev=null;_msub(d)};
+/* ---------- loja: privacidade, termos, excluir conta e moderação do mural ---------- */
+{const j=MENU.findIndex(m=>m[0]==='dados');MENU.splice(j+1,0,['legal','Privacidade e termos','Política, regras do mural e excluir conta',Object.keys(PERFIS)])}
+const MAILC='contato@wprepresenta-apps.com.br';
+V.m_legal=()=>`<h1>Privacidade e termos</h1><div class="card menu">
+ ${[['privacidade.html','Política de privacidade','Quais dados o app usa e quem vê'],['termos.html','Termos de uso','Regras do app e do mural'],['excluir-conta.html','Como excluir a conta','Pelo app ou por e-mail']].map(l=>`<a class="li" href="${l[0]}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="grow"><b>${l[1]}</b><div class="sub">${l[2]}</div></div><span class="chev">›</span></a>`).join('')}</div>
+ ${online()?`<div class="card"><b>Excluir minha conta</b><p class="sub">Apaga da nuvem os times em que só você é administrador (com elenco, jogos, agenda, saúde e caixa), sua participação nos outros times, suas publicações no mural, palpites e autorizações. Não dá para desfazer.</p><button class="btn dng full" data-a="delAcc">Excluir minha conta e meus dados</button></div>`:`<div class="card"><p style="margin:0">Sem conta, seus dados ficam só neste aparelho. Para apagar, use <b>Mais › Dados deste aparelho</b>.</p></div>`}
+ <p class="sub sm" style="text-align:center">Volei6 · WP Representações Comerciais LTDA<br><a href="mailto:${MAILC}">${MAILC}</a></p>`;
+A.delAcc=()=>ask('Excluir sua conta e todos os seus dados do Volei6? Os times em que só você é administrador serão apagados junto. Não dá para desfazer.','delAccOk',null,'Excluir tudo');
+A.delAccOk=async()=>{closeM();if(!CL.sb||!CL.user)return;const r=await CL.sb.rpc('v6_apagar_minha_conta');
+ if(r.error)return toast('Não deu para excluir agora. Tente de novo ou escreva para '+MAILC);
+ try{await CL.sb.auth.signOut()}catch(e){}CL.user=null;S.team=null;S.murC=null;S.skip=0;A.clrAllOk();onboard();toast('Sua conta e seus dados foram excluídos')};
+A.murblq=d=>ask('Bloquear quem publicou? Você deixa de ver as publicações dessa pessoa no mural.','murblqOk',d.id,'Bloquear');
+A.murblqOk=d=>{S.blq=[...new Set([...(S.blq||[]),d.id])];closeM();save();render(true);toast('Bloqueado')};
+A.murdesb=()=>{S.blq=[];save();render(true);toast('Desbloqueados')};
+const MOTD=['Golpe ou cobrança suspeita','Ofensa ou discriminação','Conteúdo sexual ou envolvendo menor','Dados pessoais de outra pessoa','Propaganda ou fora do tema','Outro motivo'];
+A.murden=d=>{if(!online())return toast('Entre na sua conta para denunciar');modal(`<h3>Denunciar publicação</h3><div class="fld"><label for="dmo">Motivo</label><select id="dmo">${MOTD.map(m=>`<option>${m}</option>`).join('')}</select></div><p class="sub" style="margin-top:-4px">A publicação some para você agora. Com várias denúncias, ela sai do mural e é revisada.</p><div class="grid2"><button class="btn dng" data-a="murdenOk" data-id="${d.id}">Denunciar</button><button class="btn" data-a="mclose">Cancelar</button></div>`)};
+A.murdenOk=async d=>{const motivo=$('#dmo')?$('#dmo').value:'';closeM();const r=await tbl('v6_denuncias').insert({post_id:d.id,motivo});
+ if(r.error&&!/duplicate|unique/i.test(r.error.message||''))return toast('Não deu para enviar a denúncia. Escreva para '+MAILC);
+ S.murH=[...new Set([...(S.murH||[]),d.id])];save();render(true);toast('Denúncia enviada. Obrigado.')};
+const _murnew=A.murnew;A.murnew=d=>{if(!online()||S.murOk)return _murnew(d);
+ modal(`<h3>Regras do mural</h3><p class="sub" style="margin-top:-4px">O mural é visto por todos os usuários do Volei6.</p><ul class="sub" style="padding-left:18px;margin:6px 0 12px"><li>Só peneiras, vagas, atletas procurando time e campeonatos.</li><li>Nada de ofensas, discriminação, conteúdo sexual ou golpes.</li><li>Não publique dados de outras pessoas, principalmente de menores.</li><li>Publicações denunciadas saem do mural e podem levar à suspensão da conta.</li></ul>
+ <label class="row" style="gap:10px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" id="murok" style="width:22px;height:22px;flex:none;margin-top:2px"><span>Li e aceito as regras do mural e os <a href="termos.html#mural" target="_blank" rel="noopener">termos de uso</a>.</span></label>
+ <div class="grid2"><button class="btn gold" data-a="murAc">Continuar</button><button class="btn" data-a="mclose">Cancelar</button></div>`)};
+A.murAc=()=>{if(!$('#murok')||!$('#murok').checked)return toast('Marque que aceita as regras para publicar');S.murOk=1;save();closeM();_murnew()};
+
 document.addEventListener('change',e=>{const id=e.target.id;const g=gameSel&&gameSel();
  if(id==='meSel'){S.me=e.target.value;save();render(true)}
  if(id==='fpSel'){U.fp=e.target.value;render(true)}
