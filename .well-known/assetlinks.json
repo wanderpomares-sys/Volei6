@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.volei6.www.app",
+      "sha256_cert_fingerprints": [
+        "A6:38:7F:19:44:EC:F3:B8:40:37:ED:29:A1:8F:62:24:E9:4E:19:14:1D:24:77:8F:35:1F:47:9B:74:62:A7:7A",
+        "16:6F:34:C0:A2:2C:F3:56:BF:58:71:96:B7:00:10:91:32:02:13:EF:0F:65:4A:66:EF:C1:EF:03:56:5A:7C:AE"
+      ]
+    }
+  }
+]
