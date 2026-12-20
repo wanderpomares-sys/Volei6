@@ -1,5 +1,5 @@
 -- Volei6 · ajustes para a Google Play (19/12/2026)
--- Rodar uma vez no SQL Editor do projeto Supabase usado pelo Volei6 (o mesmo do site).
+-- Aplicado em 20/12/2026 no projeto Supabase do Volei6 (migração v6_play_store_denuncias_e_excluir_conta).
 -- 1) denúncias do mural  2) mural esconde o que tiver 3 denúncias  3) excluir minha conta
 
 create table if not exists public.v6_denuncias(
@@ -29,12 +29,13 @@ as $$
 declare u uuid:=auth.uid();
 begin
   if u is null then raise exception 'entre na sua conta'; end if;
-  -- times em que a pessoa é a única administradora: apaga o time inteiro (as tabelas do time apagam em cascata)
+  -- times em que a pessoa é a única administradora (ou única participante): apaga o time inteiro (cascata)
   delete from v6_times t
-   where exists(select 1 from v6_membros m where m.time_id=t.id and m.user_id=u and m.admin)
-     and not exists(select 1 from v6_membros m where m.time_id=t.id and m.user_id<>u and m.admin);
-  -- times que continuam com outro administrador: passa o "criado por" para ele
-  update v6_times t set criado_por=(select m.user_id from v6_membros m where m.time_id=t.id and m.user_id<>u and m.admin order by m.criado limit 1)
+   where (exists(select 1 from v6_membros m where m.time_id=t.id and m.user_id=u and m.admin)
+          and not exists(select 1 from v6_membros m where m.time_id=t.id and m.user_id<>u and m.admin))
+      or (t.criado_por=u and not exists(select 1 from v6_membros m where m.time_id=t.id and m.user_id<>u));
+  -- times que continuam: passa o "criado por" para outro membro (administrador primeiro)
+  update v6_times t set criado_por=(select m.user_id from v6_membros m where m.time_id=t.id and m.user_id<>u order by m.admin desc, m.criado limit 1)
    where t.criado_por=u;
   delete from v6_denuncias where user_id=u;
   delete from v6_mural where user_id=u;
