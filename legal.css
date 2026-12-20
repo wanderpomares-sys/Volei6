@@ -1,11 +1,11 @@
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#15171C;color:#E9E6DF;font:16px/1.65 Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(180deg,#1E2128,#15171C);border-bottom:1px solid #2A2E37;padding:22px 16px}
-header div,main,footer{max-width:760px;margin:0 auto}header a{display:flex;align-items:center;gap:10px;color:#E9E6DF;text-decoration:none;font-weight:800}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#040E28;color:#FFF6E8;font:16px/1.65 Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(180deg,#0D2356,#040E28);border-bottom:3px solid #E8B84B;padding:22px 16px}
+header div,main,footer{max-width:760px;margin:0 auto}header a{display:flex;align-items:center;gap:10px;color:#FFF6E8;text-decoration:none;font-weight:800}
 header img{width:40px;height:40px}h1{font:800 30px/1.15 "Barlow Condensed",Manrope,sans-serif;margin:14px 0 4px;letter-spacing:.3px}
-.sub{color:#A9A59C;font-size:14px;margin:0}main{padding:8px 16px 24px}
-section{background:#1D2027;border:1px solid #2A2E37;border-radius:16px;padding:16px 18px;margin:14px 0}
-h2{margin:0 0 8px;font:700 21px/1.2 "Barlow Condensed",Manrope,sans-serif;color:#E8CB7A;letter-spacing:.3px}
-ul,ol{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:#E8CB7A}b{color:#fff}
-.btn{display:inline-block;background:linear-gradient(180deg,#F0D891,#D9B85F);color:#1A1A1A;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 18px;margin-top:6px}
+.sub{color:#A9B6D8;font-size:14px;margin:0}main{padding:8px 16px 24px}
+section{background:#0B1E4B;border:1px solid rgba(232,184,75,.35);border-radius:16px;padding:16px 18px;margin:14px 0}
+h2{margin:0 0 8px;font:700 21px/1.2 "Barlow Condensed",Manrope,sans-serif;color:#F3CE7A;letter-spacing:.3px}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:#F3CE7A}b{color:#fff}
+.btn{display:inline-block;background:linear-gradient(180deg,#F3CE7A,#E8B84B);color:#1A1A1A;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 18px;margin-top:6px}
 .warn{border-color:#6B3A36;background:#241B1C}
-footer{padding:18px 16px 40px;color:#A9A59C;font-size:13px;text-align:center}
+footer{padding:18px 16px 40px;color:#A9B6D8;font-size:13px;text-align:center}

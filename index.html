@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15171C">
+<meta name="theme-color" content="#040E28">
 <title>Volei6 Scout</title>
 <meta name="description" content="Volei6, scout de vôlei de quadra: jogo ao vivo, estatísticas por jogador, relatórios em PDF, agendas médica, de fisioterapia e de treino, comissão técnica e torcida.">
 <meta property="og:type" content="website">
@@ -292,6 +292,114 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 }
 @media (min-width:1400px){#app{max-width:1360px}}
 .lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+
+/* ===== Visual Premium próprio do Vôlei 6 — "Tarja da rede, ginásio à noite" (20/12/2026) =====
+   Modelo criado para scout de vôlei de quadra, distinto dos outros apps:
+   identidade do logo (bola azul-marinho, arcos dourados) + cena do ginásio —
+   tarja branca da rede, malha, antenas, quadra azul ao redor do piso claro,
+   líbero de camisa contrastante e placar de sets. Uma cor de marca (marinho)
+   + neutros (marfim) + acento (dourado); azul-quadra só no scout, coral só erro/ao vivo. */
+:root{--bg:#040E28;--bg2:#071636;--s1:#0B1E4B;--s2:#122A63;--ln:#2A3F73;--tx:#FFF6E8;--mut:#A9B6D8;--ink:#171106;
+--gold:#E8B84B;--gold2:#F3CE7A;--sky:#7FB2F0;--ok:#8FD79B;--bad:#FF9A8A;--sage:#8FD79B;--sage2:#4E8A5E;--sand:#E8D9B8;--brown:#B9822E;
+--a-ini:#E8B84B;--a-sco:#7FB2F0;--a-sta:#F3CE7A;--a-age:#FFF6E8;--a-com:#E8B84B;--a-tor:#F3CE7A;--a-mais:#A9B6D8;--a-esc:#E8B84B}
+body{background:
+ radial-gradient(85% 40% at 50% -8%,rgba(255,214,140,.22),transparent 62%),
+ radial-gradient(50% 28% at 8% -4%,rgba(127,178,240,.16),transparent 65%),
+ radial-gradient(50% 28% at 92% -4%,rgba(127,178,240,.16),transparent 65%),
+ linear-gradient(180deg,#0A1F4D 0%,#061636 44%,#040E28 100%) fixed,var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.10;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23E8B84B' stroke-width='3'%3E%3Crect x='40' y='30' width='320' height='340'/%3E%3Cpath d='M40 200h320M40 143h320M40 257h320'/%3E%3C/svg%3E") center 70px/min(680px,135vw) no-repeat}
+#app{position:relative;z-index:1}
+.top img{filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.top .nm{color:var(--tx)}
+.bk,.chipP{background:rgba(11,30,75,.72);border-color:rgba(232,184,75,.35);color:var(--tx)}
+.chipI{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink)}
+h1,h2{color:var(--tx)}
+h2::before{width:24px;height:6px;border-radius:2px;background:repeating-linear-gradient(90deg,#FFF6E8 0 7px,var(--gold) 7px 12px);box-shadow:0 2px 8px -2px rgba(232,184,75,.7)}
+/* hero = palco com tarja da rede no topo e malha sobre a foto */
+.hero{border:1px solid rgba(232,184,75,.5);border-top:11px solid #FFF6E8;border-radius:22px;filter:none;
+box-shadow:inset 0 2px 0 var(--gold),inset 6px 0 0 -3px rgba(255,246,232,.0),0 24px 48px -22px #000}
+.hero::after{background:
+ repeating-linear-gradient(0deg,rgba(255,246,232,.07) 0 1px,transparent 1px 13px),
+ repeating-linear-gradient(90deg,rgba(255,246,232,.07) 0 1px,transparent 1px 13px),
+ linear-gradient(180deg,rgba(4,14,40,.08) 0%,rgba(4,14,40,.52) 52%,rgba(4,14,40,.96) 100%),
+ linear-gradient(90deg,rgba(4,14,40,.72),transparent 72%)}
+.hero .k{display:inline-flex;align-self:flex-start;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;box-shadow:0 8px 18px -8px rgba(232,184,75,.9)}
+.hero b{color:var(--tx);text-shadow:0 3px 20px rgba(0,0,0,.55)}
+.hero p{color:rgba(255,246,232,.88)}
+.hico{filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+/* cards de vidro marinho com canto de linha de quadra */
+.card{position:relative;background:linear-gradient(165deg,rgba(255,246,232,.07),rgba(255,246,232,.015) 55%),linear-gradient(180deg,#0D2356,#081A42);
+border:1px solid rgba(232,184,75,.32);box-shadow:inset 0 1px 0 rgba(255,246,232,.12),0 20px 38px -26px #000}
+.card::after{content:"";position:absolute;top:9px;right:9px;width:20px;height:20px;border-top:2px solid rgba(232,184,75,.55);border-right:2px solid rgba(232,184,75,.55);border-radius:0 8px 0 0;pointer-events:none}
+.glass{background:rgba(7,22,54,.78)}
+.tile{background:linear-gradient(180deg,rgba(255,246,232,.07),rgba(255,246,232,.015)),#0B1E4B;border:1px solid rgba(232,184,75,.30);border-top:3px solid var(--gold);box-shadow:inset 0 1px 0 rgba(255,246,232,.10),0 14px 26px -18px #000}
+.tile b{color:var(--tx)}
+/* botões: principal dourado do logo; secundário vidro marinho */
+.btn{background:linear-gradient(180deg,rgba(232,184,75,.15),rgba(232,184,75,.05));border-color:rgba(232,184,75,.42);color:var(--tx)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#C99334);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 28px -12px rgba(232,184,75,.85)}
+.btn.dng{border-color:rgba(255,154,138,.55);color:var(--bad);background:rgba(255,154,138,.06)}
+input,select,textarea{background:rgba(3,9,26,.62);border-color:rgba(232,184,75,.30);color:var(--tx)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:2px solid rgba(232,184,75,.35)}
+.num{background:rgba(232,184,75,.14);color:var(--gold2);border:1px solid rgba(232,184,75,.5);border-radius:50%}
+.dt{background:rgba(232,184,75,.10);border-color:rgba(232,184,75,.45)}
+.week button{background:rgba(11,30,75,.7);border-color:rgba(232,184,75,.28);color:var(--tx)}
+.week .on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink)}
+.week .on small{color:var(--ink)}
+/* placar de sets */
+.score .p{color:var(--tx);text-shadow:0 4px 26px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.sets span{background:rgba(4,14,40,.7);border:1px solid rgba(232,184,75,.55);color:var(--gold2)}
+.srv::before{box-shadow:0 0 0 3px rgba(232,184,75,.25),0 0 14px rgba(232,184,75,.8)}
+/* quadra: entorno azul de ginásio, piso claro, tarja e malha da rede */
+.court,.mapc{background:linear-gradient(180deg,#C98A5B 0 40%,#B9784E 40% 100%);border:2px solid #FFF6E8;
+box-shadow:inset 0 0 0 8px #14479E,inset 0 0 0 10px rgba(255,246,232,.75),0 22px 40px -20px #000}
+.mapc{background:linear-gradient(180deg,#C98A5B 0 33.3%,#B9784E 33.3%)}
+.net,.mapc .mnet{height:11px;background:linear-gradient(180deg,#FFF6E8 0 5px,transparent 5px),repeating-linear-gradient(90deg,rgba(255,246,232,.9) 0 2px,transparent 2px 7px);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.tok{background:linear-gradient(180deg,#16336E,#0A1F4D);border:1.5px solid rgba(232,184,75,.6);color:var(--tx);border-radius:50% 50% 18px 18px/26% 26% 18px 18px;box-shadow:inset 0 1px 0 rgba(255,246,232,.25),0 10px 18px -8px rgba(0,0,0,.75)}
+.tok .ps{color:var(--gold2)}
+.tok.lib{background:linear-gradient(180deg,#FFF6E8,#EADFC4);border-color:var(--gold);color:#0A1F4D}
+.tok.lib .ps{color:#8A6414}
+.tok.sv{box-shadow:0 0 0 2.5px var(--gold),0 0 22px rgba(232,184,75,.75),0 10px 18px -8px rgba(0,0,0,.75)}
+.pt.n{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);border:1px solid #FFD98A;box-shadow:0 12px 24px -12px rgba(232,184,75,.9)}
+.pt.a{background:rgba(255,154,138,.10);color:var(--bad);border:1px solid rgba(255,154,138,.6)}
+.bar i{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tbl td{border-top-color:rgba(232,184,75,.18)}
+/* navegação e chips = tarja branca da rede (modelo próprio, não barra escura) */
+#nav,.chips,.pfseg{background:linear-gradient(180deg,#FFF9EC,#EFE3C8);border:1px solid rgba(232,184,75,.75);
+box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(185,130,46,.45),0 22px 42px -16px #000}
+#nav button,.chip,.pfseg button{color:#33415E}
+#nav .on,.chip.on,.pfseg button.on{background:linear-gradient(180deg,#16336E,#0A1F4D);color:#FFF6E8;box-shadow:inset 0 1px 0 rgba(255,246,232,.25),0 8px 16px -8px rgba(10,31,77,.9)}
+#nav .on svg{color:var(--gold)}
+.chips{border-radius:999px}
+.pf .chips,.pf .pfseg{background:linear-gradient(180deg,#FFF9EC,#EFE3C8)}
+.pfseg button.on svg{color:var(--gold)}
+/* folhas, entrada, TV */
+.pnl{background:linear-gradient(180deg,#0D2356,#050F2C);border-color:rgba(232,184,75,.45);border-top:8px solid #FFF6E8}
+.bd{background:rgba(2,6,20,.72)}
+.q{background:rgba(11,30,75,.75);border-color:rgba(232,184,75,.35);color:var(--tx)}
+#toast{background:#FFF6E8;color:#0A1F4D;box-shadow:0 14px 30px -12px #000}
+#onb{background:linear-gradient(180deg,rgba(4,14,40,.30),rgba(4,14,40,.93) 46%,var(--bg) 72%),url(img/hero-rede.jpg) center top/cover}
+.pk{background:rgba(8,26,66,.85);border-color:rgba(232,184,75,.38);color:var(--tx)}
+.pk.on{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold),0 16px 32px -18px #000}
+.code{color:var(--gold2);text-shadow:0 0 24px rgba(232,184,75,.45)}
+#tv{background:radial-gradient(75% 55% at 50% -5%,rgba(255,214,140,.26),transparent 60%),linear-gradient(180deg,rgba(4,14,40,.72),rgba(4,14,40,.96)),url(img/hero-arena.jpg) center/cover}
+#tv .sc div b{color:var(--tx);text-shadow:0 6px 40px rgba(0,0,0,.7)}
+#tv .ft{color:var(--gold2)}
+/* módulo físico na mesma identidade marinho/marfim/ouro */
+.pf{--area:#E8B84B}
+.pfh .k{color:var(--ink);background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.pfc{background:repeating-linear-gradient(135deg,transparent 0 16px,rgba(232,184,75,.05) 16px 18px),linear-gradient(160deg,rgba(232,184,75,.10),#0B1E4B 65%)}
+.pfc::before{background:linear-gradient(var(--gold2),var(--gold))}
+.srs{background:rgba(232,184,75,.16);color:var(--gold2)}
+.lik button{background:rgba(11,30,75,.8);border-color:rgba(232,184,75,.32);color:var(--tx)}
+.lik button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink)}
+.pfgrid label b,.pfref a{color:var(--gold2)}
+.pfstrip .has{border-color:rgba(232,184,75,.6)}.pfstrip .has i{background:var(--gold)}
+.pfstrip .td{background:rgba(232,184,75,.14)}
+.man{background:linear-gradient(160deg,rgba(232,184,75,.09),#0B1E4B 60%);border-color:rgba(232,184,75,.32)}
+.sw{background:#122A63;border-color:rgba(232,184,75,.4)}
+.sw.on{background:rgba(232,184,75,.35);border-color:var(--gold)}.sw.on i{background:var(--gold2)}
+@media (prefers-reduced-motion:reduce){.tok.fx{animation:none}}
 </style>
 </head>
 <body>
@@ -371,7 +479,7 @@ const FUNC=[
  {k:'imp',a:'Gestão',n:'Assessor de imprensa',d:'Divulgação, redes sociais e entrevistas.',p:''},
  {k:'roup',a:'Apoio',n:'Roupeiro',d:'Uniformes, bolas e material de treino e de jogo.',p:'a'}];
 const FU=k=>FUNC.find(f=>f.k===k)||FUNC[0];
-const AREA={'Técnica':['#E8CB7A','whistle'],'Análise':['#A9C6E8','chart'],'Física':['#F0B894','flag'],'Saúde':['#A9CFAE','heart'],'Gestão':['#C9A27E','build'],'Apoio':['#C5D49A','list']};
+const AREA={'Técnica':['#E8B84B','whistle'],'Análise':['#7FB2F0','chart'],'Física':['#F3CE7A','flag'],'Saúde':['#FFF6E8','heart'],'Gestão':['#E8B84B','build'],'Apoio':['#A9B6D8','list']};
 const areaHead=a=>`<p class="ahd" style="--c:${AREA[a][0]}"><span class="ic">${svg(AREA[a][1],16)}</span>${a.toUpperCase()}</p>`;
 const CRIA=['tec','sup','ger'];
 const CATS=['Adulto','Sub-21','Sub-19','Sub-17','Sub-15','Sub-13','Master','Universitário'];
@@ -1487,7 +1595,7 @@ MANUAL.splice(Math.max(0,MANUAL.length-1),0,['Módulo do preparador físico',PFC
 window.__v6={S:()=>S,rec,manual,undo,slots,setOver,nextSet,agg,newGame};
 history.replaceState(vst(),'');
 try{if(sessionStorage.getItem('v6_oauth')){sessionStorage.removeItem('v6_oauth');history.replaceState(Object.assign(vst(),{base:1}),'');history.pushState(vst(),'')}}catch(x){}
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 if(!S.perfil){const o=$('#onb');o.hidden=false;o.innerHTML='<div class="in"><img class="logo" src="img/logo-dark.png" alt="Volei 6" style="width:130px"></div>'}
 render();
 cloudBoot();
