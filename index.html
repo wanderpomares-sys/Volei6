@@ -2003,6 +2003,430 @@ function translateDom(){if(trBusy)return;trBusy=true;
 new MutationObserver(()=>{clearTimeout(window.__v6tr);window.__v6tr=setTimeout(translateDom,30)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(translateDom,50);
 
+
+/* ================= melhorias 30/12/2026 (2º da sequência) =================
+   1) PDF de jogo e de temporada (fundamentos, mapa, treinos)
+   2) Link ao vivo pra comissão (somente leitura, sem cadastro p/ quem abre)
+   3) Vídeo YouTube sincronizado por lance (link + início, ajuste ±10s)
+   4) Exportar/importar .dvw (formato básico Data Volley)
+   Sem mudar estrutura/layout: entra nas telas Relatórios, Números e Scout. */
+(function(){
+const FN3={sq:['Saque','Serve','Saque'],rc:['Recepção','Reception','Recepción'],at:['Ataque','Attack','Ataque'],bl:['Bloqueio','Block','Bloqueo'],lv:['Levantamento','Set','Armado'],df:['Defesa','Dig','Defensa']};
+const POS3={L:['Levantador','Setter','Armador'],O:['Oposto','Opposite','Opuesto'],P:['Ponteiro','Outside hitter','Punta'],C:['Central','Middle blocker','Central'],Li:['Líbero','Libero','Líbero']};
+const stripH=h=>String(h||'').replace(/<[^>]+>/g,'');
+const RES3={sq:{3:['Ace','Ace','Ace'],2:['Positivo','Positive','Positivo'],1:['Facilitou','Weak serve','Saque débil'],0:['Erro','Error','Error']},
+rc:{3:['Perfeita','Perfect','Perfecta'],2:['Boa','Good','Buena'],1:['Ruim','Poor','Mala'],0:['Erro','Error','Error']},
+at:{3:['Ponto','Kill','Punto'],2:['Em jogo','In play','En juego'],1:['Bloqueado','Blocked','Bloqueado'],0:['Erro','Error','Error']},
+bl:{3:['Ponto','Block point','Punto de bloqueo'],2:['Amorteceu','Block touch','Toque de bloqueo'],0:['Rede ou invasão','Net or invasion','Red o invasión']},
+lv:{3:['Ótimo','Great','Óptimo'],2:['Bom','Good','Bueno'],1:['Ruim','Poor','Malo'],0:['Erro','Error','Error']},
+df:{3:['Perfeita','Perfect','Perfecta'],2:['Boa','Good','Buena'],1:['Ruim','Poor','Mala'],0:['Erro','Error','Error']}};
+function desc3(e){if(e.t==='p')return e.team==='n'?L3(['Erro do adversário','Opponent error','Error del rival']):L3(['Ponto do adversário','Opponent point','Punto del rival']);
+ if(e.t==='to')return L3(['Tempo pedido','Time-out','Tiempo pedido']);
+ if(e.t==='sub')return L3([`Entrou ${esc(first(P(e.inn).nome))}, saiu ${esc(first(P(e.out).nome))}`,
+  `In ${esc(first(P(e.inn).nome))}, out ${esc(first(P(e.out).nome))}`,
+  `Entró ${esc(first(P(e.inn).nome))}, salió ${esc(first(P(e.out).nome))}`]);
+ const r=(RES3[e.f]||{})[e.q];
+ return `<b>${P(e.pid).num} ${esc(first(P(e.pid).nome))}</b> · ${L3(FN3[e.f])}: ${r?L3(r):''}`}
+function feedTxt(e){if(e.f){const r=(RES3[e.f]||{})[e.q];
+  return `<b>${e.num} ${esc(e.nome||'')}</b> · ${L3(FN3[e.f])}: ${r?L3(r):''}`}
+ if(e.t==='p')return desc3(e);return esc(e.txt||'')}
+const copySafe=(t,m)=>{try{const r=navigator.clipboard&&navigator.clipboard.writeText(t);
+ if(r&&r.catch)r.catch(()=>{});toast(m)}catch(e){toast(m)}};
+const st=document.createElement('style');st.textContent=`
+body.v6viewer #nav,body.v6viewer .gi-btn,body.v6viewer .gi-balao,body.v6viewer .gi-mini{display:none!important}
+.v6vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin-bottom:10px}
+.v6vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v6lance{width:100%;text-align:left;background:none;border:0;color:inherit;padding:0;cursor:pointer}
+.v6warn{border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 14%,var(--s1));border-radius:14px;padding:10px 12px;font-size:13px;margin:10px 0}
+@media print{#prt table{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0 12px}
+#prt th,#prt td{border-bottom:1px solid #ddd;padding:4px 5px;text-align:right;white-space:nowrap}
+#prt th:first-child,#prt td:first-child{text-align:left;white-space:normal}
+#prt .pmap{display:flex;gap:16px;flex-wrap:wrap}#prt .pmap figure{margin:0}
+#prt .pmap figcaption{font-size:11px;color:#444;text-align:center;margin-top:4px}
+#prt .nt{white-space:pre-wrap}}`;
+document.head.appendChild(st);
+
+/* ---------- 1) PDF de jogo e de temporada ---------- */
+function fundTable(games){
+ const {pl}=agg(games);
+ const ids=Object.keys(pl).filter(id=>autS(id)).sort((a,b)=>pts(pl[b])-pts(pl[a]));
+ const cell=a=>{a=a||[0,0,0,0];return tot(a)};const med=a=>LANG==='en'?media(a).replace(',','.'):media(a);
+ const rows=ids.map(id=>{const p=pl[id],pp=P(id);
+  return `<tr><td><b>${pp.num}</b> ${esc(pp.nome)} <small>(${L3(POS3[pp.pos]||POS3.P)})</small></td><td><b>${pts(p)}</b></td>
+  <td>${cell(p.sq)}</td><td>${(p.sq||[])[3]||0}</td><td>${(p.sq||[])[0]||0}</td>
+  <td>${cell(p.rc)}</td><td>${recPos(p.rc)==null?'–':recPos(p.rc)+'%'}</td><td>${med(p.rc)}</td>
+  <td>${cell(p.at)}</td><td>${(p.at||[])[3]||0}</td><td>${(p.at||[])[1]||0}</td><td>${(p.at||[])[0]||0}</td><td>${atkEff(p.at)==null?'–':atkEff(p.at)+'%'}</td>
+  <td>${(p.bl||[])[3]||0}</td><td>${(p.bl||[])[0]||0}</td>
+  <td>${cell(p.lv)}</td><td>${med(p.lv)}</td><td>${cell(p.df)}</td><td>${med(p.df)}</td><td>${errs(p)}</td></tr>`}).join('');
+ const H=(a,b,c)=>L3([a,b,c]);
+ return `<table><thead><tr><th>${H('Jogador','Player','Jugador')}</th><th>Pts</th>
+ <th>${H('Saque','Serve','Saque')}</th><th>#</th><th>${H('Erro','Err','Error')}</th>
+ <th>${H('Recepção','Reception','Recepción')}</th><th>+%</th><th>${H('Média','Avg','Prom.')}</th>
+ <th>${H('Ataque','Attack','Ataque')}</th><th>#</th><th>${H('Bloq.','Blk','Bloq.')}</th><th>${H('Erro','Err','Error')}</th><th>${H('Efic.','Eff.','Efic.')}</th>
+ <th>${H('Bloqueio #','Block #','Bloqueo #')}</th><th>${H('Erro','Err','Error')}</th>
+ <th>${H('Levant.','Set','Armado')}</th><th>${H('Média','Avg','Prom.')}</th>
+ <th>${H('Defesa','Dig','Defensa')}</th><th>${H('Média','Avg','Prom.')}</th><th>${H('Erros','Errors','Errores')}</th></tr></thead>
+ <tbody>${rows||`<tr><td>${H('Sem lances registrados.','No plays logged.','Sin jugadas registradas.')}</td></tr>`}</tbody></table>
+ <p>${H('# = ponto/excelente · Média de 0 a 3 · Eficiência de ataque = (pontos − erros − bloqueados) ÷ ataques.',
+        '# = point/excellent · Average from 0 to 3 · Attack efficiency = (kills − errors − blocked) ÷ attacks.',
+        '# = punto/excelente · Promedio de 0 a 3 · Eficiencia de ataque = (puntos − errores − bloqueados) ÷ ataques.')}</p>`;
+}
+function mapPrint(games){
+ const col={3:'#1a7f37',2:'#9a7b12',1:'#c75b12',0:'#c0392b'};
+ const fig=f=>{const evs=[];games.forEach(g=>g.ev.forEach(e=>{if(e.t==='f'&&e.f===f&&e.x!=null)evs.push(e)}));
+  if(!evs.length)return '';
+  const dots=evs.map(e=>`<circle cx="${(Math.max(-.08,Math.min(1.08,e.x))*300).toFixed(0)}" cy="${(Math.max(-.03,Math.min(1.08,e.y))*300).toFixed(0)}" r="7" fill="${col[e.q]}" fill-opacity=".82" stroke="#fff" stroke-width="1.5"/>`).join('');
+  const cnt=q=>evs.filter(e=>e.q===q).length;
+  return `<figure><svg width="300" height="300" viewBox="-24 -9 348 348" role="img" aria-label="${L3(FN3[f])}">
+   <rect x="-18" y="-6" width="336" height="330" fill="#e8e2d4"/><rect x="0" y="0" width="300" height="300" fill="#d9b48c" stroke="#666" stroke-width="2"/>
+   <line x1="0" y1="100" x2="300" y2="100" stroke="#fff" stroke-width="3"/><line x1="100" y1="0" x2="100" y2="300" stroke="#ffffff88"/><line x1="200" y1="0" x2="200" y2="300" stroke="#ffffff88"/><line x1="0" y1="200" x2="300" y2="200" stroke="#ffffff88"/>
+   <rect x="-6" y="-8" width="312" height="7" fill="#333"/>${dots}</svg>
+   <figcaption><b>${L3(FN3[f])}</b> · ${evs.length} ${L3(['bola(s) marcada(s)','marked ball(s)','bola(s) marcada(s)'])} · # ${cnt(3)} · + ${cnt(2)} · − ${cnt(1)} · ${L3(['erro','error','error'])} ${cnt(0)}</figcaption></figure>`};
+ const h=fig('at')+fig('sq');
+ return h?`<h2>${L3(['Mapa da quadra (onde a bola caiu)','Court map (where the ball landed)','Mapa de la cancha (dónde cayó la bola)'])}</h2><div class="pmap">${h}</div>
+ <p>${L3(['Rede em cima, quadra do adversário. Verde # · dourado + · laranja − · vermelho erro.',
+          'Net at the top, opponent court. Green # · gold + · orange − · red error.',
+          'Red arriba, cancha rival. Verde # · dorado + · naranja − · rojo error.'])}</p>`:'';
+}
+function treinosPrint(){
+ const ses=(S.tecSes||[]).slice().sort((a,b)=>a.data.localeCompare(b.data));
+ const H=(a,b,c)=>L3([a,b,c]);
+ if(!ses.length)return `<h2>${H('Treinos','Training','Entrenamientos')}</h2><p>${H('Sem sessões de treino registradas ainda (Mais › Treinos atuais › Registrar sessão).',
+  'No training sessions logged yet (More › Current training › Log session).',
+  'Sin sesiones de entrenamiento registradas todavía (Más › Entrenamientos actuales › Registrar sesión).')}</p>`;
+ const min=ses.reduce((s,x)=>s+(+x.min||0),0);
+ const rows=TEC.map((t,i)=>{const ss=ses.filter(x=>x.tec==='t'+i);if(!ss.length)return '';
+  const ps=ss.filter(x=>x.pse!=null&&x.pse!=='');const pm=ps.length?(ps.reduce((s,x)=>s+(+x.pse),0)/ps.length).toFixed(1).replace('.',LANG==='en'?'.':','):'–';
+  const sal=ss.filter(x=>+x.saltos>0);
+  return `<tr><td>${esc(L3(t.n))}</td><td>${ss.length}</td><td>${ss.reduce((s,x)=>s+(+x.min||0),0)}</td><td>${pm}${ps.length?' ('+ps.length+')':''}</td><td>${sal.length?sal.reduce((s,x)=>s+(+x.saltos),0)+' ('+sal.length+')':'–'}</td><td>${fdate(ss[ss.length-1].data)}</td></tr>`}).join('');
+ const last=ses.slice(-8).reverse().map(x=>{const t=TEC[+String(x.tec).slice(1)]||TEC[0];
+  return `<tr><td>${fdate(x.data)}</td><td>${esc(L3(t.n))}</td><td>${x.min} min</td><td>${x.pse!=null&&x.pse!==''?H('PSE','RPE','PSE')+' '+x.pse:'–'}</td><td>${+x.atletas?x.atletas+' '+H('atletas','players','atletas'):'–'}</td></tr>`}).join('');
+ return `<h2>${H('Treinos registrados','Logged training','Entrenamientos registrados')}</h2>
+ <p><b>${ses.length}</b> ${H('sessões','sessions','sesiones')} · <b>${min}</b> min · ${H('última','last','última')} ${fdate(ses[ses.length-1].data)}</p>
+ <table><thead><tr><th>${H('Técnica','Technique','Técnica')}</th><th>${H('Sessões','Sessions','Sesiones')}</th><th>Min</th><th>${H('PSE média (n)','Mean RPE (n)','PSE promedio (n)')}</th><th>${H('Saltos (n)','Jumps (n)','Saltos (n)')}</th><th>${H('Última','Last','Última')}</th></tr></thead><tbody>${rows}</tbody></table>
+ <table><thead><tr><th>${H('Data','Date','Fecha')}</th><th>${H('Últimas sessões','Latest sessions','Últimas sesiones')}</th><th></th><th></th><th></th></tr></thead><tbody>${last}</tbody></table>`;
+}
+function printDoc(html){let el=$('#prt');if(!el){el=document.createElement('div');el.id='prt';document.body.appendChild(el)}
+ el.innerHTML=html;setTimeout(()=>window.print(),180)}
+const pdfHead=(t,sub)=>`<div class="ph"><img src="img/logo.png" alt=""><div><h1>${t}</h1><p>${sub}</p></div></div>`;
+const pdfFoot=()=>`<p class="ft">${L3(['Gerado pelo Volei6 Scout em','Generated by Volei6 Scout on','Generado por Volei6 Scout el'])} ${new Date().toLocaleDateString(LANG==='pt'?'pt-BR':LANG==='es'?'es':'en-US')} · https://www.volei6.com.br</p>`;
+function rotTable(T){return `<h2>${L3(['Pontos por rodízio','Points by rotation','Puntos por rotación'])}</h2>
+ <table><tr>${[1,2,3,4,5,6].map(r=>`<th>P${r}</th>`).join('')}</tr>
+ <tr>${[1,2,3,4,5,6].map(r=>{const o=T.rot[r]||{w:0,t:0};return `<td>${o.w}/${o.t} (${o.t?pct(o.w,o.t):0}%)</td>`}).join('')}</tr></table>`}
+A.rpdf=()=>{const g=gameSel();if(!g)return toast(L3(['Registre um jogo no Scout primeiro','Log a match in Scout first','Registre un partido en Scout primero']));
+ const {T}=agg([g]);const w=setsWon(g);
+ printDoc(`${pdfHead(`${esc(S.time)} ${w.n} × ${w.a} ${esc(g.adv)}`,
+   `${fdate(g.data)} ${g.data.slice(0,4)}${g.comp?' · '+esc(g.comp):''} · Sets: ${g.sets.map(s=>s.n+'-'+s.a).join(' · ')}`)}
+ <div class="pk4"><div><span>Side-out</span><b>${T.so.t?pct(T.so.w,T.so.t)+'%':'–'}</b></div>
+ <div><span>Break-point</span><b>${T.bp.t?pct(T.bp.w,T.bp.t)+'%':'–'}</b></div>
+ <div><span>${L3(['Erros do adversário','Opponent errors','Errores del rival'])}</span><b>${T.erA}</b></div>
+ <div><span>Rallies</span><b>${T.so.t+T.bp.t}</b></div></div>
+ <h2>${L3(['Fundamentos por jogador','Skills by player','Fundamentos por jugador'])}</h2>${fundTable([g])}
+ ${rotTable(T)}${mapPrint([g])}${treinosPrint()}
+ ${g.notas?`<h2>${L3(['Anotações do técnico','Coach notes','Notas del entrenador'])}</h2><p class="nt">${esc(g.notas)}</p>`:''}
+ ${g.video?`<p>${L3(['Vídeo','Video','Video'])}: ${esc(g.video)}</p>`:''}${pdfFoot()}`)};
+A.rpdfSeason=()=>{const L=doneG();if(!L.length)return toast(L3(['Nenhum jogo encerrado ainda','No finished match yet','Ningún partido terminado todavía']));
+ const {T}=agg(L);let W=0,D=0,sw=0,sa=0;
+ const rows=L.slice().sort((a,b)=>a.data.localeCompare(b.data)).map(g=>{const w=setsWon(g);sw+=w.n;sa+=w.a;if(w.n>w.a)W++;else D++;
+  return `<tr><td>${fdate(g.data)} ${g.data.slice(0,4)}</td><td>${esc(g.adv)}${g.comp?' · '+esc(g.comp):''}</td><td><b>${w.n} × ${w.a}</b></td><td>${g.sets.map(s=>s.n+'-'+s.a).join(' · ')}</td><td>${w.n>w.a?L3(['Vitória','Win','Victoria']):L3(['Derrota','Loss','Derrota'])}</td></tr>`}).join('');
+ printDoc(`${pdfHead(`${esc(S.time)} — ${L3(['Temporada','Season','Temporada'])}`,
+   `${L.length} ${L3(['jogo(s) encerrado(s)','finished match(es)','partido(s) terminado(s)'])} · ${W} ${L3(['vitória(s)','win(s)','victoria(s)'])} · ${D} ${L3(['derrota(s)','loss(es)','derrota(s)'])} · Sets ${sw} × ${sa}`)}
+ <div class="pk4"><div><span>Side-out</span><b>${T.so.t?pct(T.so.w,T.so.t)+'%':'–'}</b></div>
+ <div><span>Break-point</span><b>${T.bp.t?pct(T.bp.w,T.bp.t)+'%':'–'}</b></div>
+ <div><span>${L3(['Pontos nossos','Our points','Puntos nuestros'])}</span><b>${T.nos}</b></div>
+ <div><span>${L3(['Pontos deles','Their points','Puntos de ellos'])}</span><b>${T.adv}</b></div></div>
+ <h2>${L3(['Jogos','Matches','Partidos'])}</h2>
+ <table><thead><tr><th>${L3(['Data','Date','Fecha'])}</th><th>${L3(['Adversário','Opponent','Rival'])}</th><th>Sets</th><th>${L3(['Parciais','Set scores','Parciales'])}</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+ <h2>${L3(['Fundamentos por jogador (temporada)','Skills by player (season)','Fundamentos por jugador (temporada)'])}</h2>${fundTable(L)}
+ ${rotTable(T)}${mapPrint(L)}${treinosPrint()}${pdfFoot()}`)};
+
+/* ---------- 2) link ao vivo pra comissão ---------- */
+const VIEW=(()=>{try{const m=(location.hash||'').match(/[#&]a=([A-Za-z0-9]{4,16})/)||location.search.match(/[?&]a=([A-Za-z0-9]{4,16})/);
+ return m?m[1].toUpperCase():null}catch(e){return null}})();
+if(VIEW)document.body.classList.add('v6viewer');
+addEventListener('hashchange',()=>{const m=(location.hash||'').match(/[#&]a=([A-Za-z0-9]{4,16})/);
+ if(m&&m[1].toUpperCase()!==VIEW)location.reload()});
+const liveCode=()=>{const A2='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<8;i++)c+=A2[Math.floor(Math.random()*A2.length)];return c};
+const liveUrl=cod=>(location.protocol==='https:'?location.origin+location.pathname:'https://www.volei6.com.br/')+'#a='+cod;
+function liveSnap(g){const {pl,T}=agg([g]);const w=setsWon(g);
+ const ids=Object.keys(pl).filter(id=>autS(id)).sort((a,b)=>pts(pl[b])-pts(pl[a]));
+ return{v:1,time:S.time,adv:g.adv,comp:g.comp||'',data:g.data,done:!!g.done,set:g.set,n:g.n,a:g.a,
+  sets:g.sets,setsWon:w,serve:g.serve,so:T.so,bp:T.bp,erA:T.erA,
+  rot:[1,2,3,4,5,6].map(r=>T.rot[r]||{w:0,t:0}),
+  court:slots(g).map(s=>{const p=P(s.pid);return{num:p.num,nome:first(p.nome),pos:POS[p.pos][1],lib:!!s.lib}}),
+  players:ids.map(id=>{const p=pl[id],pp=P(id);return{num:pp.num,nome:pp.nome,pos:POS[pp.pos][1],pts:pts(p),
+   atk:[(p.at||[])[3]||0,tot(p.at)],eff:atkEff(p.at),rec:recPos(p.rc),ace:(p.sq||[])[3]||0,blq:(p.bl||[])[3]||0,err:errs(p)}}),
+  feed:g.ev.slice(-12).reverse().map(e=>({t:e.t,num:e.pid?P(e.pid).num:'',nome:e.pid?first(P(e.pid).nome):'',f:e.f||null,q:e.q,team:e.team||null,pt:e.pt||null,set:e.set,txt:stripH(desc(e))})),
+  em:Date.now()}}
+async function publishLive(g,quiet){
+ if(!g||!g.liveCode)return false;
+ if(!online()){U.liveMsg=L3(['Entre na sua conta (Mais) para o link atualizar. O link já foi copiado.',
+   'Sign in (More) so the link updates. The link was copied.',
+   'Ingrese a su cuenta (Más) para que el enlace se actualice. El enlace ya fue copiado.']);return false}
+ try{const r=await CL.sb.from('v6_ao_vivo').upsert({codigo:g.liveCode,user_id:CL.user.id,dados:liveSnap(g),
+   atualizado:new Date().toISOString()},{onConflict:'codigo'});
+  if(r.error)throw r.error;
+  U.liveMsg=L3(['Link ao vivo ativo. Atualiza a cada lance.','Live link active. It updates on every play.','Enlace en vivo activo. Se actualiza en cada jugada.']);
+  return true;
+ }catch(e){const m=String((e&&e.message)||e);
+  U.liveMsg=/v6_ao_vivo|schema cache|404|does not exist/i.test(m)
+   ?L3(['Falta ativar no banco: rode o arquivo supabase-volei6-ao-vivo-30-12.sql (pasta Volei6 do Drive) uma vez no Supabase. Até lá o link não atualiza; nada quebra no scout.',
+        'Database step pending: run supabase-volei6-ao-vivo-30-12.sql (Volei6 Drive folder) once in Supabase. Until then the link does not update; scouting is unaffected.',
+        'Falta activar en la base: ejecute supabase-volei6-ao-vivo-30-12.sql (carpeta Volei6 de Drive) una vez en Supabase. Hasta entonces el enlace no se actualiza; el scout no se afecta.'])
+   :L3(['Não deu para publicar agora: ','Could not publish now: ','No se pudo publicar ahora: '])+m;
+  if(!quiet)toast(U.liveMsg);return false}}
+A.liveLink=async d=>{const g=S.games.find(x=>x.id===d.id)||cur()||gameSel();if(!g)return;
+ if(!g.liveCode){g.liveCode=liveCode();save()}
+ const url=liveUrl(g.liveCode);
+ copySafe(L3([`🏐 ${S.time} x ${g.adv} — acompanhe ao vivo (só leitura, sem cadastro):\n${url}`,
+          `🏐 ${S.time} vs ${g.adv} — follow live (read-only, no sign-up):\n${url}`,
+          `🏐 ${S.time} vs ${g.adv} — siga en vivo (solo lectura, sin registro):\n${url}`]),
+      L3(['Link copiado','Link copied','Enlace copiado']));
+ await publishLive(g);render(true)};
+const _after=after;after=function(){_after();const g=cur();if(g&&g.liveCode)setTimeout(()=>publishLive(g,true),600)};
+['nextSet','endOk','undoClose','subOk'].forEach(k=>{if(A[k]){const o=A[k];A[k]=d=>{o(d);const g=cur()||S.games.filter(x=>x.liveCode).slice(-1)[0];
+ if(g&&g.liveCode)setTimeout(()=>publishLive(g,true),600)}}});
+setInterval(()=>{if(VIEW)return;const g=cur();if(g&&g.liveCode)publishLive(g,true)},30000);
+function liveCardHtml(g){if(!g)return '';
+ return `<h2>${L3(['Link ao vivo pra comissão','Live link for the staff','Enlace en vivo para el cuerpo técnico'])}</h2>
+ <div class="card"><p class="sub" style="margin-top:0">${L3(['Quem abre vê placar e estatísticas, só leitura, sem cadastro. Atualiza a cada lance.',
+  'Whoever opens it sees score and stats, read-only, no sign-up. Updates on every play.',
+  'Quien lo abre ve marcador y estadísticas, solo lectura, sin registro. Se actualiza en cada jugada.'])}</p>
+ ${g.liveCode?`<p class="sub sm" style="word-break:break-all"><b>${esc(liveUrl(g.liveCode))}</b></p>`:''}
+ <div class="grid2"><button class="btn gold" data-a="liveLink" data-id="${g.id}">${L3(['Copiar link ao vivo','Copy live link','Copiar enlace en vivo'])}</button>
+ <a class="btn" href="${wa(L3([`🏐 ${S.time} x ${g.adv} ao vivo: ${g.liveCode?liveUrl(g.liveCode):''}`,`🏐 ${S.time} vs ${g.adv} live: ${g.liveCode?liveUrl(g.liveCode):''}`,`🏐 ${S.time} vs ${g.adv} en vivo: ${g.liveCode?liveUrl(g.liveCode):''}`]))}" target="_blank" rel="noopener">WhatsApp</a></div>
+ ${U.liveMsg?`<div class="v6warn">${esc(U.liveMsg)}</div>`:''}</div>`}
+/* quem abre o link: só leitura */
+let viewerData=null,viewerErr='';
+async function fetchViewer(){try{
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const to=ctl?setTimeout(()=>ctl.abort(),8000):null;
+ const r=await fetch(SBU+'/rest/v1/v6_ao_vivo?codigo=eq.'+encodeURIComponent(VIEW)+'&select=dados,atualizado',
+  {headers:{apikey:SBK,Authorization:'Bearer '+SBK},signal:ctl?ctl.signal:undefined});
+ if(to)clearTimeout(to);
+ if(r.status===404){viewerErr='sql';drawViewer();return}
+ if(!r.ok){viewerErr='http'+r.status;drawViewer();return}
+ const rows=await r.json();
+ if(!rows.length){viewerErr='vazio';drawViewer();return}
+ viewerData=rows[0].dados;viewerData._upd=rows[0].atualizado;viewerErr='';drawViewer();
+}catch(e){viewerErr='rede';drawViewer()}}
+function drawViewer(){const onb=$('#onb');if(onb)onb.hidden=true;const nav=$('#nav');if(nav)nav.style.display='none';
+ const d=viewerData;let h=`<header class="top"><img src="img/marca.png" alt="Volei6"><div class="nm">Volei6<small>${L3(['Ao vivo · somente leitura','Live · read-only','En vivo · solo lectura'])}</small></div></header>`;
+ if(!d){h+=`<div class="card empty">${viewerErr==='sql'
+   ?L3(['Este link ainda não foi ativado no banco de dados. Avise quem mandou o link.',
+        'This link is not activated in the database yet. Tell whoever sent it.',
+        'Este enlace todavía no fue activado en la base de datos. Avise a quien lo envió.'])
+   :viewerErr==='vazio'?L3(['Nenhum jogo publicado neste link ainda.','No match published on this link yet.','Ningún partido publicado en este enlace todavía.'])
+   :viewerErr?L3(['Sem conexão com o placar agora. Tentando de novo…','No connection to the score right now. Retrying…','Sin conexión con el marcador ahora. Reintentando…'])
+   :L3(['Carregando o jogo…','Loading the match…','Cargando el partido…'])}</div>`;
+  $('#app').innerHTML=h;return}
+ const w=d.setsWon||{n:0,a:0};
+ h+=`<div class="card glass"><div class="row sp"><span class="tag" style="--c:var(--bad)">● ${d.done?L3(['FIM DE JOGO','FINAL','FIN DEL PARTIDO']):L3(['AO VIVO','LIVE','EN VIVO'])+' · Set '+d.set}</span>
+ <span class="sub">sets ${w.n} × ${w.a}</span></div>
+ <div class="score"><div><div class="t ${d.serve==='n'?'srv':''}">${esc(d.time)}</div><div class="p">${d.n}</div></div><div class="x">×</div>
+ <div><div class="t ${d.serve==='a'?'srv':''}">${esc(d.adv)}</div><div class="p">${d.a}</div></div></div>
+ ${d.sets&&d.sets.length?`<div class="sets">${d.sets.map((s,i)=>`<span>S${i+1} ${s.n}-${s.a}</span>`).join('')}</div>`:''}
+ <p class="sub sm" style="margin:8px 0 0">${esc(d.comp||'')} ${d.data?fdate(d.data):''} · ${L3(['atualiza sozinho','updates by itself','se actualiza solo'])}</p></div>
+ <div class="tiles"><div class="tile"><span>Side-out</span><b>${d.so&&d.so.t?pct(d.so.w,d.so.t)+'%':'–'}</b><small>${d.so?d.so.w+'/'+d.so.t:''}</small></div>
+ <div class="tile"><span>Break-point</span><b>${d.bp&&d.bp.t?pct(d.bp.w,d.bp.t)+'%':'–'}</b><small>${d.bp?d.bp.w+'/'+d.bp.t:''}</small></div></div>
+ <h2>${L3(['Por jogador','By player','Por jugador'])}</h2>
+ <div class="card scroll"><table class="tbl"><thead><tr><th>${L3(['Jogador','Player','Jugador'])}</th><th>Pts</th><th>${L3(['Ataque','Attack','Ataque'])}</th><th>${L3(['Efic.','Eff.','Efic.'])}</th><th>${L3(['Rec.+','Rec.+','Rec.+'])}</th><th>Aces</th><th>${L3(['Bloq.','Blk','Bloq.'])}</th><th>${L3(['Erros','Errors','Errores'])}</th></tr></thead>
+ <tbody>${(d.players||[]).map(p=>`<tr><td><b>${p.num}</b> ${esc(first(p.nome))}</td><td>${p.pts}</td><td>${p.atk[0]}/${p.atk[1]}</td><td>${p.eff==null?'–':p.eff+'%'}</td><td>${p.rec==null?'–':p.rec+'%'}</td><td>${p.ace}</td><td>${p.blq}</td><td>${p.err}</td></tr>`).join('')||`<tr><td>${L3(['Sem lances ainda.','No plays yet.','Sin jugadas todavía.'])}</td></tr>`}</tbody></table></div>
+ <h2>${L3(['Últimos lances','Latest plays','Últimas jugadas'])}</h2>
+ <div class="card feed">${(d.feed||[]).map(e=>`<div class="li"><span class="grow">${feedTxt(e)}</span>${e.pt?`<span class="tag" style="--c:${e.pt==='n'?'var(--ok)':'var(--bad)'}">${e.pt==='n'?'+1':'−1'}</span>`:''}</div>`).join('')||`<div class="empty">${L3(['Sem lances ainda.','No plays yet.','Sin jugadas todavía.'])}</div>`}</div>
+ <p class="sub sm">${L3(['Somente leitura. Para fazer o scout do seu time:','Read-only. To scout your own team:','Solo lectura. Para hacer el scout de tu equipo:'])} https://www.volei6.com.br</p>`;
+ $('#app').innerHTML=h}
+if(VIEW){const _render=render;render=function(){drawViewer()};
+ const _cloud=cloudBoot;cloudBoot=async function(){drawViewer();fetchViewer();setInterval(fetchViewer,10000)}}
+
+/* ---------- 3) vídeo YouTube sincronizado ---------- */
+const vidBase=g=>g.vBase||g.t0||0;
+const vidSec=(g,e)=>Math.max(0,Math.round((g.vOff||0)+(e.ts-vidBase(g))/1000-8));
+function vidLances(g){const f=U.vidF||'dest';
+ return g.ev.filter(e=>e.ts&&(f==='todos'?(e.t==='f'||e.t==='p'):f==='pontos'?!!e.pt:(e.pt||(e.t==='f'&&e.q===3)))).slice().reverse()}
+function videoCard(g){if(!g)return '';const id=ytId(g.video);const L=id?vidLances(g):[];
+ const chips=[['dest',['Destaques','Highlights','Destacadas']],['pontos',['Pontos','Points','Puntos']],['todos',['Todos os lances','All plays','Todas las jugadas']]];
+ return `<h2>${L3(['Vídeo sincronizado (YouTube)','Synced video (YouTube)','Video sincronizado (YouTube)'])}</h2>
+ <div class="card" data-vidcard="${g.id}">
+ <div class="fld"><label>${L3(['Link do vídeo no YouTube','YouTube video link','Enlace del video en YouTube'])}</label>
+ <input class="v6vurl" value="${esc(g.video||'')}" placeholder="https://youtu.be/..." autocomplete="off"></div>
+ <div class="grid2"><div class="fld"><label>${L3(['O jogo começa no vídeo em (min:seg)','Match starts in the video at (min:sec)','El partido empieza en el video en (min:seg)'])}</label>
+ <input class="v6voff" value="${mmss(g.vOff||0)}" inputmode="numeric" autocomplete="off"></div>
+ <div class="fld"><label>${L3(['Ajustar sincronia','Adjust sync','Ajustar sincronía'])}</label>
+ <div class="row"><button class="btn sm grow" data-a="vidAdj" data-id="${g.id}" data-s="-10">−10s</button>
+ <button class="btn sm grow" data-a="vidAdj" data-id="${g.id}" data-s="10">+10s</button></div></div></div>
+ <div class="grid2"><button class="btn gold" data-a="vidSave" data-id="${g.id}">${L3(['Salvar vídeo','Save video','Guardar video'])}</button>
+ ${g.id===S.cur?`<button class="btn" data-a="vidMark" data-id="${g.id}">${L3(['Começou a filmar agora','Filming started now','Empezó a filmar ahora'])}</button>`
+  :`<button class="btn" data-a="vidAdj" data-id="${g.id}" data-s="0">${L3(['Recalcular lances','Recalculate plays','Recalcular jugadas'])}</button>`}</div>
+ ${g.video&&!id?`<div class="v6warn">${L3(['Este link não é do YouTube: o player embutido só funciona com YouTube. Os lances abrem o link externo.',
+   'This link is not YouTube: the embedded player only works with YouTube. Plays open the external link.',
+   'Este enlace no es de YouTube: el reproductor solo funciona con YouTube. Las jugadas abren el enlace externo.'])}</div>`:''}
+ ${id?`<div class="v6vid" style="margin-top:12px"><iframe id="v6yt" title="YouTube" allowfullscreen
+   src="https://www.youtube-nocookie.com/embed/${id}?rel=0&start=${U.vidSec||0}"></iframe></div>
+ <div class="chips">${chips.map(([k,n])=>`<button class="chip ${(U.vidF||'dest')===k?'on':''}" data-a="vidF" data-k="${k}">${L3(n)}</button>`).join('')}</div>
+ <div class="feed">${L.slice(0,120).map(e=>`<button class="v6lance li" data-a="vidGo" data-sec="${vidSec(g,e)}">
+   <span class="tag" style="--c:var(--sky)">▶ ${mmss(vidSec(g,e))}</span>
+   <span class="grow" style="text-align:left">${desc3(e)} <small class="sub">· Set ${e.set}</small></span>
+   ${e.pt?`<span class="tag" style="--c:${e.pt==='n'?'var(--ok)':'var(--bad)'}">${e.pt==='n'?'+1':'−1'}</span>`:''}</button>`).join('')
+   ||`<div class="empty">${L3(['Sem lances com horário neste filtro.','No timed plays in this filter.','Sin jugadas con horario en este filtro.'])}</div>`}</div>
+ <p class="sub sm">${L3(['Toque num lance: o vídeo vai ao momento (8s antes do registro). Se estiver adiantado ou atrasado, ajuste −10s/+10s.',
+   'Tap a play: the video jumps to that moment (8s before the log). If it is early or late, adjust −10s/+10s.',
+   'Toque una jugada: el video va a ese momento (8s antes del registro). Si está adelantado o atrasado, ajuste −10s/+10s.'])}</p>`
+ :`<p class="sub sm" style="margin:10px 0 0">${L3(['Cole o link e o minuto em que o jogo começa no vídeo. Depois toque nos lances para ver cada momento. Sem transmissão: é a gravação pronta.',
+   'Paste the link and the minute the match starts in the video. Then tap plays to watch each moment. No streaming: it is the finished recording.',
+   'Pegue el enlace y el minuto en que empieza el partido en el video. Después toque las jugadas para ver cada momento. Sin transmisión: es la grabación lista.'])}</p>`}
+ </div>`}
+A.vidSave=d=>{const g=S.games.find(x=>x.id===d.id);const card=document.querySelector(`[data-vidcard="${d.id}"]`);if(!g||!card)return;
+ g.video=card.querySelector('.v6vurl').value.trim();g.vOff=parseT(card.querySelector('.v6voff').value);
+ if(!vidBase(g)&&g.ev[0])g.t0=g.ev[0].ts||0;U.vidSec=g.vOff||0;save();render(true);
+ toast(ytId(g.video)?L3(['Vídeo salvo. Toque num lance.','Video saved. Tap a play.','Video guardado. Toque una jugada.'])
+  :L3(['Link salvo (player só com YouTube)','Link saved (player needs YouTube)','Enlace guardado (reproductor solo con YouTube)']))};
+A.vidMark=d=>{const g=S.games.find(x=>x.id===d.id);if(!g)return;g.vBase=Date.now();g.vOff=0;save();render(true);
+ toast(L3(['Marcado: a filmagem começou agora','Marked: filming started now','Marcado: la filmación empezó ahora']))};
+A.vidAdj=d=>{const g=S.games.find(x=>x.id===d.id);if(!g)return;g.vOff=Math.max(0,(g.vOff||0)+(+d.s||0));
+ U.vidSec=Math.max(0,(U.vidSec||0)+(+d.s||0));save();render(true)};
+A.vidF=d=>{U.vidF=d.k;render(true)};
+A.vidGo=d=>{U.vidSec=+d.sec||0;const f=$('#v6yt');if(!f)return;
+ const id=(f.src.match(/embed\/([\w-]{11})/)||[])[1];if(!id)return;
+ f.src=`https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1&start=${U.vidSec}`;
+ f.scrollIntoView({behavior:'smooth',block:'center'})};
+/* Números: troca a lista antiga de links pelo player sincronizado */
+videoBlock=function(g){return videoCard(g)};
+
+/* ---------- 4) .dvw (Data Volley) ---------- */
+const DV_SKILL={sq:'S',rc:'R',at:'A',bl:'B',lv:'E',df:'D'};
+const DV_GRADE={sq:{3:'#',2:'+',1:'-',0:'='},rc:{3:'#',2:'+',1:'-',0:'='},at:{3:'#',2:'+',1:'/',0:'='},
+ bl:{3:'#',2:'+',0:'/'},lv:{3:'#',2:'+',1:'-',0:'='},df:{3:'#',2:'+',1:'-',0:'='}};
+const dvClean=s=>String(s||'').replace(/[;\r\n]+/g,' ').trim();
+const dvPad=n=>String(Math.max(0,Math.min(99,+n||0))).padStart(2,'0');
+function dvZone(e){if(e.x==null||e.x<0||e.x>1||e.y==null||e.y<0||e.y>1)return '~';
+ const col=e.x<1/3?0:e.x<2/3?1:2,row=e.y<1/3?0:e.y<2/3?1:2;
+ return String([[4,3,2],[7,8,9],[5,6,1]][row][col])}
+function dvwText(g){const w=setsWon(g);const now=new Date();
+ const dstr=`${dvPad(now.getMonth()+1)}/${dvPad(now.getDate())}/${now.getFullYear()}`;
+ const [Y,M,D]=g.data.split('-');
+ const lines=['[3DATAVOLLEYSCOUT]','FILEFORMAT: 2.0',
+  `GENERATOR-DAY: ${dstr} ${dvPad(now.getHours())}.${dvPad(now.getMinutes())}.${dvPad(now.getSeconds())}`,
+  'GENERATOR-IDP: ','GENERATOR-PRG: Volei6','GENERATOR-REL: ','GENERATOR-VER: 30-12-2026','GENERATOR-NAM: Volei6 Scout',
+  `LASTCHANGE-DAY: ${dstr} ${dvPad(now.getHours())}.${dvPad(now.getMinutes())}.${dvPad(now.getSeconds())}`,
+  'LASTCHANGE-IDP: ','LASTCHANGE-PRG: Volei6','LASTCHANGE-REL: ','LASTCHANGE-VER: ','LASTCHANGE-NAM: Volei6 Scout',
+  '[3MATCH]',`${M}/${D}/${Y};00.00.00;${Y};${dvClean(g.comp)};;;;;;1;;Z;`,';;;;;;;;',
+  '[3TEAMS]',`1;${dvClean(S.time)};${w.n};;;;`,`2;${dvClean(g.adv)};${w.a};;;;`,
+  '[3MORE]',';;;;;Volei6;',';;;','[3COMMENTS]'];
+ if(g.notas)lines.push(dvClean(g.notas));
+ lines.push(L3(['Exportado pelo Volei6: só os toques do nosso time foram registrados; do adversário entram os pontos.',
+  'Exported by Volei6: only our team touches were logged; opponent points are included.',
+  'Exportado por Volei6: solo se registraron los toques de nuestro equipo; los puntos del rival están incluidos.']));
+ lines.push('[3SET]');
+ for(let i=0;i<5;i++){const s=g.sets[i];lines.push(s?`True;;;;${s.n}-${s.a};${i===4?15:25};`:`True;;;;;${i===4?15:25};`)}
+ lines.push('[3PLAYERS-H]');
+ act().forEach((p,i)=>{const parts=p.nome.trim().split(/\s+/);const sur=parts[parts.length-1],fst=parts[0];
+  const starts=[0,1,2,3,4].map(si=>{if(si>=Math.max(1,g.sets.length+(g.done?0:1)))return '';
+   if(g.lib===p.id)return '*';const ix=(g.start||[]).indexOf(p.id);return ix>=0?String(ix+1):''});
+  lines.push(['0',p.num,i+1,...starts,1000+i,dvClean(sur),dvClean(fst),dvClean(p.nome),
+   g.lib===p.id?'L':'',g.lib===p.id?'1':'','False','','',''].join(';')+';')});
+ lines.push('[3PLAYERS-V]','[3ATTACKCOMBINATION]','[3SETTERCALL]','[3WINNINGSYMBOLS]',
+  '=~~~#~~~=~~~~~~~=/~~#~~~=/~~#~~~~~~~~~~~=/~~~~~~=~~~~~~~','[3RESERVE]');
+ if(g.video)lines.push('[3VIDEO]',dvClean(g.video));
+ lines.push('[3SCOUT]');
+ const courtOf=e=>{let lu=(g.start||[]).slice();
+  try{if(e.s)lu=JSON.parse(e.s).lu||lu}catch(x){}
+  return lu.map((pid,i)=>{const back=i===0||i===4||i===5;
+   const useLib=g.libOn&&g.lib&&back&&P(pid).pos==='C'&&!(i===0&&e.srv==='n');
+   return P(useLib?g.lib:pid).num})};
+ const setterPos=e=>{if(e.rot)return e.rot;let lu=g.start||[];
+  try{if(e.s)lu=JSON.parse(e.s).lu||lu}catch(x){}
+  const ix=lu.findIndex(id=>P(id).pos==='L');return ix>=0?ix+1:1};
+ const fields=(code,e,set)=>{const f=[code,'','','','','','',
+   e&&e.ts?(()=>{const t=new Date(e.ts);return `${dvPad(t.getHours())}.${dvPad(t.getMinutes())}.${dvPad(t.getSeconds())}`})():'',
+   set,setterPos(e||{}),1,g.video?1:'',g.video&&e&&e.ts?vidSec(g,e)+8:'','',
+   ...courtOf(e||{}),'','','','','',''];return f.join(';')+';'};
+ let curSet=0,score={n:0,a:0};
+ const setStart=set=>{const sid=(g.start||[]).find(id=>P(id).pos==='L');
+  lines.push(fields('*P'+dvPad(sid?P(sid).num:1),null,set));
+  lines.push(fields('*z'+setterPos({}),null,set))};
+ g.ev.forEach(e=>{const set=e.set||1;
+  if(set!==curSet){if(curSet)lines.push(fields('**'+curSet+'set',null,curSet));
+   curSet=set;score={n:0,a:0};setStart(set)}
+  if(e.t==='f'){const p=P(e.pid);
+   lines.push(fields(`*${dvPad(p.num)}${DV_SKILL[e.f]}~${DV_GRADE[e.f][e.q]||'-'}~~~~${dvZone(e)}`,e,set))}
+  else if(e.t==='p'){lines.push(fields((e.team==='n'?'*':'a')+'$$&H#',e,set))}
+  else if(e.t==='to'){lines.push(fields('*T',e,set))}
+  else if(e.t==='sub'){lines.push(fields(`*c${dvPad(P(e.out).num)}:${dvPad(P(e.inn).num)}`,e,set))}
+  if(e.pt){score[e.pt]++;lines.push(fields(`${e.pt==='n'?'*':'a'}p${dvPad(score.n)}:${dvPad(score.a)}`,e,set))}});
+ if(curSet&&g.done)lines.push(fields('**'+curSet+'set',null,curSet));
+ return lines.join('\r\n')+'\r\n'}
+A.dvwOut=()=>{const g=gameSel();if(!g)return toast(L3(['Registre um jogo no Scout primeiro','Log a match in Scout first','Registre un partido en Scout primero']));
+ dl(gName(g)+'.dvw',dvwText(g),'text/plain;charset=utf-8');
+ toast(L3(['Arquivo .dvw gerado','.dvw file generated','Archivo .dvw generado']))};
+function parseDvw(txt){const sec={};let cur='';
+ String(txt||'').split(/\r?\n/).forEach(l=>{const m=l.match(/^\[(.+)\]\s*$/);
+  if(m){cur=m[1];sec[cur]=[]}else if(cur&&l.trim())sec[cur].push(l)});
+ const teams=(sec['3TEAMS']||[]).map(l=>l.split(';'));
+ const playersH=(sec['3PLAYERS-H']||[]).map(l=>l.split(';'));
+ const playersV=(sec['3PLAYERS-V']||[]).map(l=>l.split(';'));
+ const scout=sec['3SCOUT']||[];
+ const skills={S:0,R:0,A:0,B:0,E:0,D:0,F:0};let touches=0,points=0,homePts=0,visPts=0,maxSet=0;
+ const scorers={};
+ scout.forEach(l=>{const code=l.split(';')[0];const setN=+l.split(';')[8]||0;if(setN>maxSet)maxSet=setN;
+  const m=code.match(/^([*a])(\d\d)([SREABDF])~(.)/);
+  if(m){touches++;skills[m[3]]++;
+   if((m[3]==='A'||m[3]==='B'||m[3]==='S')&&m[4]==='#'&&m[1]==='*')
+    scorers[m[2]]=(scorers[m[2]]||0)+1}
+  const pm=code.match(/^([*a])p\d\d:\d\d/);if(pm){points++;if(pm[1]==='*')homePts++;else visPts++}});
+ const nameOf=num=>{const p=playersH.find(x=>dvPad(x[1])===num);
+  return p?((p[10]||'')+' '+(p[9]||'')).trim():num};
+ return{home:teams[0]?teams[0][1]:'',vis:teams[1]?teams[1][1]:'',
+  setsH:teams[0]?teams[0][2]:'',setsV:teams[1]?teams[1][2]:'',
+  setScores:(sec['3SET']||[]).map(l=>l.split(';')[4]).filter(Boolean),
+  nH:playersH.length,nV:playersV.length,touches,points,homePts,visPts,maxSet,skills,
+  top:Object.entries(scorers).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,c])=>({num:n,nome:nameOf(n),pts:c}))}}
+document.addEventListener('change',e=>{if(e.target.id!=='v6dvwFile')return;
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ f.text().then(t=>{U.dvwImp=parseDvw(t);U.dvwName=f.name;render(true);
+  toast(L3(['Arquivo .dvw lido','.dvw file read','Archivo .dvw leído']))})
+ .catch(()=>toast(L3(['Não deu para ler o arquivo','Could not read the file','No se pudo leer el archivo'])))});
+function dvwCard(g){const imp=U.dvwImp;
+ const sk={S:FN3.sq,R:FN3.rc,A:FN3.at,B:FN3.bl,E:FN3.lv,D:FN3.df,F:['Bola de graça','Freeball','Bola gratis']};
+ return `<h2>${L3(['Arquivo .dvw (Data Volley)','.dvw file (Data Volley)','Archivo .dvw (Data Volley)'])}</h2>
+ <div class="card"><p class="sub" style="margin-top:0">${L3(['Exporte o scout do jogo selecionado ou importe um .dvw para ver o resumo. Formato básico: toques do nosso time, pontos, sets e elenco. Combinações de ataque e toques do adversário não são registrados no Volei6.',
+  'Export the selected match scout or import a .dvw to see its summary. Basic format: our team touches, points, sets and roster. Attack combinations and opponent touches are not logged in Volei6.',
+  'Exporte el scout del partido seleccionado o importe un .dvw para ver el resumen. Formato básico: toques de nuestro equipo, puntos, sets y plantel. Las combinaciones de ataque y los toques del rival no se registran en Volei6.'])}</p>
+ <div class="grid2"><button class="btn gold" data-a="dvwOut" ${g?'':'disabled'}>${L3(['Exportar .dvw','Export .dvw','Exportar .dvw'])}</button>
+ <label class="btn" for="v6dvwFile" style="cursor:pointer">${L3(['Importar .dvw','Import .dvw','Importar .dvw'])}</label></div>
+ <input id="v6dvwFile" type="file" accept=".dvw,text/plain" style="display:none">
+ ${imp?`<div style="margin-top:12px"><b>${esc(U.dvwName||'.dvw')}</b>
+ <p class="sub">${esc(imp.home||'?')} ${esc(imp.setsH||'')} × ${esc(imp.setsV||'')} ${esc(imp.vis||'?')}
+ ${imp.setScores.length?'· '+imp.setScores.join(' · '):''}</p>
+ <p class="sub">${imp.touches} ${L3(['toques','touches','toques'])} · ${imp.points} ${L3(['pontos','points','puntos'])} (${imp.homePts} × ${imp.visPts}) · Sets: ${imp.maxSet} · ${L3(['elenco','roster','plantel'])} ${imp.nH} × ${imp.nV}</p>
+ <p class="sub">${Object.entries(imp.skills).filter(([,c])=>c).map(([k,c])=>L3(sk[k])+': '+c).join(' · ')}</p>
+ ${imp.top.length?`<p class="sub"><b>${L3(['Maiores pontuadores (casa)','Top scorers (home)','Mayores anotadores (local)'])}:</b> ${imp.top.map(t=>esc(t.nome)+' '+t.pts).join(' · ')}</p>`:''}
+ </div>`:''}</div>`}
+
+/* ---------- encaixe nas telas existentes ---------- */
+const _relat=V.m_relat;
+V.m_relat=function(){let h=_relat();const g=gameSel();
+ h+=`<h2>${L3(['Relatório da temporada','Season report','Informe de la temporada'])}</h2>
+ <div class="card"><p class="sub" style="margin-top:0">${L3(['PDF com jogos, fundamentos por jogador, mapa da quadra e treinos. O PDF do jogo (acima) também traz fundamentos, mapa e treinos. Toque e escolha Imprimir ou Salvar como PDF.',
+  'PDF with matches, skills by player, court map and training. The match PDF (above) also includes skills, map and training. Tap and choose Print or Save as PDF.',
+  'PDF con partidos, fundamentos por jugador, mapa de la cancha y entrenamientos. El PDF del partido (arriba) también trae fundamentos, mapa y entrenamientos. Toque y elija Imprimir o Guardar como PDF.'])}</p>
+ <button class="btn gold full" data-a="rpdfSeason">${svg('doc',18)} ${L3(['PDF da temporada','Season PDF','PDF de la temporada'])}</button></div>`;
+ h+=liveCardHtml(cur()||g);
+ h+=videoCard(g);
+ h+=dvwCard(g);
+ return h};
+const _scout=V.scout;
+V.scout=function(){let h=_scout();const g=cur();
+ if(g)h+=liveCardHtml(g)+videoCard(g);
+ return h};
+try{MANUAL.push(['Relatórios, link ao vivo, vídeo e .dvw','#A9C6E8','doc',[
+ ['PDF de jogo e temporada','Em Mais › Relatórios: o PDF do jogo e o PDF da temporada trazem fundamentos por jogador, mapa da quadra e treinos registrados. Toque e escolha Imprimir ou Salvar como PDF.'],
+ ['Link ao vivo pra comissão','No Scout ao vivo ou em Relatórios, toque em Copiar link ao vivo e mande no grupo. Quem abre vê placar e estatísticas, só leitura, sem cadastro. Para atualizar, quem faz o scout precisa estar logado na conta.'],
+ ['Vídeo sincronizado','Em Relatórios ou Números, cole o link do YouTube e o minuto em que o jogo começa no vídeo. Toque num lance para ir ao momento; ajuste com −10s/+10s se estiver adiantado ou atrasado.'],
+ ['Arquivo .dvw','Em Relatórios: Exportar .dvw gera o scout no formato básico Data Volley (toques do nosso time, pontos, sets e elenco). Importar .dvw mostra o resumo do arquivo.']]])}catch(e){}
+window.__v6melhorias={dvwText,parseDvw,liveSnap,vidSec,videoCard};
+})();
+
 window.__v6={S:()=>S,rec,manual,undo,slots,setOver,nextSet,agg,newGame};
 history.replaceState(vst(),'');
 try{if(sessionStorage.getItem('v6_oauth')){sessionStorage.removeItem('v6_oauth');history.replaceState(Object.assign(vst(),{base:1}),'');history.pushState(vst(),'')}}catch(x){}
